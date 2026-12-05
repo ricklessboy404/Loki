@@ -1,0 +1,74 @@
+W1204 11:46:38.462000 2372 torch/distributed/run.py:982] 
+W1204 11:46:38.462000 2372 torch/distributed/run.py:982] *****************************************
+W1204 11:46:38.462000 2372 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1204 11:46:38.462000 2372 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+Portable graph export failed; timing local rank binding Traceback (most recent call last):
+  File "/root/sj-tmp/sepia-20261129/loki_common.py", line 256, in publish
+    mod,indices,parts=prepare(cache,grid,length,old,portable=True)
+                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/sj-tmp/sepia-20261129/loki_common.py", line 246, in prepare
+    pm_new, apply_detail = build_parallel_module_sepia(ap_new, sp_new, use_skip_recompile=True)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/sj-tmp/sepia-20261129/loki_common.py", line 61, in build_parallel_module_sepia
+    parallel_model_fn = aot_compile_joint_with_descriptors(
+        ap.joint_with_descriptors, fw_compiler=fw_compiler_fn, bw_compiler=ap.compiler_fn
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py", line 1525, in aot_compile_joint_with_descriptors
+    compiled_fn, _ = aot_stage2_compile(
+                     ~~~~~~~~~~~~~~~~~~^
+        jd._aot_state,
+        ^^^^^^^^^^^^^^
+    ...<3 lines>...
+        bw_compiler,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 357, in aot_stage2_compile
+    return aot_stage2_autograd(
+        aot_state,
+    ...<3 lines>...
+        bw_compiler,
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2496, in aot_stage2_autograd
+    ) = _aot_stage2a_partition(
+        ~~~~~~~~~~~~~~~~~~~~~~^
+        fx_g,
+        ^^^^^
+    ...<4 lines>...
+        partition_fn,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2226, in _aot_stage2a_partition
+    _partition_joint_graph_into_fw_bw(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        fx_g,
+        ^^^^^
+    ...<4 lines>...
+        partition_fn,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 1952, in _partition_joint_graph_into_fw_bw
+    fw_module, bw_module = partition_fn(
+                           ~~~~~~~~~~~~^
+        fx_g,
+        ^^^^^
+    ...<2 lines>...
+        static_lifetime_input_indices=fw_metadata.static_input_indices,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1756, in default_partition
+    raise AssertionError(f"Expected {node} to be a tensor")
+AssertionError: Expected current_device_default to be a tensor
+
+background ready rank0 1024 2048 5

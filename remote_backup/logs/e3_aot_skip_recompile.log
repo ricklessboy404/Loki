@@ -1,0 +1,18 @@
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+E3_SKIP_RECOMPILE: {
+  "normal_aot": {
+    "apply_common_s": 11.272030375897884,
+    "aot_s": 8.358684733510017,
+    "total_s": 19.6307151094079
+  },
+  "skip_recompile_aot": {
+    "apply_common_s": 10.669673509895802,
+    "aot_s": 6.040554992854595,
+    "total_s": 16.710228502750397
+  },
+  "aot_speedup_x": 1.383761052320118,
+  "total_apply_speedup_x": 1.1747723920218573,
+  "fw_exact_equal": true,
+  "bw_exact_equal": true
+}

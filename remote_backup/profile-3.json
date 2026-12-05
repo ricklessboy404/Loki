@@ -1,0 +1,11 @@
+{
+  "rank": 3,
+  "device": "NVIDIA GeForce RTX 3090",
+  "compute": {
+    "torch.float32": 31.13233726024381,
+    "torch.bfloat16": 70.90961697582127,
+    "torch.float16": 69.73832740492071,
+    "bytes_per_second": 838860787500.0002
+  },
+  "communication_us": {}
+}

@@ -1,0 +1,437 @@
+2026-12-04T11:11:41.720427+08:00 multi
+W1204 11:11:43.226000 940 torch/distributed/run.py:982] 
+W1204 11:11:43.226000 940 torch/distributed/run.py:982] *****************************************
+W1204 11:11:43.226000 940 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1204 11:11:43.226000 940 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 173, in <module>
+[rank2]:     control=[gpu_step(ctrl,ctrl_adam,config,grid,target,i,epoch) for i in range(count)]
+[rank2]:     ^^^^^^^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 122, in run
+[rank2]:     flag=torch.tensor(int(ready),device='cuda')
+[rank2]:                               ^^^^^^^^^^^^^^^
+[rank2]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+[rank2]:     return self.__get_result()
+[rank2]:            ~~~~~~~~~~~~~~~~~^^
+[rank2]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank2]:     raise self._exception
+[rank2]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank2]:     result = self.fn(*self.args, **self.kwargs)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 103, in compile_local
+[rank2]:     def compile_local():
+[rank2]:     
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 241, in prepare
+[rank2]:     if portable:
+[rank2]:     
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 60, in build_parallel_module_sepia
+[rank2]:     parallel_model_fn = aot_compile_joint_with_descriptors(
+[rank2]:         ap.joint_with_descriptors, fw_compiler=fw_compiler_fn, bw_compiler=ap.compiler_fn
+[rank2]:     )
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py", line 1525, in aot_compile_joint_with_descriptors
+[rank2]:     compiled_fn, _ = aot_stage2_compile(
+[rank2]:                      ~~~~~~~~~~~~~~~~~~^
+[rank2]:         jd._aot_state,
+[rank2]:         ^^^^^^^^^^^^^^
+[rank2]:     ...<3 lines>...
+[rank2]:         bw_compiler,
+[rank2]:         ^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 357, in aot_stage2_compile
+[rank2]:     return aot_stage2_autograd(
+[rank2]:         aot_state,
+[rank2]:     ...<3 lines>...
+[rank2]:         bw_compiler,
+[rank2]:     )
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2496, in aot_stage2_autograd
+[rank2]:     ) = _aot_stage2a_partition(
+[rank2]:         ~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         fx_g,
+[rank2]:         ^^^^^
+[rank2]:     ...<4 lines>...
+[rank2]:         partition_fn,
+[rank2]:         ^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2226, in _aot_stage2a_partition
+[rank2]:     _partition_joint_graph_into_fw_bw(
+[rank2]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         fx_g,
+[rank2]:         ^^^^^
+[rank2]:     ...<4 lines>...
+[rank2]:         partition_fn,
+[rank2]:         ^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 1952, in _partition_joint_graph_into_fw_bw
+[rank2]:     fw_module, bw_module = partition_fn(
+[rank2]:                            ~~~~~~~~~~~~^
+[rank2]:         fx_g,
+[rank2]:         ^^^^^
+[rank2]:     ...<2 lines>...
+[rank2]:         static_lifetime_input_indices=fw_metadata.static_input_indices,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1787, in default_partition
+[rank2]:     fw_module, bw_module = _extract_fwd_bwd_modules(
+[rank2]:                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         joint_module,
+[rank2]:         ^^^^^^^^^^^^^
+[rank2]:     ...<4 lines>...
+[rank2]:         static_lifetime_input_nodes=static_lifetime_input_nodes,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1510, in _extract_fwd_bwd_modules
+[rank2]:     fwd_graph = _extract_graph_with_inputs_outputs(
+[rank2]:         joint_module.graph,
+[rank2]:     ...<19 lines>...
+[rank2]:         ignore_must_be_in_fw_bw=ignore_must_be_in_fw_bw,
+[rank2]:     )
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 690, in _extract_graph_with_inputs_outputs
+[rank2]:     raise AssertionError(f"Node {x} was invalid, but is output")
+[rank2]: AssertionError: Node getitem_123 was invalid, but is output
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 173, in <module>
+[rank1]:     control=[gpu_step(ctrl,ctrl_adam,config,grid,target,i,epoch) for i in range(count)]
+[rank1]:     ^^^^^^^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 122, in run
+[rank1]:     flag=torch.tensor(int(ready),device='cuda')
+[rank1]:                               ^^^^^^^^^^^^^^^
+[rank1]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+[rank1]:     return self.__get_result()
+[rank1]:            ~~~~~~~~~~~~~~~~~^^
+[rank1]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank1]:     raise self._exception
+[rank1]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank1]:     result = self.fn(*self.args, **self.kwargs)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 103, in compile_local
+[rank1]:     def compile_local():
+[rank1]:     
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 241, in prepare
+[rank1]:     if portable:
+[rank1]:     
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 60, in build_parallel_module_sepia
+[rank1]:     parallel_model_fn = aot_compile_joint_with_descriptors(
+[rank1]:         ap.joint_with_descriptors, fw_compiler=fw_compiler_fn, bw_compiler=ap.compiler_fn
+[rank1]:     )
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py", line 1525, in aot_compile_joint_with_descriptors
+[rank1]:     compiled_fn, _ = aot_stage2_compile(
+[rank1]:                      ~~~~~~~~~~~~~~~~~~^
+[rank1]:         jd._aot_state,
+[rank1]:         ^^^^^^^^^^^^^^
+[rank1]:     ...<3 lines>...
+[rank1]:         bw_compiler,
+[rank1]:         ^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 357, in aot_stage2_compile
+[rank1]:     return aot_stage2_autograd(
+[rank1]:         aot_state,
+[rank1]:     ...<3 lines>...
+[rank1]:         bw_compiler,
+[rank1]:     )
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2496, in aot_stage2_autograd
+[rank1]:     ) = _aot_stage2a_partition(
+[rank1]:         ~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         fx_g,
+[rank1]:         ^^^^^
+[rank1]:     ...<4 lines>...
+[rank1]:         partition_fn,
+[rank1]:         ^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2226, in _aot_stage2a_partition
+[rank1]:     _partition_joint_graph_into_fw_bw(
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         fx_g,
+[rank1]:         ^^^^^
+[rank1]:     ...<4 lines>...
+[rank1]:         partition_fn,
+[rank1]:         ^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 1952, in _partition_joint_graph_into_fw_bw
+[rank1]:     fw_module, bw_module = partition_fn(
+[rank1]:                            ~~~~~~~~~~~~^
+[rank1]:         fx_g,
+[rank1]:         ^^^^^
+[rank1]:     ...<2 lines>...
+[rank1]:         static_lifetime_input_indices=fw_metadata.static_input_indices,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1787, in default_partition
+[rank1]:     fw_module, bw_module = _extract_fwd_bwd_modules(
+[rank1]:                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         joint_module,
+[rank1]:         ^^^^^^^^^^^^^
+[rank1]:     ...<4 lines>...
+[rank1]:         static_lifetime_input_nodes=static_lifetime_input_nodes,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1510, in _extract_fwd_bwd_modules
+[rank1]:     fwd_graph = _extract_graph_with_inputs_outputs(
+[rank1]:         joint_module.graph,
+[rank1]:     ...<19 lines>...
+[rank1]:         ignore_must_be_in_fw_bw=ignore_must_be_in_fw_bw,
+[rank1]:     )
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 690, in _extract_graph_with_inputs_outputs
+[rank1]:     raise AssertionError(f"Node {x} was invalid, but is output")
+[rank1]: AssertionError: Node permute_1306 was invalid, but is output
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 173, in <module>
+[rank0]:     control=[gpu_step(ctrl,ctrl_adam,config,grid,target,i,epoch) for i in range(count)]
+[rank0]:     ^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 122, in run
+[rank0]:     flag=torch.tensor(int(ready),device='cuda')
+[rank0]:                               ^^^^^^^^^^^^^^^
+[rank0]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+[rank0]:     return self.__get_result()
+[rank0]:            ~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank0]:     raise self._exception
+[rank0]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank0]:     result = self.fn(*self.args, **self.kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 103, in compile_local
+[rank0]:     def compile_local():
+[rank0]:     
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 241, in prepare
+[rank0]:     if portable:
+[rank0]:     
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 60, in build_parallel_module_sepia
+[rank0]:     parallel_model_fn = aot_compile_joint_with_descriptors(
+[rank0]:         ap.joint_with_descriptors, fw_compiler=fw_compiler_fn, bw_compiler=ap.compiler_fn
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py", line 1525, in aot_compile_joint_with_descriptors
+[rank0]:     compiled_fn, _ = aot_stage2_compile(
+[rank0]:                      ~~~~~~~~~~~~~~~~~~^
+[rank0]:         jd._aot_state,
+[rank0]:         ^^^^^^^^^^^^^^
+[rank0]:     ...<3 lines>...
+[rank0]:         bw_compiler,
+[rank0]:         ^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 357, in aot_stage2_compile
+[rank0]:     return aot_stage2_autograd(
+[rank0]:         aot_state,
+[rank0]:     ...<3 lines>...
+[rank0]:         bw_compiler,
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2496, in aot_stage2_autograd
+[rank0]:     ) = _aot_stage2a_partition(
+[rank0]:         ~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         fx_g,
+[rank0]:         ^^^^^
+[rank0]:     ...<4 lines>...
+[rank0]:         partition_fn,
+[rank0]:         ^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2226, in _aot_stage2a_partition
+[rank0]:     _partition_joint_graph_into_fw_bw(
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         fx_g,
+[rank0]:         ^^^^^
+[rank0]:     ...<4 lines>...
+[rank0]:         partition_fn,
+[rank0]:         ^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 1952, in _partition_joint_graph_into_fw_bw
+[rank0]:     fw_module, bw_module = partition_fn(
+[rank0]:                            ~~~~~~~~~~~~^
+[rank0]:         fx_g,
+[rank0]:         ^^^^^
+[rank0]:     ...<2 lines>...
+[rank0]:         static_lifetime_input_indices=fw_metadata.static_input_indices,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1787, in default_partition
+[rank0]:     fw_module, bw_module = _extract_fwd_bwd_modules(
+[rank0]:                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         joint_module,
+[rank0]:         ^^^^^^^^^^^^^
+[rank0]:     ...<4 lines>...
+[rank0]:         static_lifetime_input_nodes=static_lifetime_input_nodes,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1510, in _extract_fwd_bwd_modules
+[rank0]:     fwd_graph = _extract_graph_with_inputs_outputs(
+[rank0]:         joint_module.graph,
+[rank0]:     ...<19 lines>...
+[rank0]:         ignore_must_be_in_fw_bw=ignore_must_be_in_fw_bw,
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 690, in _extract_graph_with_inputs_outputs
+[rank0]:     raise AssertionError(f"Node {x} was invalid, but is output")
+[rank0]: AssertionError: Node permute_1306 was invalid, but is output
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 173, in <module>
+[rank3]:     control=[gpu_step(ctrl,ctrl_adam,config,grid,target,i,epoch) for i in range(count)]
+[rank3]:     ^^^^^^^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 122, in run
+[rank3]:     flag=torch.tensor(int(ready),device='cuda')
+[rank3]:                               ^^^^^^^^^^^^^^^
+[rank3]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+[rank3]:     return self.__get_result()
+[rank3]:            ~~~~~~~~~~~~~~~~~^^
+[rank3]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+[rank3]:     raise self._exception
+[rank3]:   File "/root/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+[rank3]:     result = self.fn(*self.args, **self.kwargs)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_e6_async.py", line 103, in compile_local
+[rank3]:     def compile_local():
+[rank3]:     
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 241, in prepare
+[rank3]:     if portable:
+[rank3]:     
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_common.py", line 60, in build_parallel_module_sepia
+[rank3]:     parallel_model_fn = aot_compile_joint_with_descriptors(
+[rank3]:         ap.joint_with_descriptors, fw_compiler=fw_compiler_fn, bw_compiler=ap.compiler_fn
+[rank3]:     )
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py", line 1525, in aot_compile_joint_with_descriptors
+[rank3]:     compiled_fn, _ = aot_stage2_compile(
+[rank3]:                      ~~~~~~~~~~~~~~~~~~^
+[rank3]:         jd._aot_state,
+[rank3]:         ^^^^^^^^^^^^^^
+[rank3]:     ...<3 lines>...
+[rank3]:         bw_compiler,
+[rank3]:         ^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 357, in aot_stage2_compile
+[rank3]:     return aot_stage2_autograd(
+[rank3]:         aot_state,
+[rank3]:     ...<3 lines>...
+[rank3]:         bw_compiler,
+[rank3]:     )
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2496, in aot_stage2_autograd
+[rank3]:     ) = _aot_stage2a_partition(
+[rank3]:         ~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         fx_g,
+[rank3]:         ^^^^^
+[rank3]:     ...<4 lines>...
+[rank3]:         partition_fn,
+[rank3]:         ^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2226, in _aot_stage2a_partition
+[rank3]:     _partition_joint_graph_into_fw_bw(
+[rank3]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         fx_g,
+[rank3]:         ^^^^^
+[rank3]:     ...<4 lines>...
+[rank3]:         partition_fn,
+[rank3]:         ^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 1952, in _partition_joint_graph_into_fw_bw
+[rank3]:     fw_module, bw_module = partition_fn(
+[rank3]:                            ~~~~~~~~~~~~^
+[rank3]:         fx_g,
+[rank3]:         ^^^^^
+[rank3]:     ...<2 lines>...
+[rank3]:         static_lifetime_input_indices=fw_metadata.static_input_indices,
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1787, in default_partition
+[rank3]:     fw_module, bw_module = _extract_fwd_bwd_modules(
+[rank3]:                            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         joint_module,
+[rank3]:         ^^^^^^^^^^^^^
+[rank3]:     ...<4 lines>...
+[rank3]:         static_lifetime_input_nodes=static_lifetime_input_nodes,
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 1510, in _extract_fwd_bwd_modules
+[rank3]:     fwd_graph = _extract_graph_with_inputs_outputs(
+[rank3]:         joint_module.graph,
+[rank3]:     ...<19 lines>...
+[rank3]:         ignore_must_be_in_fw_bw=ignore_must_be_in_fw_bw,
+[rank3]:     )
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py", line 690, in _extract_graph_with_inputs_outputs
+[rank3]:     raise AssertionError(f"Node {x} was invalid, but is output")
+[rank3]: AssertionError: Node permute_1306 was invalid, but is output
+W1204 11:15:43.573000 940 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1009 closing signal SIGTERM
+W1204 11:15:43.574000 940 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1010 closing signal SIGTERM
+W1204 11:15:43.574000 940 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1011 closing signal SIGTERM
+E1204 11:15:44.040000 940 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 3 (pid: 1012) of binary: /root/sj-tmp/ap-length/env126/bin/python
+Traceback (most recent call last):
+  File "/root/sj-tmp/ap-length/env126/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+    ~~~^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+loki_e6_async.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-04_11:15:44
+  host      : c42952a39b99
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1009) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-04_11:15:44
+  host      : c42952a39b99
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1010) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-04_11:15:44
+  host      : c42952a39b99
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1011) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-04_11:15:43
+  host      : c42952a39b99
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1012) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

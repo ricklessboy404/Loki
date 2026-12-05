@@ -1,0 +1,62 @@
+=== [E1] Step 1: Cold symbolic startup at 4-GPU S=1024 ===
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e1_trace.py", line 232, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e1_trace.py", line 106, in main
+[rank0]:     opt_1k_ref = ShardingOptimizer(
+[rank0]:         ap_1k_mat.gm, mesh4, True, repeated_subgraphs=True, fast_build=True, build_pulp=False, build_costs=False
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 320, in __init__
+[rank0]:     self.strats = self.build_sharding_metadata()
+[rank0]:                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 451, in build_sharding_metadata
+[rank0]:     strats[node] = get_placement_options_for_node(
+[rank0]:                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         self.mesh, node, user_strats, user_args, user_kwargs
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 724, in get_placement_options_for_node
+[rank0]:     return get_placement_options(mesh, node.target, specs, user_args, user_kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 386, in get_placement_options
+[rank0]:     propagate_tensor_meta(op, user_args, user_kwargs, out_strat)
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 69, in propagate_tensor_meta
+[rank0]:     new_tensor_meta, tensor_metas = _get_meta_tensors_for_op(op, user_args, user_kwargs)
+[rank0]:                                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 47, in _get_meta_tensors_for_op
+[rank0]:     out_t = op(*user_args, **user_kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/utils/_stats.py", line 29, in wrapper
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1707, in __torch_dispatch__
+[rank0]:     return self.dispatch(func, types, args, kwargs)
+[rank0]:            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 2495, in dispatch
+[rank0]:     return self._cached_dispatch_impl(func, types, args, kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1818, in _cached_dispatch_impl
+[rank0]:     return self._dispatch_impl(func, types, args, kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 2798, in _dispatch_impl
+[rank0]:     (flat_args, flat_arg_fake_tensors) = self.validate_and_convert_non_fake_tensors(
+[rank0]:                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         func, converter, flat_args, args_spec
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 3299, in validate_and_convert_non_fake_tensors
+[rank0]:     validated_args = [validate(a) for a in flat_args]
+[rank0]:                       ~~~~~~~~^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 3283, in validate
+[rank0]:     raise AssertionError(
+[rank0]:         f"Mixing fake modes NYI x.fake_mode={x_fake_mode} vs self={self}"
+[rank0]:     )
+[rank0]: AssertionError: Mixing fake modes NYI x.fake_mode=<torch._subclasses.fake_tensor.FakeTensorMode object at 0x7f30a9220b90> vs self=<torch._subclasses.fake_tensor.FakeTensorMode object at 0x7f3111cde7b0>

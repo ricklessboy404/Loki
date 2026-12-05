@@ -1,0 +1,226 @@
+2026-12-04T12:10:55.686+08:00 ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'loki_e5.py', 'e5_3_3_2', '3', '2', '0', '1', '1']
+W1204 12:10:57.191000 4804 torch/distributed/run.py:982] 
+W1204 12:10:57.191000 4804 torch/distributed/run.py:982] *****************************************
+W1204 12:10:57.191000 4804 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1204 12:10:57.191000 4804 torch/distributed/run.py:982] *****************************************
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 221, in <module>
+[rank2]:     main()
+[rank2]:     ~~~~^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 115, in main
+[rank2]:     old=compile_model(cfg,n,old_grid,1024)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 25, in compile_model
+[rank2]:     with ap:
+[rank2]:          ^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 368, in __enter__
+[rank2]:     sharding_optimizer = ShardingOptimizer(
+[rank2]:         self.gm,
+[rank2]:     ...<11 lines>...
+[rank2]:         strategy_radius=self.strategy_radius,
+[rank2]:     )
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 320, in __init__
+[rank2]:     self.strats = self.build_sharding_metadata()
+[rank2]:                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 451, in build_sharding_metadata
+[rank2]:     strats[node] = get_placement_options_for_node(
+[rank2]:                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         self.mesh, node, user_strats, user_args, user_kwargs
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 724, in get_placement_options_for_node
+[rank2]:     return get_placement_options(mesh, node.target, specs, user_args, user_kwargs)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 378, in get_placement_options
+[rank2]:     out_strat = get_op_strategy(op, op_schema)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/dtensor_sharding_helpers.py", line 361, in get_op_strategy
+[rank2]:     return propagator.op_strategy_funcs[op](op_schema)
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 1397, in reshape_strategy
+[rank2]:     input_tgt_placements, output_placements = propagate_shape_and_sharding(
+[rank2]:                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         input_src_spec.placements,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     ...<3 lines>...
+[rank2]:         strict_view,
+[rank2]:         ^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 675, in propagate_shape_and_sharding
+[rank2]:     input_tgt_placements, input_to_output_tensor_dims = propagator.analyze()
+[rank2]:                                                         ~~~~~~~~~~~~~~~~~~^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 811, in analyze
+[rank2]:     raise RuntimeError(
+[rank2]:     ...<3 lines>...
+[rank2]:     )
+[rank2]: RuntimeError: This operation would remove or reshape sharded dimension 1, which requires redistribution. Please redistribute the input first.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 221, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 115, in main
+[rank0]:     old=compile_model(cfg,n,old_grid,1024)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 25, in compile_model
+[rank0]:     with ap:
+[rank0]:          ^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 368, in __enter__
+[rank0]:     sharding_optimizer = ShardingOptimizer(
+[rank0]:         self.gm,
+[rank0]:     ...<11 lines>...
+[rank0]:         strategy_radius=self.strategy_radius,
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 320, in __init__
+[rank0]:     self.strats = self.build_sharding_metadata()
+[rank0]:                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 451, in build_sharding_metadata
+[rank0]:     strats[node] = get_placement_options_for_node(
+[rank0]:                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         self.mesh, node, user_strats, user_args, user_kwargs
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 724, in get_placement_options_for_node
+[rank0]:     return get_placement_options(mesh, node.target, specs, user_args, user_kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 378, in get_placement_options
+[rank0]:     out_strat = get_op_strategy(op, op_schema)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/dtensor_sharding_helpers.py", line 361, in get_op_strategy
+[rank0]:     return propagator.op_strategy_funcs[op](op_schema)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 1397, in reshape_strategy
+[rank0]:     input_tgt_placements, output_placements = propagate_shape_and_sharding(
+[rank0]:                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         input_src_spec.placements,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     ...<3 lines>...
+[rank0]:         strict_view,
+[rank0]:         ^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 675, in propagate_shape_and_sharding
+[rank0]:     input_tgt_placements, input_to_output_tensor_dims = propagator.analyze()
+[rank0]:                                                         ~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 811, in analyze
+[rank0]:     raise RuntimeError(
+[rank0]:     ...<3 lines>...
+[rank0]:     )
+[rank0]: RuntimeError: This operation would remove or reshape sharded dimension 1, which requires redistribution. Please redistribute the input first.
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 221, in <module>
+[rank1]:     main()
+[rank1]:     ~~~~^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 115, in main
+[rank1]:     old=compile_model(cfg,n,old_grid,1024)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 25, in compile_model
+[rank1]:     with ap:
+[rank1]:          ^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 368, in __enter__
+[rank1]:     sharding_optimizer = ShardingOptimizer(
+[rank1]:         self.gm,
+[rank1]:     ...<11 lines>...
+[rank1]:         strategy_radius=self.strategy_radius,
+[rank1]:     )
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 320, in __init__
+[rank1]:     self.strats = self.build_sharding_metadata()
+[rank1]:                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 451, in build_sharding_metadata
+[rank1]:     strats[node] = get_placement_options_for_node(
+[rank1]:                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         self.mesh, node, user_strats, user_args, user_kwargs
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 724, in get_placement_options_for_node
+[rank1]:     return get_placement_options(mesh, node.target, specs, user_args, user_kwargs)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 378, in get_placement_options
+[rank1]:     out_strat = get_op_strategy(op, op_schema)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/dtensor_sharding_helpers.py", line 361, in get_op_strategy
+[rank1]:     return propagator.op_strategy_funcs[op](op_schema)
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 1397, in reshape_strategy
+[rank1]:     input_tgt_placements, output_placements = propagate_shape_and_sharding(
+[rank1]:                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         input_src_spec.placements,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     ...<3 lines>...
+[rank1]:         strict_view,
+[rank1]:         ^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 675, in propagate_shape_and_sharding
+[rank1]:     input_tgt_placements, input_to_output_tensor_dims = propagator.analyze()
+[rank1]:                                                         ~~~~~~~~~~~~~~~~~~^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 811, in analyze
+[rank1]:     raise RuntimeError(
+[rank1]:     ...<3 lines>...
+[rank1]:     )
+[rank1]: RuntimeError: This operation would remove or reshape sharded dimension 1, which requires redistribution. Please redistribute the input first.
+[rank0]:[W1204 12:11:30.470171551 ProcessGroupNCCL.cpp:1641] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank1]:[W1204 12:11:30.616278730 ProcessGroupNCCL.cpp:1641] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank2]:[W1204 12:11:30.790812404 ProcessGroupNCCL.cpp:1641] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1204 12:11:33.267000 4804 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 4873 closing signal SIGTERM
+W1204 12:11:33.268000 4804 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 4874 closing signal SIGTERM
+W1204 12:11:33.269000 4804 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 4876 closing signal SIGTERM
+E1204 12:11:33.785000 4804 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 2 (pid: 4875) of binary: /root/sj-tmp/ap-length/env126/bin/python
+Traceback (most recent call last):
+  File "/root/sj-tmp/ap-length/env126/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+    ~~~^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+loki_e5.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-04_12:11:33
+  host      : c42952a39b99
+  rank      : 0 (local_rank: 0)
+  exitcode  : -15 (pid: 4873)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 4873
+[2]:
+  time      : 2026-12-04_12:11:33
+  host      : c42952a39b99
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 4874)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 4874
+[3]:
+  time      : 2026-12-04_12:11:33
+  host      : c42952a39b99
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 4876)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 4876
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-04_12:11:33
+  host      : c42952a39b99
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 4875) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

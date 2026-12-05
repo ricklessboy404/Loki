@@ -1,0 +1,29 @@
+# Python environments & caches
+.venv_repro/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Nested upstream repositories & local mirrors
+third_party/
+local_repro/upstream/
+local_repro/upstream_paper/
+
+# Archives & large binary checkpoints
+*.tar.gz
+*.zip
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# Large per-node plan cache snapshots
+*.exact.json
+
+# OS & temporary logs
+debug.log
+.DS_Store
+Thumbs.db

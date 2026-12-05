@@ -1,0 +1,459 @@
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] 
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] *****************************************
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] *****************************************
+=== [E4] Cold Startup at 4-GPU S=1024 ===
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+E4_COLD_1K: {"cold_symbolic_s": 63.59372493624687, "mat_1k_s": 3.382143519818783, "apply_1k": {"apply_common_s": 12.326961137354374, "aot_compile_s": 4.0329659804701805, "module_wrap_s": 0.00908215343952179, "apply_total_s": 16.369009271264076}, "steady_1k": {"mean_step_s": 1.6386305525898934, "median_step_s": 1.6324507668614388, "tokens_per_s": 2499.6482541633177, "peak_mem_gb": 7.15177059173584, "first_loss": 12.125, "last_loss": 12.125}}
+=== [E4] Transition -> S=2048 ===
+/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+E4_TRANSITION_S2048: {"target_seq_len": 2048, "cache_hit": false, "T_trace_s": 7.787735864520073, "T_trace_graph_s": 3.206275150179863, "T_trace_init_s": 4.324014484882355, "T_plan_s": 9.846690438687801, "T_apply_s": 16.19144979119301, "apply_detail": {"apply_common_s": 12.158975571393967, "aot_compile_s": 4.023387648165226, "module_wrap_s": 0.009071320295333862, "apply_total_s": 16.191434539854527}, "T_migrate_s": 0.1651396080851555, "T_total_pause_s": 33.99101570248604, "budget_recommended_high": 0.25, "coarsen_stats": {"raw_groups_before_coarsening": 773, "coarsened_groups_total": 187, "contracted_weak_root_nodes": 586, "frozen_unchanged_groups": 0, "frozen_tiny_byte_groups": 0, "active_groups_domain_gt_1": 172}, "migration": {"changed_parameter_tensors": 0, "logical_cross_rank_payload_bytes": 0, "unknown_payload_tensors": 0}, "steady_state": {"mean_step_s": 1.694565537571907, "median_step_s": 1.6935370825231075, "tokens_per_s": 4834.277470163872, "peak_mem_gb": 13.698345184326172, "first_loss": 12.0, "last_loss": 12.125}}
+=== [E4] Transition -> S=4096 ===
+[rank3]:[W1129 16:01:42.915400365 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank1]:[W1129 16:01:42.934347445 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank2]:[W1129 16:01:42.943298484 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank0]:[W1129 16:01:42.951964994 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank2]:[W1129 16:01:42.179390183 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank2]:[W1129 16:01:42.290868027 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank3]:[W1129 16:01:42.350955205 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank0]:[W1129 16:01:42.351469851 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank3]:[W1129 16:01:42.351794079 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank0]:[W1129 16:01:43.353559157 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank1]:[W1129 16:01:43.395507339 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank1]:[W1129 16:01:43.396559061 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank0]:     mode_e2e_4gpu(args)
+[rank0]:     ~~~~~~~~~~~~~^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank0]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank0]:     loss.backward()
+[rank0]:     ~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank0]:     torch.autograd.backward(
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank0]:     _engine_run_backward(
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         tensors,
+[rank0]:         ^^^^^^^^
+[rank0]:     ...<5 lines>...
+[rank0]:         accumulate_grad=True,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank0]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:         t_outputs, *args, **kwargs
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )  # Calls into the C++ engine to run the backward pass
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank0]:     return self._get_user_fn()(self, *args)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank0]:     return CompiledFunction._bwd_fn(
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         flat_args,
+[rank0]:         ^^^^^^^^^^
+[rank0]:     ...<5 lines>...
+[rank0]:         CompiledFunction._double_backward,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank0]:     return call_func_at_runtime_with_args(
+[rank0]:         compiled_bw,
+[rank0]:     ...<2 lines>...
+[rank0]:         disable_amp=disable_amp,
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank0]:     out = normalize_as_list(f(args))
+[rank0]:                             ~^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank0]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank0]:     return self.run(initial_env=env)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank0]:     self.env[node] = self.run_node(node)
+[rank0]:                      ~~~~~~~~~~~~~^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank0]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank0]:     return target(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088057 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank0]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank0]: Original traceback:
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank0]:     res = self._export_root(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank0]:     output = super().forward(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank0]:     return torch.nn.functional.cross_entropy(
+[rank0]:     
+
+[rank0]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank3]:     main()
+[rank3]:     ~~~~^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank3]:     mode_e2e_4gpu(args)
+[rank3]:     ~~~~~~~~~~~~~^^^^^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank3]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank3]:     loss.backward()
+[rank3]:     ~~~~~~~~~~~~~^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank3]:     torch.autograd.backward(
+[rank3]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank3]:     _engine_run_backward(
+[rank3]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         tensors,
+[rank3]:         ^^^^^^^^
+[rank3]:     ...<5 lines>...
+[rank3]:         accumulate_grad=True,
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank3]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:         t_outputs, *args, **kwargs
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )  # Calls into the C++ engine to run the backward pass
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank3]:     return self._get_user_fn()(self, *args)
+[rank3]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank3]:     return CompiledFunction._bwd_fn(
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         flat_args,
+[rank3]:         ^^^^^^^^^^
+[rank3]:     ...<5 lines>...
+[rank3]:         CompiledFunction._double_backward,
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank3]:     return call_func_at_runtime_with_args(
+[rank3]:         compiled_bw,
+[rank3]:     ...<2 lines>...
+[rank3]:         disable_amp=disable_amp,
+[rank3]:     )
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank3]:     out = normalize_as_list(f(args))
+[rank3]:                             ~^^^^^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank3]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank3]:     return self.run(initial_env=env)
+[rank3]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank3]:     self.env[node] = self.run_node(node)
+[rank3]:                      ~~~~~~~~~~~~~^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank3]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank3]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank3]:     return target(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank3]:     return self._op(*args, **kwargs)
+[rank3]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 3 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088060 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank3]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank3]: Original traceback:
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank3]:     res = self._export_root(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank3]:     output = super().forward(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank3]:     return torch.nn.functional.cross_entropy(
+[rank3]:     
+
+[rank3]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank2]:     main()
+[rank2]:     ~~~~^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank2]:     mode_e2e_4gpu(args)
+[rank2]:     ~~~~~~~~~~~~~^^^^^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank2]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank2]:     loss.backward()
+[rank2]:     ~~~~~~~~~~~~~^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank2]:     torch.autograd.backward(
+[rank2]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank2]:     _engine_run_backward(
+[rank2]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         tensors,
+[rank2]:         ^^^^^^^^
+[rank2]:     ...<5 lines>...
+[rank2]:         accumulate_grad=True,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank2]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:         t_outputs, *args, **kwargs
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )  # Calls into the C++ engine to run the backward pass
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank2]:     return self._get_user_fn()(self, *args)
+[rank2]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank2]:     return CompiledFunction._bwd_fn(
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         flat_args,
+[rank2]:         ^^^^^^^^^^
+[rank2]:     ...<5 lines>...
+[rank2]:         CompiledFunction._double_backward,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank2]:     return call_func_at_runtime_with_args(
+[rank2]:         compiled_bw,
+[rank2]:     ...<2 lines>...
+[rank2]:         disable_amp=disable_amp,
+[rank2]:     )
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank2]:     out = normalize_as_list(f(args))
+[rank2]:                             ~^^^^^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank2]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank2]:     return self.run(initial_env=env)
+[rank2]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank2]:     self.env[node] = self.run_node(node)
+[rank2]:                      ~~~~~~~~~~~~~^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank2]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank2]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank2]:     return target(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank2]:     return self._op(*args, **kwargs)
+[rank2]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 2 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088059 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank2]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank2]: Original traceback:
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank2]:     res = self._export_root(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank2]:     output = super().forward(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank2]:     return torch.nn.functional.cross_entropy(
+[rank2]:     
+
+[rank2]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank1]:     main()
+[rank1]:     ~~~~^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank1]:     mode_e2e_4gpu(args)
+[rank1]:     ~~~~~~~~~~~~~^^^^^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank1]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank1]:     loss.backward()
+[rank1]:     ~~~~~~~~~~~~~^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank1]:     torch.autograd.backward(
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank1]:     _engine_run_backward(
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         tensors,
+[rank1]:         ^^^^^^^^
+[rank1]:     ...<5 lines>...
+[rank1]:         accumulate_grad=True,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank1]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:         t_outputs, *args, **kwargs
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )  # Calls into the C++ engine to run the backward pass
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank1]:     return self._get_user_fn()(self, *args)
+[rank1]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank1]:     return CompiledFunction._bwd_fn(
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         flat_args,
+[rank1]:         ^^^^^^^^^^
+[rank1]:     ...<5 lines>...
+[rank1]:         CompiledFunction._double_backward,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank1]:     return call_func_at_runtime_with_args(
+[rank1]:         compiled_bw,
+[rank1]:     ...<2 lines>...
+[rank1]:         disable_amp=disable_amp,
+[rank1]:     )
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank1]:     out = normalize_as_list(f(args))
+[rank1]:                             ~^^^^^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank1]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank1]:     return self.run(initial_env=env)
+[rank1]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank1]:     self.env[node] = self.run_node(node)
+[rank1]:                      ~~~~~~~~~~~~~^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank1]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank1]:     return target(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank1]:     return self._op(*args, **kwargs)
+[rank1]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 1 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088058 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank1]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank1]: Original traceback:
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank1]:     res = self._export_root(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank1]:     output = super().forward(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank1]:     return torch.nn.functional.cross_entropy(
+[rank1]:     
+
+[rank1]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+W1129 16:01:55.480000 6226 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 6294 closing signal SIGTERM
+W1129 16:01:55.481000 6226 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 6295 closing signal SIGTERM
+W1129 16:01:55.481000 6226 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 6296 closing signal SIGTERM
+E1129 16:01:56.011000 6226 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 3 (pid: 6297) of binary: /root/sj-tmp/ap-length/env126/bin/python
+Traceback (most recent call last):
+  File "/root/sj-tmp/ap-length/env126/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+    ~~~^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-29_16:01:56
+  host      : c42952a39b99
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 6294) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-29_16:01:56
+  host      : c42952a39b99
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 6295) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-29_16:01:56
+  host      : c42952a39b99
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 6296) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-29_16:01:55
+  host      : c42952a39b99
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 6297) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

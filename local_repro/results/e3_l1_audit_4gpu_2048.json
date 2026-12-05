@@ -1,0 +1,55 @@
+{
+  "cards": 4,
+  "seq_len": 2048,
+  "placeholders_exact_match": true,
+  "outputs_exact_match": true,
+  "op_hist_exact_match": true,
+  "op_hist_diff": {},
+  "call_seq_exact_match": true,
+  "joint_collectives_exact_match": true,
+  "fw_collectives_exact_match": true,
+  "bw_collectives_exact_match": true,
+  "param_consumer_layers_exact_match": true,
+  "cross_layer_binding_bugs": [],
+  "variants": {
+    "B1-Native": {
+      "timings": {
+        "apply_common_s": 37.612968638539314,
+        "mark_fsdp_s": 0.009015746414661407,
+        "aot_compile_joint_s": 9.615895338356495,
+        "apply_total_no_alloc_s": 47.23787972331047
+      },
+      "joint_call_nodes": 19316,
+      "joint_collectives": 1868,
+      "fw_call_nodes": 6418,
+      "bw_call_nodes": 13717
+    },
+    "E3-Sepia": {
+      "timings": {
+        "sepia_detail": {
+          "prep_s": 0.5490051209926605,
+          "templated_lower_and_cleanup_s": 7.710631266236305,
+          "finalize_dce_shard_params_s": 0.8798234909772873,
+          "update_descriptors_s": 0.039458535611629486,
+          "apply_common_total_s": 9.180990189313889,
+          "total_segments": 55,
+          "template_misses": 2,
+          "template_hits": 50,
+          "trunk_segments": 3,
+          "templated_nodes": 9022,
+          "trunk_nodes": 829
+        },
+        "apply_common_s": 9.183288380503654,
+        "mark_fsdp_s": 0.008894547820091248,
+        "aot_compile_joint_s": 9.76105560362339,
+        "apply_total_no_alloc_s": 18.953238531947136
+      },
+      "joint_call_nodes": 19316,
+      "joint_collectives": 1868,
+      "fw_call_nodes": 6418,
+      "bw_call_nodes": 13717
+    }
+  },
+  "speedup_apply_common_x": 4.095806107798222,
+  "speedup_apply_total_x": 2.4923381639336943
+}

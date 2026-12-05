@@ -1,0 +1,39 @@
+=== [E2] Part 1: 4-GPU S=1024 -> S=2048 ===
+FAST_COST_VERIFY: {'checked_nodes': 80, 'max_abs_diff_us': 0.0}
+E2_B1_FULL: {"plan_s": 39.75053980201483, "build_s": 18.798246197402477, "solve_s": 19.37145809084177, "groups": 763, "objective_us": 1002305.1491738606, "changed_parameter_nodes": 3, "changed_parameter_elements": 4194304, "boundary_comm_us": 47018.84853515625}
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e2_plan.py", line 262, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e2_plan.py", line 107, in main
+[rank0]:     eng_c.get_solution(verbose=False)
+[rank0]:     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 162, in get_solution
+[rank0]:     result, solution = self._solve(verbose=verbose)
+[rank0]:                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 174, in _solve
+[rank0]:     self._build_problem()
+[rank0]:     ~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 343, in _build_problem
+[rank0]:     self._build_groups(paired_edges, flow_couplings)
+[rank0]:     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/sepia_plan.py", line 344, in _build_groups
+[rank0]:     group.choices = self._enumerate_choices(members, allow, adj)
+[rank0]:                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 795, in _enumerate_choices
+[rank0]:     dfs(0, {})
+[rank0]:     ~~~^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 790, in dfs
+[rank0]:     dfs(i + 1, assign)
+[rank0]:     ~~~^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 790, in dfs
+[rank0]:     dfs(i + 1, assign)
+[rank0]:     ~~~^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 790, in dfs
+[rank0]:     dfs(i + 1, assign)
+[rank0]:     ~~~^^^^^^^^^^^^^^^
+[rank0]:   [Previous line repeated 989 more times]
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/approximate_sharding.py", line 788, in dfs
+[rank0]:     for val in sorted(candidates(m, assign)):
+[rank0]:                       ~~~~~~~~~~^^^^^^^^^^^
+[rank0]: RecursionError: maximum recursion depth exceeded

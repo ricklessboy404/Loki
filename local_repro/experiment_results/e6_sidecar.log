@@ -1,0 +1,39 @@
+2026-12-04T11:20:13.940885+08:00 sidecar
+W1204 11:20:15.483000 1536 torch/distributed/run.py:982] 
+W1204 11:20:15.483000 1536 torch/distributed/run.py:982] *****************************************
+W1204 11:20:15.483000 1536 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1204 11:20:15.483000 1536 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+Portable graph export failed; timing local rank binding Traceback (most recent call last):
+  File "/root/sj-tmp/sepia-20261129/loki_common.py", line 255, in publish
+    try:
+    
+  File "/root/sj-tmp/sepia-20261129/loki_common.py", line 245, in prepare
+    with cc.patch(compile_on_one_rank=True):
+                               ^^^^^^^^^^^^^
+  File "/root/sj-tmp/sepia-20261129/loki_common.py", line 54, in build_parallel_module_sepia
+    t0 = time.perf_counter()
+    
+  File "/root/sj-tmp/sepia-20261129/sepia_apply.py", line 548, in templated_apply_placement_common
+    parallel_gm = torch.fx.GraphModule(gm, parallel_graph)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 601, in __init__
+    _copy_attr(root, self, node.target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 304, in _copy_attr
+    orig = getattr(from_module, field)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1972, in __getattr__
+    raise AttributeError(
+        f"'{type(self).__name__}' object has no attribute '{name}'"
+    )
+AttributeError: 'GraphModule' object has no attribute '_opaque_obj0'
+
+background ready sidecar 1024 2048 34

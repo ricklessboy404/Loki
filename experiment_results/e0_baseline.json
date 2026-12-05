@@ -1,0 +1,68 @@
+{
+  "B0-Replay": {
+    "times": {
+      "trace_s": 33.00019586086273,
+      "plan_s": 4.499610222876072,
+      "apply_s": 58.962563797831535,
+      "migrate_s": 0.16053210198879242,
+      "pause_s": 96.62290198355913
+    },
+    "raw_pause_s": 97.82630844414234,
+    "tokens_per_second": 3056.1516875435386,
+    "step_mean_s": 2.680495223253965,
+    "max_memory_gb": 18.0974,
+    "migration_bytes": 0,
+    "changed_params": 0,
+    "first_5_target_losses": [
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125
+    ]
+  },
+  "B1-Full": {
+    "times": {
+      "trace_s": 32.81193666160107,
+      "plan_s": 41.5973224490881,
+      "apply_s": 50.06854813545942,
+      "migrate_s": 0.16479042917490005,
+      "pause_s": 124.64259767532349
+    },
+    "raw_pause_s": 125.34081361442804,
+    "tokens_per_second": 4277.241337584238,
+    "step_mean_s": 1.915253162831068,
+    "max_memory_gb": 12.226,
+    "migration_bytes": 12582912,
+    "changed_params": 3,
+    "first_5_target_losses": [
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125
+    ]
+  },
+  "B2-FrozenHT-Pinned": {
+    "times": {
+      "trace_s": 33.232015416026115,
+      "plan_s": 34.6272676512599,
+      "apply_s": 50.82760086655617,
+      "migrate_s": 0.15698660165071487,
+      "pause_s": 118.8438705354929
+    },
+    "raw_pause_s": 119.30359817296267,
+    "tokens_per_second": 4470.900094611337,
+    "step_mean_s": 1.8322932355105876,
+    "max_memory_gb": 18.0275,
+    "migration_bytes": 0,
+    "changed_params": 0,
+    "first_5_target_losses": [
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125
+    ]
+  }
+}

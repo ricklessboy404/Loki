@@ -1,0 +1,140 @@
+# Loki（原 Sepia）研究日志 / Research Log
+
+> **用途说明**：本日志用于记录项目从立项、原型实验到论文与后续优化的完整时间线、核心发现与待办任务，方便新加入的 AI 协作者（如 ChatGPT）或团队成员快速对齐上下文。**后续每次有新实验、代码改动或重要结论，均应按日期追加到本日志中。**
+
+---
+
+## 当前项目状态速览（给新协作者的快速上手指南）
+
+- **项目名称**：**Loki**（早期文档与 `paper/main.tex` 初稿中曾用名 **Sepia**，代码已统一更名为 `Loki`）
+- **研究目标**：打造面向动态大模型训练的联合设计全自动并行系统，消除 PyTorch + Meta AutoParallel 在动态负载变化（序列变长、弹性扩缩容）下的**在线重配置停顿**与**规划求解瓶颈**。
+- **固定真机环境**：单机 `4 × NVIDIA RTX 3090 (24 GiB)`，Python `3.13.5`，PyTorch `2.14.1+cu126`，基准模型 `Qwen3-0.6B`（28 层，`bfloat16` 参数 + `float32` 归约 + AdamW，`Batch=4`）。
+- **已完成里程碑（`E0–E6` + 本地 `P2` 诊断与求解器修复）**：
+  - 同步全链路停顿从原生 `124.64 s` 压缩至 `34.00 s`（**`3.67×`** 加速，`4` 卡 `S=1024 → 2048`）；`4 → 2` 卡弹性缩容从 `95.04 s` 压缩至 `19.89 s`（**`4.78×`**）；
+  - 突破跨进程交付瓶颈（Sidecar 独立第 5 进程 CPU 隔离 + 纯源码级提取 + 通用分片算子 `loki::select_shard`），将前台提交停顿从 `34.91 s` 降至 **`0.706 s`**（**`49.4×`**），前台拖慢仅 `-1.92%～+0.19%`，20 步 Loss 最大误差 `0.0`；
+  - 完成 `P2` 纯 CPU 诊断（`759→192` 合并审计、4B/8B 16 卡编译扩展性）并彻底修复 `LokiSolver` 在 8B 上的质量退化（从 `+2.2%～+24.7%` 压至 `-0.14%～-0.34%`）。
+- **当前主线待办（接下来按顺序推进）**：
+  1. 在 `4 × RTX 3090` 上对代价估计器（Estimator）做**真机排名体检**（检验预测排名是否与实测一致，决定是否换为轻量 Profile-based 实测查表），并顺手摸底 `torch.compile` 接入影响；
+  2. 依托 PyTorch 原生流水线原语为系统补齐 **PP（流水线并行）与分层 3D 规划**，消除 16 卡 3D 组合爆炸超时，跑通含 PP 的多策略动态切换；
+  3. 补齐开 AC 跑通 `S=4096` 与外部基线长轨迹对比实验，随后按完整系统 **Loki** 重写 [main.tex](file:///e:/Auto%20Parallel%20Gemini/paper/main.tex) 并补齐英文配图。
+
+---
+
+## 按时间线研究记录
+
+### 2026-12-04｜规范升级、项目更名 Loki 与异步/迁移实验派活
+- **工程规范更新（[AGENTS.md](file:///e:/Auto%20Parallel%20Gemini/AGENTS.md)）**：
+  - 新增**算家云 SSH 跳板网关连接规范**（使用 `paramiko` `invoke_shell` 固定握手时序，规避 `exec` 禁用与二级回车延迟）；
+  - 新增**实验设计泛化性与外部有效性规范**（避免单点特例陷阱，要求覆盖多方向拓扑、比例敏感度与退化边界）；
+  - 新增**顶会（OSDI / SOSP）图表设计规范**（禁用 `E1`/`E5-1` 等内部代号作为图表标签，按分析目的选用堆叠柱状图、二维热力图、时间线+甘特图、折线/CDF 图）。
+- **下一阶段任务规划（[task_loki_async_and_migrate_for_gpt.md](file:///e:/Auto%20Parallel%20Gemini/task_loki_async_and_migrate_for_gpt.md)）**：
+  - 项目在最新任务书中正式使用 **Loki（原 Sepia）** 命名，锁定 **E5** 与 **E6** 两组实证实验：
+    - **E5（在线分布式状态迁移 $W_A \to W_B$）**：包含 `E5-1`（4 卡强制非零分片重排：仅参数 vs 参数+AdamW 状态）、`E5-2`（`25%` 局部改写 vs `100%` 全模型改写的增量差集优化对比）、`E5-3`（$n, m \in \{1,2,3,4\}, n \neq m$ 共 12 组有向扩缩容在线迁移，禁走磁盘）。
+    - **E6（后台异步重配置与前台重叠）**：对比 `E6-Base`（全同步）、`E6-Async-Multi`（4 进程各自异步）、`E6-Async-Rank0`（Rank 0 兼职）、`E6-Async-Sidecar`（独立第 5 进程 + `os.nice(10)` + `taskset` CPU 隔离）以及 `E6-Async-Sidecar-Dyn`（`1024 → 2048 → 1024` 双向连续切换稳定性）。
+  - **预期产出**：`e5_online_migration.json`、`e6_async_overlap.json`、`e5_e6_run.log` 及 `fig5`–`fig8` 四张顶会标准图表。
+- **协作文档整理**：创建本 [RESEARCH_LOG.md](file:///e:/Auto%20Parallel%20Gemini/RESEARCH_LOG.md)，便于后续跨 AI 协作与进度持续追加。
+- **远端实机核对（ChatGPT 启动前检查）**：
+  - 定位远端代码目录 `/root/sj-tmp/sepia-20261129`（4 × RTX 3090 空闲，Python `3.13.5`、PyTorch `2.14.1+cu126`、CUDA `12.6`、NCCL `2.29.3`），部署目录无 Git 元数据。
+  - 核实远端 `E3/E4` 实际使用的随机种子为：权重初始化 `20261126`，确定性输入序列 `53000 + step`（与任务书草案中写的占位符 `seed = 42` 存在冲突，已确认统一**完整沿用 `20261126` + `53000 + step`**，以保持 `E0–E6` 全链路数值与 Loss 可比）。
+- **接管并完成 E5（在线状态迁移）与 E6（后台异步重叠）实证评测**：
+  - **背景与接管过程**：ChatGPT 在 `11:01–11:53` 完成 `E5-1`、`E5-2` 首组及 `E6` 五组脚本编写与首轮运行后额度耗尽，由 Antigravity 接管远端环境继续执行与排障。
+  - **E5 实测结果（`PASS`，含 `4↔2` 弹性在线迁移与真实边界暴露）**：
+    - `E5-1`（4 卡 `S=1024→2048` 强制非零分片重排）：仅参数迁移 `1,050.15 MB` 耗时 `0.553 s`；完整参数+AdamW 状态迁移 `3,150.46 MB` 耗时 `1.600 s`（其中优化器状态占 `1.064 s`、`66.5%`），`10` 步 Loss 最大误差 `0.0`。
+    - `E5-2`（增量差集优化）：`25%` 层变动时，差集优化将迁移量从 `4,958.42 MB` 降至 `787.62 MB`（**-84.1%**），总耗时从 `2.092 s` 降至 `0.569 s`（**3.67×** 加速）；`100%` 层变动时从 `2.172 s` 降至 `1.610 s`，误差均 `0.0`。
+    - `E5-3`（$n \to m$ 弹性在线迁移，禁走磁盘）：修正 `loki_e5.py` 中 2 卡沿用 `E4` 的一维网格 `(2,)` 后，**`4 → 2` 缩容**（`1.731 s`、`4,263.3 MB`）与 **`2 → 4` 扩容**（`1.933 s`、`4,470.4 MB`）均以 `0.0` 误差 `PASS`；同时如实测出 PyTorch/AutoParallel 对 `k=1`（不支持单卡 DTensor 分片）与 `k=3`（`Batch=4` 不可被 `3` 整除触发 `unevenly sharded tensor`）的原生限制。
+  - **E6 实测结果（`PARTIAL`：CPU 隔离完全达标，跨进程图序列化受限于 PyTorch 内部机制）**：
+    - `E6-Base`（同步）：`T_commit_pause = 34.910 s`。
+    - `E6-Async-Multi`（4 进程异步）：停顿压至 `0.187 s`，但后台 CPU 争抢导致前台步均耗时暴涨 **`+2,087.0%`**（`1.64 s → 35.92 s`）。
+    - `E6-Async-Rank0`（Rank 0 线程兼职）：前台拖慢 `+1,633.8%`，且多线程下触发 `AssertionError: Expected current_device_default to be a tensor` 回退，停顿达 `49.994 s`。
+    - `E6-Async-Sidecar`（独立第 5 进程 + `os.nice(10)` + `taskset` CPU 隔离）：**前台拖慢成功压至 `+4.20%`**（`Dyn` 双向切换 `1024 → 2048 → 1024` 为 `+4.04%` 与 `-0.13%`），远低于 `≤ 15%` 目标，且数值误差 `0.0`（相对 L2 `0.00023–0.00035`）；但受限于 PyTorch `2.14.1` 的 `GraphPickler` 无法跨进程序列化含 `FakeTensorMode` `WeakValueDictionary` 引用的 `AOTAutograd`/`DTensor` 计算图，前台仍需本地执行 `apply` 残余（`T_commit_pause = 24.623 s`，`Dyn` 为 `23.852 s / 22.972 s`），按规范客观判定为 **`PARTIAL`**。
+  - **产出文件**：[e5_online_migration.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e5_online_migration.json)、[e6_async_overlap.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e6_async_overlap.json)、[e5_e6_run.log](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e5_e6_run.log) 及 [fig5_migration_cost_breakdown.png](file:///e:/Auto%20Parallel%20Gemini/experiment_results/figures/fig5_migration_cost_breakdown.png)、[fig6_elastic_n_to_m_heatmap.png](file:///e:/Auto%20Parallel%20Gemini/experiment_results/figures/fig6_elastic_n_to_m_heatmap.png)、[fig7_async_overlap_timeline.png](file:///e:/Auto%20Parallel%20Gemini/experiment_results/figures/fig7_async_overlap_timeline.png)、[fig8_async_pause_and_slowdown.png](file:///e:/Auto%20Parallel%20Gemini/experiment_results/figures/fig8_async_pause_and_slowdown.png)。
+- **突破跨进程 `T_apply` 图交付瓶颈（路线 1 vs 路线 2 实测对比，E6 全面 `PASS`）**：
+  - **背景与工程动机**：此前 `E6-Async-Sidecar` 因 PyTorch `GraphPickler` 无法序列化 `node.meta['val']`（`WeakValueDictionary` 闭包）而回退，前台仍承担 `24.623 s` 残余。本轮在 4 × RTX 3090 真机（`Qwen3-0.6B`，`Mesh=(2,2)`，`Batch=4`，`S=1024 → 2048` 及双向 `1024 → 2048 → 1024`）实测两条工程交付路线：
+  - **路线 1（`loki_handoff.py` `pack_stripped` + `bind`，判定 `FAIL`）**：验证剔除 `node.meta['val']` 后可在单进程成功导出并打包（`14.21 MB`，耗时 `28.042 s`），4 卡 `torchrun` 下亦可完成 `bind` 与权重迁移；但在第 1 步前向传播时，**Rank 1 触发 `RuntimeError: Could not resolve the process group registered under the name 1` 崩溃**。原因在于 `BundledAOTAutogradSerializableCallable` 的不透明二进制字节中硬编码了 Rank 0 的局部子通信组名称（`'1'`/`'3'`），Rank 1–3 上不存在同名组句柄且无法重映射。
+  - **路线 2（`loki_handoff_code.py` `pack_code` + `bind_code`，判定全面 `PASS`）**：彻底绕过 `GraphPickler`，改在 Sidecar 内完成分区后，提取纯 Python 源码级 `fw_code` / `bw_code` 与常量张量，并在 `bind_code` 中直接封装为 `torch.autograd.Function` 与目标参数槽位。推进中定位并修复两处多卡关键缺陷：
+    1. **通信组归一化补全**：将 `_normalize_c10d_groups` 从仅替换 `c10d_functional` 扩展至同时涵盖 `_dtensor` 算子（如 `shard_dim_alltoall`），消除 Rank 2 反向崩溃；
+    2. **通用分片坐标算子（根治首轮 20 步漂移 `relative_l2 = 0.012385`）**：比对 Rank 0 与 Rank 1 图代码后确认，原生非单卡编译路径会把当前进程坐标硬编码为前向 `8` 处、反向 `638` 处 `split_k[0]` 切片，而直接开启原生 `compile_on_one_rank=True` 会在 PyTorch `default_partition` 中触发 `AssertionError: Expected current_device_default to be a tensor`。为此新增符号化自定义算子 `loki::select_shard` 与 `rank_generic_sharding` 上下文，在降低图时将切分索引参数化为通信组轴编号（`outer`/`inner`/`world`），使 Rank 0 与 Rank 1 生成的前/反向源码实现 **100% 字节级一致**，各卡执行 `bind_code` 时再动态绑定本地分片坐标。
+  - **4 卡实测定量结果（4 卡最大值/范围，统一对比同策略 `prepare` 对照组）**：
+    - **同策略 4 卡广播诊断**（仅 Rank 0 打包并广播）：`SPEC_DIFFS_COUNT = 0`，单步 Loss 差 `0.0`，全卡最大梯度差 `0.000183`；20 步 AdamW `max_loss_error = 0.0`、`relative_l2 = 0.001302`。
+    - **端到端单向切换（`1024 → 2048`，[e6_sidecar_route2_rank0.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e6_sidecar_route2_rank0.json)）**：序列化包大小 `2,035,714 B`（约 `1.94 MiB`），导出错误 `None`；Sidecar 后台耗时 `39.003 s` 与 `24` 步训练完全重叠，前台拖慢 **`-1.92%`**（门槛 `≤ 15%`）；前台提交停顿由同步基线 `34.913 s` 和回退基线 `24.623 s` 骤降至 **`0.706 s`**（4 卡 `0.7065–0.7066 s`，分别提速 **`49.4×`** 与 **`34.9×`**，其中广播 `0.004–0.014 s`、本地绑定 `0.529–0.538 s`、状态迁移 `0.155–0.159 s`）；20 步后 **`max_loss_error = 0.0`**，4 卡全局参数 **`relative_l2 = 0.000388`**。
+    - **端到端双向动态切换（`1024 → 2048 → 1024`，[e6_sidecar_dyn_route2_rank0.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e6_sidecar_dyn_route2_rank0.json)）**：Phase 1（`1024 → 2048`）停顿 `0.706 s`、前台拖慢 `+0.19%`、误差 `0.0`、L2 `0.000323`；Phase 2（`2048 → 1024`）停顿 **`3.336 s`**（其中本地绑定仅 `0.506–0.523 s`，`2.805–2.817 s` 为 `2048` 低显存布局回切至 `1024` 高吞吐布局的状态跨卡重分片迁移）、前台拖慢 `+0.02%`、误差 `0.0`、L2 `0.000219`。
+  - **新增产出**：[e6_handoff_routes_summary.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e6_handoff_routes_summary.json)、[e6_sidecar_route2_rank0.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e6_sidecar_route2_rank0.json)、[e6_sidecar_dyn_route2_rank0.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/e6_sidecar_dyn_route2_rank0.json)、[fig9_handoff_routes_comparison.png](file:///e:/Auto%20Parallel%20Gemini/experiment_results/figures/fig9_handoff_routes_comparison.png) 及源码备份 [loki_handoff_code.py](file:///e:/Auto%20Parallel%20Gemini/remote_backup/loki_handoff_code.py)、[loki_e6_route2.py](file:///e:/Auto%20Parallel%20Gemini/remote_backup/loki_e6_route2.py)、[loki_handoff.py](file:///e:/Auto%20Parallel%20Gemini/remote_backup/loki_handoff.py)、[loki_e6_route1.py](file:///e:/Auto%20Parallel%20Gemini/remote_backup/loki_e6_route1.py)、[repro_route2_grad_check.py](file:///e:/Auto%20Parallel%20Gemini/remote_backup/repro_route2_grad_check.py)。
+
+---
+
+### 2026-11-30｜英文论文配图与汇报演示图表制作
+- **英文版实验结果图生成**：将 `fig1`–`fig4` 转为英文版，输出至 `experiment_results/figures_en/`：
+  - `fig1_end_to_end_pause_breakdown.png`
+  - `fig2_module_ablation_and_anti_pattern.png`
+  - `fig3_throughput_and_consistency.png`
+  - `fig4_memory_and_oom_boundary.png`
+- **原理示意图与组会/汇报 PPT 制作**（`figures/` 目录）：
+  - 场景与机制示意图：`fig_scenario_seq_len.png`、`fig_scenario_device_change.png`、`fig_shape_patch.png`；
+  - 汇报幻灯片：`slide_38_divide_and_conquer.pptx`（及 `v2`）、`slide_future_work.pptx`（及 `simple` 版）与对应导出图。
+
+---
+
+### 2026-11-29｜论文初稿搭建与 Sepia（`E0–E4`）全链路实机验证
+- **PPoPP 论文工程初始化**（`paper/` 目录）：
+  - 创建 [main.tex](file:///e:/Auto%20Parallel%20Gemini/paper/main.tex)、`references.bib`、[README.md](file:///e:/Auto%20Parallel%20Gemini/paper/README.md) 及 `sepia_overleaf.zip`，确立动态算子级自动并行重配置的核心叙事与三大瓶颈拆解（`T_trace`、`T_plan`、`T_apply`）。
+- **实验规划与派活文档**：
+  - 编写 [experiment_plan_sepia.md](file:///e:/Auto%20Parallel%20Gemini/experiment_plan_sepia.md) 与 [task_sepia_experiments_for_gpt.md](file:///e:/Auto%20Parallel%20Gemini/task_sepia_experiments_for_gpt.md)，设计 `E0`–`E4` 实验及 `L1`–`L4` 四级一致性校验标准。
+- **实机实验完成与结果汇总**（`experiment_results/` 及 [sepia_experiment_summary.md](file:///e:/Auto%20Parallel%20Gemini/sepia_experiment_summary.md)）：
+  - **E0 基线标定**：4 卡 `S=1024 → 2048` 下，原生 `B1-Full` 重配置总停顿 **`124.64 s`**（`trace 32.81 s + plan 41.60 s + apply 50.07 s + migrate 0.16 s`）；不重配的 `B0-Replay` 吞吐仅 `3,056.2 tokens/s`（峰值显存 `18.10 GB`）。
+  - **E1 (`T_trace`)**：通过符号图字面量补丁与重复子图聚类/策略骨架复用，耗时从 `33.12 s → 4.63 s`（**`7.15×`**，`1k→2k`）、`31.23 s → 4.62 s`（**`6.77×`**，`1k→4k`）；`4 → 2` 卡缩容时跨网格复用聚类，耗时从 `28.88 s → 3.43 s`（**`8.41×`**）。
+  - **E2 (`T_plan`)**：弱算子绑定图粗化将决策组从 `763` 压至 `191`，总体从 `40.29 s → 7.85 s`（**`5.13×`**，核心求解 `19.70 s → 1.26 s`），目标代价仅差 `+1.76%`。**反面消融**：发现“硬冻结 `<2%` 字节组”会锁死 `142/191` 个组并导致目标代价暴涨 `+111.92%`，已淘汰该设计并改用软摊销迁移代价。
+  - **E3 (`T_apply`) 与四级一致性校验**：对 1 个代表层做切分改写并平铺至其余 25 层，同时跳过无用 `recompile()`，耗时从 `46.73 s → 16.71 s`（**`2.80×`**）。`L1/L4` 前反向图 100% 逐节点一致，`L2/L3` 真实 NCCL 梯度/参数误差（`0.000366` / `0.001351`）与原生代码自身连跑两遍的浮点底噪完全一致。
+  - **E4 端到端与稳态吞吐**：4 卡变长停顿压至 **`34.00 s`（`3.67×`）**；`4 → 2` 卡缩容从 `95.04 s → 19.89 s`（**`4.78×`**，成功进入 30s 抢占宽限期）。独立冷启动 50 步稳态吞吐：`E2a/E2b` 达 `4,821.7 / 4,818.9 tokens/s`（较 `B1-Full` 的 `4,519.3 tokens/s` 提升 `+6.6%～+6.7%`）。
+  - **实测暴露的两项局限**：① 未开启激活重计算（AC）时，`S=4096 / 8192` 下仅 `float32 logits` 即占 `4.64 GiB`，`Replay` 与 `Sepia 自适应` 均发生 OOM；② `T_apply` 仍占停顿一半（`15.1–16.2 s`），且 4 进程冗余 CPU 构图/求解存在 `3–5 s` 竞争开销。
+- **中文图表产出**：生成 `experiment_results/figures/fig1`–`fig4`。
+
+### 2026-12-05｜Priority-2 纯 CPU 诊断、大尺度编译扩展性与 8B 表达力边界实验完成（本地 0 云成本）
+
+- **实验背景与方法**：基于隔离抽取的 `origin/kaijian/paper-submission` (`099ba29`) 副本（`local_repro/upstream_paper`）和 PyTorch 2.11.0 兼容垫片（`local_repro/p2_compat.py`），在本地 20 核 Windows CPU（`torch_threads=8`）上完成了 3 组纯 CPU 仿真与编译实测，全部跳过 `third_party/autoparallel` 修改，云开销 `0`。
+- **P2-A 审计诊断（`experiment_results/p2a_diagnostics.json`）**：
+  1. **旧方案错配为什么 `T_apply` 反而更慢**：`Qwen3-0.6B (28L, 2x2 Mesh, Batch=4)` 从 `S=1024` 方案直接重放至 `S=2048` 时，**3,215 / 10,272** 个策略节点与原生 2K 重算的最优分布不一致，导致 `apply` 阶段插出 **1,259** 个集合通信原语（`7.54 GB` / `7.02 GiB`，含 `+349` 个 AllGather）和 **8,564** 个重排辅助算子，对比原生 2K 重算（`936` 原语、`4.38 GB`、`7,504` 辅助算子）多出 **`+323` 次集合通信（`+72.0%` 通信字节）** 和 **`+2,486` 个 FX 图节点**，直接造成 Native `T_apply` 增加 **`+6.97 s`**（`46.66 s` vs `39.68 s`），Loki `T_apply` 同样多出 `+2.78 s`（`23.06 s` vs `20.28 s`）。这直接印证了“Plan 并不是稳定程序，沿用旧分布反而制造额外重排工作量”。
+  2. **`759 → 192` 算子合并审计**：合并掉了 `567` 个弱 Root 节点，保留 `192` 组（其中 `81` 个强计算锚点、`56` 个未收缩弱/边界节点、`39` 个耦合/Cast 节点、`16` 个参数与占位符）。**100%（567 / 567）被验证零通信开销**（`comm == 0.0 and trans == 0`），**95.6%（542 / 567）处于同层内部或主干局部**，主要成分为逐元素计算与类型转换（`301` 个，`53.1%`）和视图/形状/切片算子（`226` 个，`39.9%`）。
+- **P2-B 纯 CPU 大尺度编译扩展性（`experiment_results/p2b_cpu_scaling.json`）**：
+  - `Qwen3-0.6B (4 GPU 2x2, 1024→2048)`：Native `88.14 s` vs Loki `30.48 s`（**2.89×**），内存 `2.86 GiB` vs `3.07 GiB`，回本开关 **`0.88` 次**，代价差距 **`+5.71%`**。
+  - `Qwen3-4B (8 GPU 4x2, 2048→4096)`：Native `387.27 s` vs Loki `61.08 s`（**6.34×**），内存 `4.39 GiB` vs `4.69 GiB`，回本 **`0.20` 次**，代价差距 **`+5.92%`**。
+  - `LLaMA-3-8B + Selective AC (8 GPU 4x2, 2048→8192)`：Native `240.48 s` vs Loki `41.22 s`（**5.83×**），内存 `2.24 GiB` vs `2.55 GiB`，回本 **`0.24` 次**，代价差距 **`+9.42%`**。
+  - `LLaMA-3-8B + Selective AC (16 GPU 8x2 双机 IB, 2048→8192)`：Native `240.90 s` vs Loki `43.34 s`（**5.56×**），内存 `2.22 GiB` vs `2.56 GiB`，回本 **`0.24` 次**，代价差距 **`+10.96%`**。
+  - `LLaMA-3-8B + Selective AC (16 GPU 2x4x2 3D 无约束搜索)`：Native 与 Loki 均在 `480 s` 超时阈值触顶退出（诚实记录：`strategy_radius=None` 下 3D 网格候选空间爆炸）。
+- **P2-C `LLaMA-3-8B` 表达力边界验证（`experiment_results/p2c_expressiveness_ceiling.json`，`8 × H100 NVSwitch`，`Batch=8`，Selective AC，`S ∈ {2K, 8K, 16K, 32K}`）**：
+  - **正面发现**：逐算子自由规划（`Free Per-Op`）在 4 个序列长度上均稳定超越人工 2D 模板（`DP×TP+SP`）的最佳方案 **`+3.34% ~ +4.97%`**（相比单看特定网格如 `2x4`/`1x8` 可快达 `24.9%`）。
+  - **重要反面/诚实边界 1（基线优势收窄条件）**：在 `Batch=8 + 8×H100 (80 GiB) + Selective AC` 条件下，显存与批量都足够宽松，使纯 `FSDP (DP=8, TP=1)` 全程未 OOM，结果 `Free Per-Op` 仅在 `2K (+2.17%)` 和 `8K (+0.53%)` 略赢纯 FSDP，在 `16K` 与 `32K` 与纯 FSDP 基本打平（`+0.0007%` / `+0.0003%`）。因此要支撑“大幅超越所有手工命名基线”，后续必须在 `Batch < world_size`、关闭或弱化重计算导致 OOM 逼迫使用 2D TP、或非对称集群等真实受限体制下测。
+  - **重要反面/诚实边界 2（`SepiaSolver` 精度短板）**：在 `LLaMA-3-8B` 上，当前粗糙版 `Loki Coarsened (SepiaSolver)` 虽然求解只要 `7.7~29.8 s`（vs Native `196~304 s`），但端到端步时比 `Oracle Best Named` 反而慢 **`-2.17% ~ -12.74%`**（比 `Free Per-Op` 慢 `+2.21% ~ +17.08%`），说明粗粒度合图配对当前贪心选首策略及跳过局部精细修复造成了可观的计划质量退化，是下一步必须攻克的算法修复点。
+- **关键图表与脚本**：
+  - 诊断图：[`fig10_replay_and_coarsening_diagnostics.png`](experiment_results/figures/fig10_replay_and_coarsening_diagnostics.png)
+  - 扩展性图：[`fig11_cpu_scaling_8b_16gpu.png`](experiment_results/figures/fig11_cpu_scaling_8b_16gpu.png)
+  - 8B 表达力图：[`fig12_expressiveness_ceiling_8b.png`](experiment_results/figures/fig12_expressiveness_ceiling_8b.png)
+  - 脚本目录：`local_repro/p2_compat.py`、`local_repro/exp_p2a_diagnostics.py`、`local_repro/exp_p2b_cpu_scaling.py`、`local_repro/exp_p2c_expressiveness_ceiling.py`、`local_repro/plot_p2_results.py`。
+
+---
+
+### 2026-12-06｜统一 `Loki` 命名清理与 `LokiSolver` 8B 求解质量退化根治（本地 0 云成本）
+
+- **背景与目标**：清理 `local_repro/` 活跃脚本中残余的 `Sepia`/`sepia` 命名，并定位修复 `P2-C` 中 `LokiSolver` 在 `LLaMA-3-8B` 上相比 `Free Per-Op` 存在 `+2.21% ~ +24.65%` 步时代价退化的根本原因。
+- **关键诊断与根因定位**：
+  1. 隔离验证显示问题并非 `bp_patience=35` 早停所致（关闭早停使用原生 TRW-S 仍得相同 `461.42 ms`；关闭粗化仅保留 `enable_fast_cost=True` 即可在 `19.54 s` 内得出 `388.28 ms`）。
+  2. 真正根因有三点：**(a)** `_build_groups` 合并双输入算子（如 `mul_226` 并入 `scatter`）时，用上游更窄的 `allowed_out` 覆盖裁剪了下游大张量的 `Shard(0)` 候选；**(b)** 将 `convert_element_type`/`slice`/`dtype_cast`/`permute` 等节点强行无通信绑死到上游，阻塞了求解器在张量尺寸或精度更小的一侧插入 `AllGather`/`ReduceScatter`；**(c)** `LokiSolver._belief_propagation` 跳过了 `domain <= 1` 的受约束节点，导致固定节点无法在消息传递阶段向邻居传播 `BIG` 约束惩罚（造成 `Qwen3-0.6B` 冷启动在平台期早停退化）。
+- **关键改动（[loki_plan.py](file:///e:/Auto%20Parallel%20Gemini/local_repro/loki_plan.py) 及 `local_repro/*.py`）**：
+  - 完成 `local_repro/loki_common.py`、`loki_e6_base.py`、`exp_e1_trace.py`、`exp_e2_plan.py`、`exp_e2_gpu_verify.py`、`exp_e3_consistency_and_speed.py`、`exp_e4_e2e_and_elastic.py` 的 `Loki` 命名统一。
+  - 在 `_build_groups` 中增加 `set(mapping.values()) == set(v_outs)` 守卫，禁止粗化裁剪任何有效输出策略；移除 `_belief_propagation` 对 `domain <= 1` 节点的消息发送跳过。
+  - 在 `LokiSolver._solve()` 中实现**两阶段“粗化定界 → 展开精修”**：Stage 1 在粗化图上快速完成拉格朗日二分搜索（`max_iter=12, lam_tol=1e-3, bp_iters≤50, bp_patience≤12`）或单轮彻底搜索（紧约束路径）；Stage 2 复用 `_compute_cache`/`_edge_cache` 在原始未粗化图上以 Stage 1 的 $\lambda^*$ 执行单轮 TRW-S 精修与局部搜索（保留 `old_assign` 摊销迁移代价），并择优返回。
+- **实测结果与结论（全部 `PASS`，基于本地 20 核 CPU 仿真代价模型）**：
+  - **`LLaMA-3-8B`（`P2-C` 全部 16 组：`S ∈ {2K, 8K, 16K, 32K} × 4 网格`）**：求解时间由原生 `196.48 ~ 303.67 s` 降至 **`4.43 ~ 19.83 s`**（**`12.1× ~ 62.6×`** 加速）；步时目标代价相对 `Free Per-Op` 从原先 **`+2.21% ~ +24.65%`** 彻底扭转为 **`-0.14% ~ -0.34%`**（全部 16 组均略优于原生 `Free Per-Op` 基线）。
+  - **`Qwen3-0.6B`（`2×2` 网格，`S=1024 → 2048` 回归校验）**：冷启动求解耗时 **`8.37 s`**（对比原生 `20.86 s`，提速 **`2.49×`**），代价差距从 `P2-B` 的 `+5.71%` 压至 **`+0.084%`**；带 `P_old` 热启动耗时 **`7.84 s`**（提速 **`2.66×`**，含迁移惩罚项下仅 `+2.996%`）。
+- **产出文件**：更新 [loki_plan.py](file:///e:/Auto%20Parallel%20Gemini/local_repro/loki_plan.py)、[p2c_expressiveness_ceiling.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/p2c_expressiveness_ceiling.json) 与图表 [fig12_expressiveness_ceiling_8b.png](file:///e:/Auto%20Parallel%20Gemini/experiment_results/figures/fig12_expressiveness_ceiling_8b.png)。
+
+---
+
+## 后续追加模板（供每次进展更新使用）
+
+```markdown
+### YYYY-MM-DD｜简短标题（例如：E5/E6 实机实验完成）
+- **背景与目标**：一句话说明本次做了什么。
+- **关键改动 / 实验条件**：涉及的文件、代码改动或运行配置。
+- **实测结果与结论**：如实记录量化指标、对比基线、PASS/FAIL 判定及新发现的问题。
+- **产出文件**：列出新增或更新的 JSON / 日志 / 图表 / 论文路径。
+```

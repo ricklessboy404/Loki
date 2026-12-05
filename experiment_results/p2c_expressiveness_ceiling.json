@@ -1,0 +1,760 @@
+{
+  "meta": {
+    "model": "LLaMA-3-8B (32 layers, selective op AC)",
+    "hardware": "8 x H100 NVSwitch (AutoParallel built-in NCCL cost model)",
+    "global_batch": 8,
+    "param_memory_high": 0.25,
+    "seq_lens": [
+      2048,
+      8192,
+      16384,
+      32768
+    ]
+  },
+  "by_seq_len": [
+    {
+      "seq_len": 2048,
+      "meshes": {
+        "dp8_tp1": {
+          "mesh_id": "dp8_tp1",
+          "mesh_label": "DP=8, TP=1",
+          "seq_len": 2048,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 389506.0068955504,
+            "objective_ms": 389.5060068955504,
+            "solve_s": 203.2937435999993,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 388283.5143603192,
+            "objective_ms": 388.2835143603192,
+            "solve_s": 5.031628400000045,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 1.6366430999987642,
+              "stage1_solve_s": 1.9374165999979596,
+              "stage2_build_s": 0.12537529999826802,
+              "stage2_solve_s": 1.2691722000017762,
+              "stage1_lam": 176.0
+            },
+            "gap_vs_free_pct": -0.31385717128594887
+          },
+          "named_tp_sp": {
+            "status": "OK",
+            "note": "1D pure FSDP mesh: Named (DP=8, TP=1) matches Free 1D search space",
+            "objective_us": 389506.0068955504,
+            "objective_ms": 389.5060068955504,
+            "solve_s": 203.2937435999993,
+            "placement_diff_vs_free": 0,
+            "placement_diff_pct": 0.0
+          },
+          "status": "OK"
+        },
+        "dp1_tp8": {
+          "mesh_id": "dp1_tp8",
+          "mesh_label": "DP=1, TP=8",
+          "seq_len": 2048,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 389483.91830743634,
+            "objective_ms": 389.48391830743634,
+            "solve_s": 235.2240915000002,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 388261.4257722051,
+            "objective_ms": 388.2614257722051,
+            "solve_s": 16.02129319999949,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 130,
+              "contracted_weak_root_nodes": 332,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 120,
+              "two_stage_refined": true,
+              "stage1_build_s": 7.11804359999951,
+              "stage1_solve_s": 5.281708900001831,
+              "stage2_build_s": 0.7387676000071224,
+              "stage2_solve_s": 2.8367321000041557,
+              "stage1_lam": 176.0
+            },
+            "gap_vs_free_pct": -0.31387497089578464
+          },
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 451838.21552656795,
+            "objective_ms": 451.8382155265679,
+            "solve_s": 234.5128278000011,
+            "groups": 462,
+            "placement_diff_vs_free": 7485,
+            "placement_diff_pct": 85.80763498796286
+          },
+          "status": "OK"
+        },
+        "dp2_tp4": {
+          "mesh_id": "dp2_tp4",
+          "mesh_label": "DP=2, TP=4",
+          "seq_len": 2048,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 381230.2943560046,
+            "objective_ms": 381.2302943560046,
+            "solve_s": 236.00208310000016,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 380007.80182077346,
+            "objective_ms": 380.00780182077347,
+            "solve_s": 19.826442400000815,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 8.080794800000149,
+              "stage1_solve_s": 7.6649580000012065,
+              "stage2_build_s": 0.7251350000005914,
+              "stage2_solve_s": 3.3155842999985907,
+              "stage1_lam": 88.0
+            },
+            "gap_vs_free_pct": -0.32067035420054213
+          },
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 398405.6320030777,
+            "objective_ms": 398.4056320030777,
+            "solve_s": 231.66485140000077,
+            "groups": 462,
+            "placement_diff_vs_free": 7067,
+            "placement_diff_pct": 81.01570560586954
+          },
+          "status": "OK"
+        },
+        "dp4_tp2": {
+          "mesh_id": "dp4_tp2",
+          "mesh_label": "DP=4, TP=2",
+          "seq_len": 2048,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 381686.53099180025,
+            "objective_ms": 381.6865309918002,
+            "solve_s": 236.04624599999806,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 380464.038456569,
+            "objective_ms": 380.464038456569,
+            "solve_s": 17.897693300001265,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 8.298074899998028,
+              "stage1_solve_s": 5.685613100002229,
+              "stage2_build_s": 0.734533000002557,
+              "stage2_solve_s": 3.1310842000020784,
+              "stage1_lam": 160.0
+            },
+            "gap_vs_free_pct": -0.3202870512759829
+          },
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 399050.0788838544,
+            "objective_ms": 399.0500788838544,
+            "solve_s": 233.2369507000003,
+            "groups": 462,
+            "placement_diff_vs_free": 1985,
+            "placement_diff_pct": 22.755932591998167
+          },
+          "status": "OK"
+        }
+      },
+      "summary": {
+        "oracle_best_named_mesh": "dp8_tp1",
+        "oracle_best_named_ms": 389.5060068955504,
+        "best_free_per_op_mesh": "dp2_tp4",
+        "best_free_per_op_ms": 381.2302943560046,
+        "best_loki_coarsened_mesh": "dp2_tp4",
+        "best_loki_coarsened_ms": 380.00780182077347,
+        "free_speedup_vs_oracle_named_pct": 2.170790900425578,
+        "loki_speedup_vs_oracle_named_pct": 2.499476334240279,
+        "loki_step_time_diff_vs_free_pct": -0.32067035420053447
+      }
+    },
+    {
+      "seq_len": 8192,
+      "meshes": {
+        "dp8_tp1": {
+          "mesh_id": "dp8_tp1",
+          "mesh_label": "DP=8, TP=1",
+          "seq_len": 8192,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 1448281.0274395857,
+            "objective_ms": 1448.2810274395856,
+            "solve_s": 242.94937019999998,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 1443391.0572986607,
+            "objective_ms": 1443.3910572986608,
+            "solve_s": 4.839826100003847,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 1.4877803999988828,
+              "stage1_solve_s": 1.8841857999941567,
+              "stage2_build_s": 0.1434808999983943,
+              "stage2_solve_s": 1.2754970000023604,
+              "stage1_lam": 448.0
+            },
+            "gap_vs_free_pct": -0.33763959123112197
+          },
+          "named_tp_sp": {
+            "status": "OK",
+            "note": "1D pure FSDP mesh: Named (DP=8, TP=1) matches Free 1D search space",
+            "objective_us": 1448281.0274395857,
+            "objective_ms": 1448.2810274395856,
+            "solve_s": 242.94937019999998
+          },
+          "status": "OK"
+        },
+        "dp1_tp8": {
+          "mesh_id": "dp1_tp8",
+          "mesh_label": "DP=1, TP=8",
+          "seq_len": 8192,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 1448258.6730871294,
+            "objective_ms": 1448.2586730871294,
+            "solve_s": 277.3252508999976,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 1443368.7029462045,
+            "objective_ms": 1443.3687029462044,
+            "solve_s": 15.628868300002068,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 130,
+              "contracted_weak_root_nodes": 332,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 120,
+              "two_stage_refined": true,
+              "stage1_build_s": 7.0064108000005945,
+              "stage1_solve_s": 4.9748069000052055,
+              "stage2_build_s": 0.7270695000042906,
+              "stage2_solve_s": 2.86563390000083,
+              "stage1_lam": 448.0
+            },
+            "gap_vs_free_pct": -0.33764480281007936
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 1809610.449108392,
+            "objective_ms": 1809.610449108392,
+            "solve_s": 233.35980689999997,
+            "groups": 462
+          }
+        },
+        "dp4_tp2": {
+          "mesh_id": "dp4_tp2",
+          "mesh_label": "DP=4, TP=2",
+          "seq_len": 8192,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 1440586.7176300979,
+            "objective_ms": 1440.5867176300978,
+            "solve_s": 278.15668209999785,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 1436018.0138071985,
+            "objective_ms": 1436.0180138071985,
+            "solve_s": 16.556573100002424,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 8.023477500006265,
+              "stage1_solve_s": 4.760316400002921,
+              "stage2_build_s": 0.7031896999978926,
+              "stage2_solve_s": 3.0197140000018408,
+              "stage1_lam": 240.0
+            },
+            "gap_vs_free_pct": -0.3171418816366244
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 1488676.8777160577,
+            "objective_ms": 1488.6768777160578,
+            "solve_s": 234.89334410000083,
+            "groups": 462
+          }
+        },
+        "dp2_tp4": {
+          "mesh_id": "dp2_tp4",
+          "mesh_label": "DP=2, TP=4",
+          "seq_len": 8192,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 1461863.5229223322,
+            "objective_ms": 1461.863522922332,
+            "solve_s": 278.19580159999896,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 1459824.5864728033,
+            "objective_ms": 1459.8245864728033,
+            "solve_s": 18.427945200004615,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 8.012325800002145,
+              "stage1_solve_s": 6.975958600000013,
+              "stage2_build_s": 0.7497271000029286,
+              "stage2_solve_s": 2.645082499999262,
+              "stage1_lam": 88.0
+            },
+            "gap_vs_free_pct": -0.13947515739724986
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 1576560.121489248,
+            "objective_ms": 1576.560121489248,
+            "solve_s": 232.54034840000168,
+            "groups": 462
+          }
+        }
+      },
+      "summary": {
+        "oracle_best_named_mesh": "dp8_tp1",
+        "oracle_best_named_ms": 1448.2810274395856,
+        "best_free_per_op_mesh": "dp4_tp2",
+        "best_free_per_op_ms": 1440.5867176300978,
+        "best_loki_coarsened_mesh": "dp4_tp2",
+        "best_loki_coarsened_ms": 1436.0180138071985,
+        "free_speedup_vs_oracle_named_pct": 0.5341094510537796,
+        "loki_speedup_vs_oracle_named_pct": 0.853959596222278,
+        "loki_step_time_diff_vs_free_pct": -0.3171418816366226
+      }
+    },
+    {
+      "seq_len": 16384,
+      "meshes": {
+        "dp8_tp1": {
+          "mesh_id": "dp8_tp1",
+          "mesh_label": "DP=8, TP=1",
+          "seq_len": 16384,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 3096961.695351215,
+            "objective_ms": 3096.961695351215,
+            "solve_s": 196.47512629999983,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 3087181.7550693653,
+            "objective_ms": 3087.1817550693654,
+            "solve_s": 4.430455599998822,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 1.3813996999961091,
+              "stage1_solve_s": 1.7041840000019874,
+              "stage2_build_s": 0.12636439999914728,
+              "stage2_solve_s": 1.1683075000037206,
+              "stage1_lam": 448.0
+            },
+            "gap_vs_free_pct": -0.31579145123203445
+          },
+          "named_tp_sp": {
+            "status": "OK",
+            "note": "1D pure FSDP mesh: Named (DP=8, TP=1) matches Free 1D search space",
+            "objective_us": 3096961.695351215,
+            "objective_ms": 3096.961695351215,
+            "solve_s": 196.47512629999983
+          },
+          "status": "OK"
+        },
+        "dp1_tp8": {
+          "mesh_id": "dp1_tp8",
+          "mesh_label": "DP=1, TP=8",
+          "seq_len": 16384,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 3096938.9866463025,
+            "objective_ms": 3096.9389866463025,
+            "solve_s": 227.21951699999772,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 3087159.0463644527,
+            "objective_ms": 3087.1590463644525,
+            "solve_s": 16.10722500000702,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 130,
+              "contracted_weak_root_nodes": 332,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 120,
+              "two_stage_refined": true,
+              "stage1_build_s": 7.011736399996153,
+              "stage1_solve_s": 5.045629799999006,
+              "stage2_build_s": 0.7881219000046258,
+              "stage2_solve_s": 3.2110896999947727,
+              "stage1_lam": 448.0
+            },
+            "gap_vs_free_pct": -0.3157937668136171
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 3925063.892800988,
+            "objective_ms": 3925.063892800988,
+            "solve_s": 266.0032592999996,
+            "groups": 462
+          }
+        },
+        "dp2_tp4": {
+          "mesh_id": "dp2_tp4",
+          "mesh_label": "DP=2, TP=4",
+          "seq_len": 16384,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 3120737.4400306544,
+            "objective_ms": 3120.7374400306544,
+            "solve_s": 226.732683000002,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 3110957.4997488046,
+            "objective_ms": 3110.957499748805,
+            "solve_s": 16.811221999996633,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 7.938784199999645,
+              "stage1_solve_s": 4.7415505000026315,
+              "stage2_build_s": 0.8204587000000174,
+              "stage2_solve_s": 3.2508992000002763,
+              "stage1_lam": 88.0
+            },
+            "gap_vs_free_pct": -0.31338555292731557
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 3451598.64159013,
+            "objective_ms": 3451.5986415901302,
+            "solve_s": 267.22633100000166,
+            "groups": 462
+          }
+        },
+        "dp4_tp2": {
+          "mesh_id": "dp4_tp2",
+          "mesh_label": "DP=4, TP=2",
+          "seq_len": 16384,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 3131629.090136322,
+            "objective_ms": 3131.6290901363222,
+            "solve_s": 227.57407629999943,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 3121729.1667439407,
+            "objective_ms": 3121.729166743941,
+            "solve_s": 16.956101800002216,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 7.976420799997868,
+              "stage1_solve_s": 4.713938699998835,
+              "stage2_build_s": 0.8089496999964467,
+              "stage2_solve_s": 3.408380400003807,
+              "stage1_lam": 88.0
+            },
+            "gap_vs_free_pct": -0.3161269456706499
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 3247922.4111416955,
+            "objective_ms": 3247.9224111416956,
+            "solve_s": 266.3656140999992,
+            "groups": 462
+          }
+        }
+      },
+      "summary": {
+        "oracle_best_named_mesh": "dp8_tp1",
+        "oracle_best_named_ms": 3096.961695351215,
+        "best_free_per_op_mesh": "dp1_tp8",
+        "best_free_per_op_ms": 3096.9389866463025,
+        "best_loki_coarsened_mesh": "dp1_tp8",
+        "best_loki_coarsened_ms": 3087.1590463644525,
+        "free_speedup_vs_oracle_named_pct": 0.0007332629092918039,
+        "loki_speedup_vs_oracle_named_pct": 0.3175297689410091,
+        "loki_step_time_diff_vs_free_pct": -0.31579376681362387
+      }
+    },
+    {
+      "seq_len": 32768,
+      "meshes": {
+        "dp8_tp1": {
+          "mesh_id": "dp8_tp1",
+          "mesh_label": "DP=8, TP=1",
+          "seq_len": 32768,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 7461978.404291435,
+            "objective_ms": 7461.978404291435,
+            "solve_s": 268.44232530000227,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 7442418.5237277355,
+            "objective_ms": 7442.418523727735,
+            "solve_s": 4.479018799996993,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 1.4207000000023982,
+              "stage1_solve_s": 1.573909700004151,
+              "stage2_build_s": 0.12390130000130739,
+              "stage2_solve_s": 1.3090255000061006,
+              "stage1_lam": 448.0
+            },
+            "gap_vs_free_pct": -0.26212727381321044
+          },
+          "named_tp_sp": {
+            "status": "OK",
+            "note": "1D pure FSDP mesh: Named (DP=8, TP=1) matches Free 1D search space",
+            "objective_us": 7461978.404291435,
+            "objective_ms": 7461.978404291435,
+            "solve_s": 268.44232530000227
+          },
+          "status": "OK"
+        },
+        "dp1_tp8": {
+          "mesh_id": "dp1_tp8",
+          "mesh_label": "DP=1, TP=8",
+          "seq_len": 32768,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 7461954.98688161,
+            "objective_ms": 7461.95498688161,
+            "solve_s": 302.65571869999985,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 7442395.10631791,
+            "objective_ms": 7442.39510631791,
+            "solve_s": 15.641596499997831,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 130,
+              "contracted_weak_root_nodes": 332,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 120,
+              "two_stage_refined": true,
+              "stage1_build_s": 7.175780300000042,
+              "stage1_solve_s": 4.93619210000179,
+              "stage2_build_s": 0.7386507999981404,
+              "stage2_solve_s": 2.7422779999978957,
+              "stage1_lam": 448.0
+            },
+            "gap_vs_free_pct": -0.26212809643165397
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 9223626.153303137,
+            "objective_ms": 9223.626153303137,
+            "solve_s": 266.78533609999795,
+            "groups": 462
+          }
+        },
+        "dp4_tp2": {
+          "mesh_id": "dp4_tp2",
+          "mesh_label": "DP=4, TP=2",
+          "seq_len": 32768,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 7519749.365455393,
+            "objective_ms": 7519.749365455393,
+            "solve_s": 302.8674938999975,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 7500072.723494005,
+            "objective_ms": 7500.072723494005,
+            "solve_s": 16.20945159999974,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 8.237458100004005,
+              "stage1_solve_s": 4.436197800001537,
+              "stage2_build_s": 0.7265145999990636,
+              "stage2_solve_s": 2.7653859999991255,
+              "stage1_lam": 88.0
+            },
+            "gap_vs_free_pct": -0.261666193979535
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 7832571.027921298,
+            "objective_ms": 7832.571027921297,
+            "solve_s": 266.06584170000133,
+            "groups": 462
+          }
+        },
+        "dp2_tp4": {
+          "mesh_id": "dp2_tp4",
+          "mesh_label": "DP=2, TP=4",
+          "seq_len": 32768,
+          "free_per_op": {
+            "status": "OK",
+            "objective_us": 7501785.112284956,
+            "objective_ms": 7501.785112284955,
+            "solve_s": 303.6691413000008,
+            "groups": 462,
+            "total_nodes": 8723
+          },
+          "loki_coarsened": {
+            "status": "OK",
+            "objective_us": 7482225.231721256,
+            "objective_ms": 7482.225231721256,
+            "solve_s": 16.26144110000314,
+            "coarsen_stats": {
+              "raw_groups_before_coarsening": 462,
+              "coarsened_groups_total": 123,
+              "contracted_weak_root_nodes": 339,
+              "frozen_unchanged_groups": 0,
+              "frozen_tiny_byte_groups": 0,
+              "active_groups_domain_gt_1": 113,
+              "two_stage_refined": true,
+              "stage1_build_s": 8.132777200000419,
+              "stage1_solve_s": 4.463189199996123,
+              "stage2_build_s": 0.8611164999965695,
+              "stage2_solve_s": 2.754857100000663,
+              "stage1_lam": 88.0
+            },
+            "gap_vs_free_pct": -0.26073634836151593
+          },
+          "status": "OK",
+          "named_tp_sp": {
+            "status": "OK",
+            "objective_us": 8269331.168092805,
+            "objective_ms": 8269.331168092805,
+            "solve_s": 266.75204920000033,
+            "groups": 462
+          }
+        }
+      },
+      "summary": {
+        "oracle_best_named_mesh": "dp8_tp1",
+        "oracle_best_named_ms": 7461.978404291435,
+        "best_free_per_op_mesh": "dp1_tp8",
+        "best_free_per_op_ms": 7461.95498688161,
+        "best_loki_coarsened_mesh": "dp1_tp8",
+        "best_loki_coarsened_ms": 7442.39510631791,
+        "free_speedup_vs_oracle_named_pct": 0.00031382405637910867,
+        "loki_speedup_vs_oracle_named_pct": 0.2631316625060749,
+        "loki_step_time_diff_vs_free_pct": -0.26212809643165963
+      }
+    }
+  ]
+}

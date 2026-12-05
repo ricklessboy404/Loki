@@ -1,0 +1,82 @@
+=== [E1] Step 1: Cold symbolic startup at 4-GPU S=1024 ===
+COLD_SYM_1K: {"cold_symbolic_trace_s": 62.54278087615967, "materialize_1k_s": 3.6156899258494377, "init_1k_cold_s": 10.737573273479939, "cluster_links": 9070, "total_nodes": 10253}
+=== [E1] Step 2: 4-GPU S=1024 -> S=2048 (Cold vs Sepia-Trace) ===
+E1_4GPU_2K: {
+  "cold_graph_s": 21.928926713764668,
+  "cold_init_s": 10.97866603732109,
+  "cold_trace_total_s": 32.90759275108576,
+  "sepia_graph_s": 3.5775571167469025,
+  "sepia_init_s": 6.111723646521568,
+  "sepia_trace_total_s": 9.68928076326847,
+  "speedup_trace_x": 3.396288491900929,
+  "speedup_init_x": 1.7963289363663388,
+  "sepia_init_detail": {
+    "rebound_roots": 1182,
+    "enumerated_roots": 0,
+    "copied_cluster_nodes": 9070,
+    "reused_clusters": true,
+    "concretize_s": 0.623122438788414,
+    "strategy_s": 5.467700645327568,
+    "cluster_s": 0.004662677645683289,
+    "validate_s": 0.008163407444953918,
+    "init_total_s": 6.111723646521568
+  },
+  "equivalence": {
+    "node_count_match": false,
+    "ref_nodes": 10164,
+    "fast_nodes": 10252,
+    "exact_strategy_match_pct": 0.0
+  }
+}
+=== [E1] Step 3: 4-GPU S=1024 -> S=4096 (Sepia-Trace vs Cold) ===
+E1_4GPU_4K: {
+  "cold_trace_total_s": 31.55940057337284,
+  "cold_init_s": 12.200301043689251,
+  "sepia_graph_s": 3.5516596361994743,
+  "sepia_init_s": 2.495938464999199,
+  "sepia_trace_total_s": 6.047598101198673,
+  "speedup_trace_x": 5.218501634081399,
+  "sepia_init_detail": {
+    "rebound_roots": 1182,
+    "enumerated_roots": 0,
+    "copied_cluster_nodes": 9070,
+    "reused_clusters": true,
+    "concretize_s": 0.6227649301290512,
+    "strategy_s": 1.8522766754031181,
+    "cluster_s": 0.004479490220546722,
+    "validate_s": 0.008432701230049133,
+    "init_total_s": 2.495938464999199
+  },
+  "equivalence": {
+    "node_count_match": false,
+    "ref_nodes": 10164,
+    "fast_nodes": 10252,
+    "exact_strategy_match_pct": 0.0
+  }
+}
+=== [E1] Step 4: Elastic Mesh (2,2) -> (2,) at S=1024 ===
+E1_ELASTIC_2GPU: {
+  "cold_trace_total_s": 29.260593861341476,
+  "cold_init_s": 4.944909781217575,
+  "sepia_graph_s": 3.5898485109210014,
+  "sepia_init_s": 0.8662943616509438,
+  "sepia_trace_total_s": 4.456142872571945,
+  "speedup_trace_x": 6.566350024691462,
+  "sepia_init_detail": {
+    "rebound_roots": 0,
+    "enumerated_roots": 1182,
+    "copied_cluster_nodes": 9070,
+    "reused_clusters": true,
+    "concretize_s": 0.6208711341023445,
+    "strategy_s": 0.22627714276313782,
+    "cluster_s": 0.003619834780693054,
+    "validate_s": 0.00787331908941269,
+    "init_total_s": 0.8662943616509438
+  },
+  "equivalence": {
+    "node_count_match": false,
+    "ref_nodes": 10164,
+    "fast_nodes": 10252,
+    "exact_strategy_match_pct": 0.0
+  }
+}

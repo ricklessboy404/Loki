@@ -1,0 +1,235 @@
+{
+  "hardware": "4x NVIDIA GeForce RTX 3090 (24 GiB), Python 3.13.5, PyTorch 2.14.1+cu126",
+  "workload": "Qwen3-0.6B (28 layers), Mesh=(2,2) (outer, inner), Batch=4, seed_weights=20261126, seed_tokens=53000+step",
+  "acceptance_criteria": {
+    "serialized_bytes_gt_0": true,
+    "graph_export_error_is_none": true,
+    "pause_s_le": 5.0,
+    "slowdown_pct_le": 15.0,
+    "max_loss_error_le": 0.001,
+    "relative_l2_le": 0.002
+  },
+  "sync_baseline_base": {
+    "pause_s": 34.913415879011154,
+    "trace_s": 7.819944225251675,
+    "plan_s": 9.918567724525928,
+    "apply_s": 16.82408371567726,
+    "migrate_s": 0.16459406912326813,
+    "source_clean_s": 1.7017556205391884,
+    "target_mean_s": 1.7255912207067012
+  },
+  "sidecar_fallback_no_handoff": {
+    "static_1024_to_2048": {
+      "source": 1024,
+      "target": 2048,
+      "serialized_bytes": 0,
+      "graph_export_error": "Traceback (most recent call last):\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 255, in publish\n    try:\n    \n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 245, in prepare\n    with cc.patch(compile_on_one_rank=True):\n                               ^^^^^^^^^^^^^\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 54, in build_parallel_module_sepia\n    t0 = time.perf_counter()\n    \n  File \"/root/sj-tmp/sepia-20261129/sepia_apply.py\", line 548, in templated_apply_placement_common\n    parallel_gm = torch.fx.GraphModule(gm, parallel_graph)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py\", line 601, in __init__\n    _copy_attr(root, self, node.target)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py\", line 304, in _copy_attr\n    orig = getattr(from_module, field)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1972, in __getattr__\n    raise AttributeError(\n        f\"'{type(self).__name__}' object has no attribute '{name}'\"\n    )\nAttributeError: 'GraphModule' object has no attribute '_opaque_obj0'\n",
+      "pause_s": 24.622778825461864,
+      "bcast_s": 0.0014925599098205566,
+      "residual_s": 23.85978329181671,
+      "migrate_s": 0.19837337732315063,
+      "bg_s": 58.502896301448345,
+      "bg_parts": [
+        4.803830578923225,
+        9.44045339524746,
+        14.690828435122967
+      ],
+      "clean_s": 1.6669745735824109,
+      "during_s": 1.7369605521945393,
+      "slowdown_pct": 4.198383090014679,
+      "max_loss_error": 0.0,
+      "relative_l2": 0.0003488071916204385,
+      "sidecar_peak_rss_kib": 3920264,
+      "peak_gpu_bytes": 15316907520,
+      "rank_peak_rss_kib": 4904296
+    },
+    "dynamic_1024_to_2048_to_1024": [
+      {
+        "source": 1024,
+        "target": 2048,
+        "serialized_bytes": 0,
+        "graph_export_error": "Traceback (most recent call last):\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 256, in publish\n    mod,indices,parts=prepare(cache,grid,length,old,portable=True)\n                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 246, in prepare\n    pm_new, apply_detail = build_parallel_module_sepia(ap_new, sp_new, use_skip_recompile=True)\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 61, in build_parallel_module_sepia\n    parallel_model_fn = aot_compile_joint_with_descriptors(\n        ap.joint_with_descriptors, fw_compiler=fw_compiler_fn, bw_compiler=ap.compiler_fn\n    )\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py\", line 1525, in aot_compile_joint_with_descriptors\n    compiled_fn, _ = aot_stage2_compile(\n                     ~~~~~~~~~~~~~~~~~~^\n        jd._aot_state,\n        ^^^^^^^^^^^^^^\n    ...<3 lines>...\n        bw_compiler,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 357, in aot_stage2_compile\n    return aot_stage2_autograd(\n        aot_state,\n    ...<3 lines>...\n        bw_compiler,\n    )\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 2496, in aot_stage2_autograd\n    ) = _aot_stage2a_partition(\n        ~~~~~~~~~~~~~~~~~~~~~~^\n        fx_g,\n        ^^^^^\n    ...<4 lines>...\n        partition_fn,\n        ^^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 2226, in _aot_stage2a_partition\n    _partition_joint_graph_into_fw_bw(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        fx_g,\n        ^^^^^\n    ...<4 lines>...\n        partition_fn,\n        ^^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 1952, in _partition_joint_graph_into_fw_bw\n    fw_module, bw_module = partition_fn(\n                           ~~~~~~~~~~~~^\n        fx_g,\n        ^^^^^\n    ...<2 lines>...\n        static_lifetime_input_indices=fw_metadata.static_input_indices,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py\", line 1756, in default_partition\n    raise AssertionError(f\"Expected {node} to be a tensor\")\nAssertionError: Expected current_device_default to be a tensor\n",
+        "pause_s": 23.852474093437195,
+        "bcast_s": 0.0014886558055877686,
+        "residual_s": 23.53216280043125,
+        "migrate_s": 0.21063271164894104,
+        "bg_s": 59.98876240104437,
+        "bg_parts": [
+          4.708384267985821,
+          9.509773932397366,
+          14.42476461827755
+        ],
+        "clean_s": 1.6753466185182333,
+        "during_s": 1.743001059123448,
+        "slowdown_pct": 4.038235422891279,
+        "max_loss_error": 0.0,
+        "relative_l2": 0.000287766918714926,
+        "sidecar_peak_rss_kib": 3920436,
+        "peak_gpu_bytes": 15316907520,
+        "rank_peak_rss_kib": 4897276
+      },
+      {
+        "source": 2048,
+        "target": 1024,
+        "serialized_bytes": 0,
+        "graph_export_error": "Traceback (most recent call last):\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 256, in publish\n    mod,indices,parts=prepare(cache,grid,length,old,portable=True)\n                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 246, in prepare\n    pm_new, apply_detail = build_parallel_module_sepia(ap_new, sp_new, use_skip_recompile=True)\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/sepia-20261129/loki_common.py\", line 61, in build_parallel_module_sepia\n    parallel_model_fn = aot_compile_joint_with_descriptors(\n        ap.joint_with_descriptors, fw_compiler=fw_compiler_fn, bw_compiler=ap.compiler_fn\n    )\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py\", line 1525, in aot_compile_joint_with_descriptors\n    compiled_fn, _ = aot_stage2_compile(\n                     ~~~~~~~~~~~~~~~~~~^\n        jd._aot_state,\n        ^^^^^^^^^^^^^^\n    ...<3 lines>...\n        bw_compiler,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 357, in aot_stage2_compile\n    return aot_stage2_autograd(\n        aot_state,\n    ...<3 lines>...\n        bw_compiler,\n    )\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 2496, in aot_stage2_autograd\n    ) = _aot_stage2a_partition(\n        ~~~~~~~~~~~~~~~~~~~~~~^\n        fx_g,\n        ^^^^^\n    ...<4 lines>...\n        partition_fn,\n        ^^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 2226, in _aot_stage2a_partition\n    _partition_joint_graph_into_fw_bw(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        fx_g,\n        ^^^^^\n    ...<4 lines>...\n        partition_fn,\n        ^^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py\", line 1952, in _partition_joint_graph_into_fw_bw\n    fw_module, bw_module = partition_fn(\n                           ~~~~~~~~~~~~^\n        fx_g,\n        ^^^^^\n    ...<2 lines>...\n        static_lifetime_input_indices=fw_metadata.static_input_indices,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/partitioners.py\", line 1756, in default_partition\n    raise AssertionError(f\"Expected {node} to be a tensor\")\nAssertionError: Expected current_device_default to be a tensor\n",
+        "pause_s": 22.972433403134346,
+        "bcast_s": 0.0016060099005699158,
+        "residual_s": 19.39902375638485,
+        "migrate_s": 3.5695870518684387,
+        "bg_s": 54.586868315935135,
+        "bg_parts": [
+          6.417067423462868,
+          9.280741848051548,
+          13.267013527452946
+        ],
+        "clean_s": 1.714453512430191,
+        "during_s": 1.712261529872194,
+        "slowdown_pct": -0.12785313466388004,
+        "max_loss_error": 0.0,
+        "relative_l2": 0.00022840388498361955,
+        "sidecar_peak_rss_kib": 3920436,
+        "peak_gpu_bytes": 15316907520,
+        "rank_peak_rss_kib": 4897276
+      }
+    ]
+  },
+  "route1_graph_pickler_stripped": {
+    "status": "FAIL",
+    "pack_stripped_bytes_single_proc": 14211613,
+    "pack_stripped_s_single_proc": 28.042,
+    "multi_gpu_result": "Crashed on Rank 1 first forward step after bind+migrate",
+    "error": "RuntimeError: Could not resolve the process group registered under the name 1",
+    "root_cause": "GraphPickler embeds rank-0 subgroup names ('1'/'3') inside opaque serialized bytes, unresolvable on Ranks 1-3.",
+    "log_tail": [
+      "  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html",
+      "[2]:",
+      "  time      : 2026-12-04_17:53:38",
+      "  host      : c42952a39b99",
+      "  rank      : 2 (local_rank: 2)",
+      "  exitcode  : 1 (pid: 1456) ",
+      "  error_file: <N/A>",
+      "  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html",
+      "[3]:",
+      "  time      : 2026-12-04_17:53:38",
+      "  host      : c42952a39b99",
+      "  rank      : 3 (local_rank: 3)",
+      "  exitcode  : 1 (pid: 1457) ",
+      "  error_file: <N/A>",
+      "  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html",
+      "------------------------------------------------------------",
+      "Root Cause (first observed failure):",
+      "[0]:",
+      "  time      : 2026-12-04_17:53:38",
+      "  host      : c42952a39b99",
+      "  rank      : 1 (local_rank: 1)",
+      "  exitcode  : 1 (pid: 1455) ",
+      "  error_file: <N/A>",
+      "  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html",
+      "============================================================"
+    ]
+  },
+  "route2_pure_code_handoff": {
+    "status": "PASS",
+    "round1_before_rank_generic_fix": {
+      "pause_s": 0.7109677,
+      "slowdown_pct": 0.2,
+      "max_loss_error": 0.125,
+      "relative_l2": 0.012385,
+      "root_cause": "Shard._replicate_to_shard hardcoded rank-0 slice index [0] at 8 fw + 638 bw split sites."
+    },
+    "static_1024_to_2048": {
+      "rank0": {
+        "source": 1024,
+        "target": 2048,
+        "serialized_bytes": 2035714,
+        "graph_export_error": null,
+        "pause_s": 0.7064938098192215,
+        "bcast_s": 0.00398901104927063,
+        "residual_s": 0.5383887812495232,
+        "migrate_s": 0.1590300351381302,
+        "bg_s": 39.00303723663092,
+        "bg_parts": [
+          4.816906116902828,
+          13.400921612977982,
+          20.639867529273033
+        ],
+        "clean_s": 1.7039537727832794,
+        "during_s": 1.6712045188372333,
+        "slowdown_pct": -1.9219567143862526,
+        "max_loss_error": 0.0,
+        "relative_l2": 0.0003877163547855089,
+        "sidecar_peak_rss_kib": 3920908,
+        "peak_gpu_bytes": 17805044736,
+        "rank_peak_rss_kib": 4906920
+      },
+      "max_pause_across_ranks_s": 0.7065533101558685,
+      "max_loss_error_across_ranks": 0.0,
+      "max_relative_l2_across_ranks": 0.0003877163547855089
+    },
+    "dynamic_1024_to_2048_to_1024": {
+      "rank0_phases": [
+        {
+          "source": 1024,
+          "target": 2048,
+          "serialized_bytes": 2035714,
+          "graph_export_error": null,
+          "pause_s": 0.7060848250985146,
+          "bcast_s": 0.0026350095868110657,
+          "residual_s": 0.5203533321619034,
+          "migrate_s": 0.15454967319965363,
+          "bg_s": 38.74059561640024,
+          "bg_parts": [
+            4.8332366198301315,
+            13.25906316190958,
+            20.555137008428574
+          ],
+          "clean_s": 1.6420462552458048,
+          "during_s": 1.645139466971159,
+          "slowdown_pct": 0.1883754319022657,
+          "max_loss_error": 0.0,
+          "relative_l2": 0.0003227081174632336,
+          "sidecar_peak_rss_kib": 3921132,
+          "peak_gpu_bytes": 17805044736,
+          "rank_peak_rss_kib": 4917148
+        },
+        {
+          "source": 2048,
+          "target": 1024,
+          "serialized_bytes": 1773176,
+          "graph_export_error": null,
+          "pause_s": 3.3359366580843925,
+          "bcast_s": 0.0033880025148391724,
+          "residual_s": 0.5227702036499977,
+          "migrate_s": 2.8054560348391533,
+          "bg_s": 30.19290278851986,
+          "bg_parts": [
+            4.758666597306728,
+            9.327614925801754,
+            16.02862597256899
+          ],
+          "clean_s": 1.4653412096202374,
+          "during_s": 1.4655758713682492,
+          "slowdown_pct": 0.0160141369444311,
+          "max_loss_error": 0.0,
+          "relative_l2": 0.00021891291052366846,
+          "sidecar_peak_rss_kib": 3921132,
+          "peak_gpu_bytes": 17805044736,
+          "rank_peak_rss_kib": 4917148
+        }
+      ],
+      "max_pause_across_ranks_s": [
+        0.7062254920601845,
+        3.336107224225998
+      ],
+      "max_loss_error_across_ranks": [
+        0.0,
+        0.0
+      ],
+      "max_relative_l2_across_ranks": [
+        0.0003227081174632336,
+        0.00021891291052366846
+      ]
+    }
+  }
+}

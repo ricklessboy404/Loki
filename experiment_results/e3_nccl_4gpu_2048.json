@@ -1,0 +1,186 @@
+{
+  "cards": 4,
+  "seq_len": 2048,
+  "steps": 20,
+  "l2_single_step_loss_diff": 0.0,
+  "l2_grad_max_abs_diff_across_ranks": 0.0003662109375,
+  "l2_grad_max_rel_diff_across_ranks": 0.029336734693877552,
+  "l2_exact_bitwise_equal_param_grads": 10,
+  "l2_total_param_tensors": 310,
+  "l3_max_loss_diff_20_steps": 0.0,
+  "l3_loss_diffs_per_step": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "control": {
+    "grad_B1-Native_vs_B1-Native-B": {
+      "max_abs": 0.0003662109375,
+      "max_rel": 0.02857142857142857,
+      "bitwise_equal_tensors_min_over_ranks": 10,
+      "n_tensors": 310
+    },
+    "param20_B1-Native_vs_B1-Native-B": {
+      "rel_l2": 0.0013505986891764418,
+      "max_abs": 0.00244140625
+    },
+    "grad_B1-Native_vs_E3-Sepia": {
+      "max_abs": 0.0003662109375,
+      "max_rel": 0.029336734693877552,
+      "bitwise_equal_tensors_min_over_ranks": 10,
+      "n_tensors": 310
+    },
+    "param20_B1-Native_vs_E3-Sepia": {
+      "rel_l2": 0.0013514181546914834,
+      "max_abs": 0.00244140625
+    },
+    "grad_B1-Native-B_vs_E3-Sepia": {
+      "max_abs": 0.000396728515625,
+      "max_rel": 0.023963730569948185,
+      "bitwise_equal_tensors_min_over_ranks": 10,
+      "n_tensors": 310
+    },
+    "param20_B1-Native-B_vs_E3-Sepia": {
+      "rel_l2": 0.001352874841823253,
+      "max_abs": 0.00244140625
+    }
+  },
+  "variants": {
+    "B1-Native": {
+      "apply_wall_s": 46.728279925882816,
+      "apply_graph_wall_s": 46.63905154168606,
+      "alloc_s": 0.08922838419675827,
+      "timings": {
+        "apply_common_s": 36.56913364678621,
+        "mark_fsdp_s": 0.009457990527153015,
+        "aot_compile_joint_s": 9.16688371449709,
+        "apply_total_no_alloc_s": 45.745475351810455
+      },
+      "step0_loss": 12.125,
+      "losses_20": [
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125
+      ],
+      "mean_step_s_last15": 1.860617740948995
+    },
+    "B1-Native-B": {
+      "apply_wall_s": 46.67573715746403,
+      "apply_graph_wall_s": 46.62715848535299,
+      "alloc_s": 0.04857867211103439,
+      "timings": {
+        "apply_common_s": 36.20948365330696,
+        "mark_fsdp_s": 0.009057074785232544,
+        "aot_compile_joint_s": 9.76010712981224,
+        "apply_total_no_alloc_s": 45.978647857904434
+      },
+      "step0_loss": 12.125,
+      "losses_20": [
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125
+      ],
+      "mean_step_s_last15": 1.863041944305102
+    },
+    "E3-Sepia": {
+      "apply_wall_s": 19.148616045713425,
+      "apply_graph_wall_s": 19.096549458801746,
+      "alloc_s": 0.052066586911678314,
+      "timings": {
+        "sepia_detail": {
+          "prep_s": 0.5453873574733734,
+          "templated_lower_and_cleanup_s": 10.912209793925285,
+          "finalize_dce_shard_params_s": 0.8988658264279366,
+          "update_descriptors_s": 0.03953135013580322,
+          "apply_common_total_s": 12.398296035826206,
+          "total_segments": 55,
+          "template_misses": 2,
+          "template_hits": 50,
+          "trunk_segments": 3,
+          "templated_nodes": 9022,
+          "trunk_nodes": 829
+        },
+        "apply_common_s": 12.401091732084751,
+        "mark_fsdp_s": 0.009640015661716461,
+        "aot_compile_joint_s": 6.546598173677921,
+        "apply_total_no_alloc_s": 18.95732992142439
+      },
+      "step0_loss": 12.125,
+      "losses_20": [
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125
+      ],
+      "mean_step_s_last15": 2.08904317766428
+    }
+  },
+  "wall_speedup_apply_x": 2.4402954142653734
+}

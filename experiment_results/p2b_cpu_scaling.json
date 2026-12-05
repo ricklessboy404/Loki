@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "host": "Windows 20-core CPU",
+    "torch_threads": 8
+  },
+  "configs": [
+    {
+      "config": {
+        "id": "qwen3_0.6b_4gpu",
+        "label": "Qwen3-0.6B (4 GPU, 2x2)",
+        "family": "qwen3",
+        "layers": 28,
+        "mesh_shape": [
+          2,
+          2
+        ],
+        "mesh_names": [
+          "outer",
+          "inner"
+        ],
+        "batch": 4,
+        "s_old": 1024,
+        "s_new": 2048,
+        "hw": "rtx3090_calibrated",
+        "num_nodes": 1,
+        "gpus_per_node": 4,
+        "ac": false,
+        "strategy_radius": null
+      },
+      "native": {
+        "mode": "native",
+        "cfg_id": "qwen3_0.6b_4gpu",
+        "fx_nodes": 10273,
+        "parallel_nodes": 18537,
+        "T_trace_s": 25.563742599999387,
+        "T_trace_graph_s": 18.24776170000041,
+        "T_trace_init_s": 7.315980899998976,
+        "T_plan_s": 21.830071299998963,
+        "T_plan_build_s": 11.337807899999461,
+        "T_plan_solve_s": 10.012762800000928,
+        "groups": 759,
+        "objective_us": 1051810.8547326955,
+        "T_apply_s": 40.741877399999794,
+        "T_apply_common_s": 35.694076899999345,
+        "T_apply_aot_s": 5.041490199997497,
+        "T_total_s": 88.13569129999814,
+        "peak_rss_mib": 2925.55859375,
+        "status": "OK"
+      },
+      "loki": {
+        "mode": "loki",
+        "cfg_id": "qwen3_0.6b_4gpu",
+        "cold_symbolic_build_s": 50.91472620000059,
+        "fx_nodes": 10360,
+        "parallel_nodes": 19495,
+        "T_trace_s": 4.737764099998458,
+        "T_trace_graph_s": 3.8212375000002794,
+        "T_trace_init_s": 0.7759562999999616,
+        "trace_stats": {
+          "rebound_roots": 1179,
+          "enumerated_roots": 0,
+          "copied_cluster_nodes": 9180,
+          "reused_clusters": true,
+          "concretize_s": 0.009143999999650987,
+          "strategy_s": 0.7531705000001239,
+          "cluster_s": 0.0015611999988323078,
+          "validate_s": 0.0076260000023467,
+          "init_total_s": 0.7759562999999616
+        },
+        "T_plan_s": 8.830740199999127,
+        "T_plan_build_s": 7.979773600000044,
+        "T_plan_solve_s": 0.809059499999421,
+        "coarsen_stats": {
+          "raw_groups_before_coarsening": 768,
+          "coarsened_groups_total": 188,
+          "contracted_weak_root_nodes": 580,
+          "frozen_unchanged_groups": 0,
+          "frozen_tiny_byte_groups": 0,
+          "active_groups_domain_gt_1": 172
+        },
+        "objective_us": 1111846.6969840163,
+        "T_apply_s": 16.914365700002236,
+        "T_apply_common_s": 13.09374939999907,
+        "T_apply_aot_s": 3.8138212999983807,
+        "apply_stats": {
+          "prep_s": 1.0358765999990283,
+          "templated_lower_and_cleanup_s": 11.29077739999775,
+          "finalize_dce_shard_params_s": 0.7311353000004601,
+          "update_descriptors_s": 0.03361790000053588,
+          "apply_common_total_s": 13.09247300000061,
+          "total_segments": 165,
+          "template_misses": 5,
+          "template_hits": 104,
+          "trunk_segments": 56,
+          "templated_nodes": 8161,
+          "trunk_nodes": 1884
+        },
+        "T_total_s": 30.48286999999982,
+        "peak_rss_mib": 3139.734375,
+        "status": "OK"
+      },
+      "comparison": {
+        "speedup_total_x": 2.891318675045974,
+        "speedup_trace_x": 5.395739859653989,
+        "speedup_plan_x": 2.4720545283396653,
+        "speedup_apply_x": 2.408714469262918,
+        "objective_gap_pct": 5.70785536022807,
+        "breakeven_switches": 0.8831263596808934
+      }
+    },
+    {
+      "config": {
+        "id": "qwen3_4b_8gpu",
+        "label": "Qwen3-4B (8 GPU, 4x2)",
+        "family": "qwen3_4b",
+        "layers": 36,
+        "mesh_shape": [
+          4,
+          2
+        ],
+        "mesh_names": [
+          "dp",
+          "tp"
+        ],
+        "batch": 8,
+        "s_old": 2048,
+        "s_new": 4096,
+        "hw": "h100",
+        "num_nodes": 1,
+        "gpus_per_node": 8,
+        "ac": false,
+        "strategy_radius": null
+      },
+      "native": {
+        "mode": "native",
+        "cfg_id": "qwen3_4b_8gpu",
+        "fx_nodes": 13169,
+        "parallel_nodes": 21799,
+        "T_trace_s": 33.028187299998535,
+        "T_trace_graph_s": 22.616769899996143,
+        "T_trace_init_s": 10.411417400002392,
+        "T_plan_s": 306.3462388000007,
+        "T_plan_build_s": 13.206077000002551,
+        "T_plan_solve_s": 293.0754022999972,
+        "groups": 759,
+        "objective_us": 577735.1098308252,
+        "T_apply_s": 47.899945500001195,
+        "T_apply_common_s": 41.824202499999956,
+        "T_apply_aot_s": 6.0697468999969715,
+        "T_total_s": 387.27437160000045,
+        "peak_rss_mib": 4494.01171875,
+        "status": "OK"
+      },
+      "loki": {
+        "mode": "loki",
+        "cfg_id": "qwen3_4b_8gpu",
+        "cold_symbolic_build_s": 64.84132780000073,
+        "fx_nodes": 13280,
+        "parallel_nodes": 23539,
+        "T_trace_s": 6.0148623999994015,
+        "T_trace_graph_s": 3.8325879000003624,
+        "T_trace_init_s": 1.9430027000016707,
+        "trace_stats": {
+          "rebound_roots": 1291,
+          "enumerated_roots": 0,
+          "copied_cluster_nodes": 11988,
+          "reused_clusters": true,
+          "concretize_s": 0.011253499997110339,
+          "strategy_s": 0.8160324000018591,
+          "cluster_s": 0.002018899998802226,
+          "validate_s": 1.1077539000034449,
+          "init_total_s": 1.9430027000016707
+        },
+        "T_plan_s": 33.143358599998464,
+        "T_plan_build_s": 7.337472499999421,
+        "T_plan_solve_s": 25.7537971999991,
+        "coarsen_stats": {
+          "raw_groups_before_coarsening": 768,
+          "coarsened_groups_total": 188,
+          "contracted_weak_root_nodes": 580,
+          "frozen_unchanged_groups": 0,
+          "frozen_tiny_byte_groups": 0,
+          "active_groups_domain_gt_1": 177
+        },
+        "objective_us": 611961.5842254884,
+        "T_apply_s": 21.925211099998705,
+        "T_apply_common_s": 17.291982099999586,
+        "T_apply_aot_s": 4.6232812000016565,
+        "apply_stats": {
+          "prep_s": 0.6671496999988449,
+          "templated_lower_and_cleanup_s": 15.72808029999942,
+          "finalize_dce_shard_params_s": 0.8362379000027431,
+          "update_descriptors_s": 0.042743799996969756,
+          "apply_common_total_s": 17.290476999998646,
+          "total_segments": 213,
+          "template_misses": 4,
+          "template_hits": 137,
+          "trunk_segments": 72,
+          "templated_nodes": 10561,
+          "trunk_nodes": 2316
+        },
+        "T_total_s": 61.08343209999657,
+        "peak_rss_mib": 4800.5859375,
+        "status": "OK"
+      },
+      "comparison": {
+        "speedup_total_x": 6.340088601537866,
+        "speedup_trace_x": 5.491096072289504,
+        "speedup_plan_x": 9.243065631858292,
+        "speedup_apply_x": 2.1846971179221177,
+        "objective_gap_pct": 5.924250372231222,
+        "breakeven_switches": 0.19878335032662658
+      }
+    },
+    {
+      "config": {
+        "id": "llama3_8b_8gpu",
+        "label": "LLaMA-3-8B + AC (8 GPU, 4x2)",
+        "family": "llama3_8b",
+        "layers": 32,
+        "mesh_shape": [
+          4,
+          2
+        ],
+        "mesh_names": [
+          "dp",
+          "tp"
+        ],
+        "batch": 8,
+        "s_old": 2048,
+        "s_new": 8192,
+        "hw": "h100",
+        "num_nodes": 1,
+        "gpus_per_node": 8,
+        "ac": true,
+        "strategy_radius": null
+      },
+      "native": {
+        "mode": "native",
+        "cfg_id": "llama3_8b_8gpu",
+        "fx_nodes": 8724,
+        "parallel_nodes": 17310,
+        "T_trace_s": 22.913893100001587,
+        "T_trace_graph_s": 17.820732500000304,
+        "T_trace_init_s": 5.0931606000012835,
+        "T_plan_s": 179.17657410000174,
+        "T_plan_build_s": 7.292775000001711,
+        "T_plan_solve_s": 171.84584379999797,
+        "groups": 462,
+        "objective_us": 1440586.7176300979,
+        "T_apply_s": 38.390353000002506,
+        "T_apply_common_s": 32.98581060000288,
+        "T_apply_aot_s": 5.398425399998814,
+        "T_total_s": 240.48082020000584,
+        "peak_rss_mib": 2294.53125,
+        "status": "OK"
+      },
+      "loki": {
+        "mode": "loki",
+        "cfg_id": "llama3_8b_8gpu",
+        "cold_symbolic_build_s": 47.87058669999897,
+        "fx_nodes": 8855,
+        "parallel_nodes": 21187,
+        "T_trace_s": 3.430221499998879,
+        "T_trace_graph_s": 2.8079871000009007,
+        "T_trace_init_s": 0.4979027999979735,
+        "trace_stats": {
+          "rebound_roots": 865,
+          "enumerated_roots": 0,
+          "copied_cluster_nodes": 7989,
+          "reused_clusters": true,
+          "concretize_s": 0.007049299998470815,
+          "strategy_s": 0.4798813999987033,
+          "cluster_s": 0.001377399999910267,
+          "validate_s": 0.005953300002147444,
+          "init_total_s": 0.4979027999979735
+        },
+        "T_plan_s": 21.248912000002747,
+        "T_plan_build_s": 5.245311000002403,
+        "T_plan_solve_s": 15.970598699997936,
+        "coarsen_stats": {
+          "raw_groups_before_coarsening": 469,
+          "coarsened_groups_total": 117,
+          "contracted_weak_root_nodes": 352,
+          "frozen_unchanged_groups": 0,
+          "frozen_tiny_byte_groups": 0,
+          "active_groups_domain_gt_1": 107
+        },
+        "objective_us": 1576355.41672339,
+        "T_apply_s": 16.54335180000271,
+        "T_apply_common_s": 12.44372260000091,
+        "T_apply_aot_s": 4.085524599999189,
+        "apply_stats": {
+          "prep_s": 0.31792399999903864,
+          "templated_lower_and_cleanup_s": 11.365006900003209,
+          "finalize_dce_shard_params_s": 0.6983797999964736,
+          "update_descriptors_s": 0.06035320000228239,
+          "apply_common_total_s": 12.442482700000255,
+          "total_segments": 94,
+          "template_misses": 2,
+          "template_hits": 59,
+          "trunk_segments": 33,
+          "templated_nodes": 7974,
+          "trunk_nodes": 586
+        },
+        "T_total_s": 41.22248530000434,
+        "peak_rss_mib": 2613.9375,
+        "status": "OK"
+      },
+      "comparison": {
+        "speedup_total_x": 5.833729297247891,
+        "speedup_trace_x": 6.680003929778026,
+        "speedup_plan_x": 8.43227051342575,
+        "speedup_apply_x": 2.320590982052151,
+        "objective_gap_pct": 9.42454191974258,
+        "breakeven_switches": 0.2402438358426662
+      }
+    },
+    {
+      "config": {
+        "id": "llama3_8b_16gpu_2d",
+        "label": "LLaMA-3-8B + AC (16 GPU, 8x2, 2 nodes)",
+        "family": "llama3_8b",
+        "layers": 32,
+        "mesh_shape": [
+          8,
+          2
+        ],
+        "mesh_names": [
+          "dp",
+          "tp"
+        ],
+        "batch": 16,
+        "s_old": 2048,
+        "s_new": 8192,
+        "hw": "h100",
+        "num_nodes": 2,
+        "gpus_per_node": 8,
+        "ac": true,
+        "strategy_radius": null
+      },
+      "native": {
+        "mode": "native",
+        "cfg_id": "llama3_8b_16gpu_2d",
+        "fx_nodes": 8724,
+        "parallel_nodes": 16751,
+        "T_trace_s": 22.541557100001228,
+        "T_trace_graph_s": 17.57297169999947,
+        "T_trace_init_s": 4.968585400001757,
+        "T_plan_s": 180.80398849999983,
+        "T_plan_build_s": 7.463894799999252,
+        "T_plan_solve_s": 173.29631990000053,
+        "groups": 462,
+        "objective_us": 1714939.0267692416,
+        "T_apply_s": 37.55230369999845,
+        "T_apply_common_s": 32.558537500000966,
+        "T_apply_aot_s": 4.98898840000038,
+        "T_total_s": 240.8978492999995,
+        "peak_rss_mib": 2276.71484375,
+        "status": "OK"
+      },
+      "loki": {
+        "mode": "loki",
+        "cfg_id": "llama3_8b_16gpu_2d",
+        "cold_symbolic_build_s": 46.92369790000157,
+        "fx_nodes": 8855,
+        "parallel_nodes": 23305,
+        "T_trace_s": 3.430648599998676,
+        "T_trace_graph_s": 2.8138742000010097,
+        "T_trace_init_s": 0.48305619999882765,
+        "trace_stats": {
+          "rebound_roots": 865,
+          "enumerated_roots": 0,
+          "copied_cluster_nodes": 7989,
+          "reused_clusters": true,
+          "concretize_s": 0.007290000001376029,
+          "strategy_s": 0.46576549999736017,
+          "cluster_s": 0.0013847000009263866,
+          "validate_s": 0.004729100000986364,
+          "init_total_s": 0.48305619999882765
+        },
+        "T_plan_s": 21.635833000000275,
+        "T_plan_build_s": 5.167210499999783,
+        "T_plan_solve_s": 16.435953500000323,
+        "coarsen_stats": {
+          "raw_groups_before_coarsening": 469,
+          "coarsened_groups_total": 123,
+          "contracted_weak_root_nodes": 346,
+          "frozen_unchanged_groups": 0,
+          "frozen_tiny_byte_groups": 0,
+          "active_groups_domain_gt_1": 113
+        },
+        "objective_us": 1902829.575665596,
+        "T_apply_s": 18.27550600000177,
+        "T_apply_common_s": 14.022248799999943,
+        "T_apply_aot_s": 4.24511199999688,
+        "apply_stats": {
+          "prep_s": 0.3733021000007284,
+          "templated_lower_and_cleanup_s": 12.847255299999233,
+          "finalize_dce_shard_params_s": 0.7685282999991614,
+          "update_descriptors_s": 0.03137399999832269,
+          "apply_common_total_s": 14.02135350000026,
+          "total_segments": 94,
+          "template_misses": 2,
+          "template_hits": 59,
+          "trunk_segments": 33,
+          "templated_nodes": 7974,
+          "trunk_nodes": 586
+        },
+        "T_total_s": 43.34198760000072,
+        "peak_rss_mib": 2616.94140625,
+        "status": "OK"
+      },
+      "comparison": {
+        "speedup_total_x": 5.558071113932844,
+        "speedup_trace_x": 6.570640053315261,
+        "speedup_plan_x": 8.356691813067586,
+        "speedup_apply_x": 2.054788726506112,
+        "objective_gap_pct": 10.956106658224448,
+        "breakeven_switches": 0.23752116234980772
+      }
+    },
+    {
+      "config": {
+        "id": "llama3_8b_16gpu_3d",
+        "label": "LLaMA-3-8B + AC (16 GPU, 2x4x2 3D, 2 nodes)",
+        "family": "llama3_8b",
+        "layers": 32,
+        "mesh_shape": [
+          2,
+          4,
+          2
+        ],
+        "mesh_names": [
+          "dp_inter",
+          "dp_intra",
+          "tp"
+        ],
+        "batch": 16,
+        "s_old": 2048,
+        "s_new": 8192,
+        "hw": "h100",
+        "num_nodes": 2,
+        "gpus_per_node": 8,
+        "ac": true,
+        "strategy_radius": null
+      },
+      "native": {
+        "status": "TIMEOUT",
+        "timeout_s": 480,
+        "wall_s": 480.0568181999988
+      },
+      "loki": {
+        "status": "TIMEOUT",
+        "timeout_s": 480,
+        "wall_s": 480.07700159999877
+      },
+      "comparison": {}
+    }
+  ]
+}

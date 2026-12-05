@@ -1,0 +1,40 @@
+{
+  "plan": "/root/sj-tmp/sepia-20261129/results/old_high1_1k.exact.json",
+  "seq_len": 4096,
+  "batch_size": 4,
+  "world_size": 4,
+  "steps": 5,
+  "warmup": 2,
+  "use_sepia_apply": true,
+  "status": "OOM",
+  "apply_wall_s": 15.295058399438858,
+  "apply_timings": {
+    "sepia_detail": {
+      "prep_s": 0.22676538676023483,
+      "templated_lower_and_cleanup_s": 8.32338521629572,
+      "finalize_dce_shard_params_s": 0.7966377958655357,
+      "update_descriptors_s": 0.03970786929130554,
+      "apply_common_total_s": 9.388787440955639,
+      "total_segments": 55,
+      "template_misses": 2,
+      "template_hits": 50,
+      "trunk_segments": 3,
+      "templated_nodes": 9022,
+      "trunk_nodes": 829
+    },
+    "apply_common_s": 9.390550874173641,
+    "mark_fsdp_s": 0.00565473735332489,
+    "aot_compile_joint_s": 5.888219252228737,
+    "apply_total_no_alloc_s": 15.284424863755703
+  },
+  "param_mem_gb": 0.7088761329650879,
+  "peak_mem_gb": 19.91519594192505,
+  "error": "CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 3.05 GiB is free. Process 4081766 has 20.63 GiB memory in use. Of the allocated memory 16.44 GiB is allocated by PyTorch, and 3.74 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.",
+  "all_ranks_status": [
+    "OOM",
+    "OOM",
+    "OOM",
+    "OOM"
+  ],
+  "max_rank_peak_mem_gb": 19.91519594192505
+}

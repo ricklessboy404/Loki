@@ -1,0 +1,56 @@
+{
+  "mode": "elastic_4to2_gpu_1024",
+  "native_cold_2gpu": {
+    "T_trace_s": 27.294233828783035,
+    "T_plan_s": 15.956572823226452,
+    "T_apply_s": 51.79180525243282,
+    "T_total_s": 95.04261190444231,
+    "objective_us": 687360.5653313819
+  },
+  "sepia_elastic_4to2_gpu": {
+    "T_trace_s": 3.736452229321003,
+    "T_trace_graph_s": 3.2806786447763443,
+    "T_trace_init_s": 0.17184068262577057,
+    "T_plan_s": 1.0399376899003983,
+    "T_apply_s": 15.107836313545704,
+    "apply_detail": {
+      "apply_common_s": 11.312172688543797,
+      "aot_compile_s": 3.780887298285961,
+      "module_wrap_s": 0.014764048159122467,
+      "apply_total_s": 15.10782403498888
+    },
+    "T_total_s": 19.884226232767105,
+    "objective_us": 725887.2897004965,
+    "objective_gap_pct": 5.605023958646883,
+    "speedup_vs_cold_x": 4.779799364172498,
+    "fits_30s_spot_grace_period": true,
+    "trace_stats": {
+      "rebound_roots": 0,
+      "enumerated_roots": 1182,
+      "copied_cluster_nodes": 9070,
+      "reused_clusters": true,
+      "concretize_s": 0.016169428825378418,
+      "strategy_s": 0.13922510296106339,
+      "cluster_s": 0.0019219368696212769,
+      "validate_s": 0.009058341383934021,
+      "init_total_s": 0.17184068262577057
+    },
+    "coarsen_stats": {
+      "raw_groups_before_coarsening": 773,
+      "coarsened_groups_total": 187,
+      "contracted_weak_root_nodes": 586,
+      "frozen_unchanged_groups": 0,
+      "frozen_tiny_byte_groups": 0,
+      "active_groups_domain_gt_1": 172
+    },
+    "real_2gpu_weight_load_s": 9.862102031707764,
+    "steady_2gpu_20steps": {
+      "mean_step_s": 1.6671350568532943,
+      "median_step_s": 1.6664070934057236,
+      "tokens_per_s": 2456.9095246135435,
+      "peak_mem_gb": 10.481876850128174,
+      "first_loss": 12.125,
+      "last_loss": 12.125
+    }
+  }
+}

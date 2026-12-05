@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "model": "Qwen3-0.6B (28 layers)",
+    "mesh": "(2, 2) = 4 GPUs",
+    "batch_size": 4,
+    "transition": "S=1024 -> S=2048",
+    "autoparallel_commit": "099ba29 (origin/kaijian/paper-submission)",
+    "torch_version": "2.11.0+cu128"
+  },
+  "mystery1_replay_vs_full": {
+    "node_placement_diffs_between_1k_and_2k": 3215,
+    "total_strategy_nodes": 10272,
+    "solver_objective_us": {
+      "B0_replay_1k_on_2k": 1057119.821321077,
+      "B1_full_2k": 1051810.8547326955,
+      "replay_penalty_pct": 0.504745369806119
+    },
+    "native_apply": {
+      "B0_replay": {
+        "apply_common_s": 41.70442559999901,
+        "mark_fsdp_s": 0.013032400000156485,
+        "aot_compile_s": 4.940928600000916,
+        "apply_total_s": 46.658386600000085,
+        "parallel_gm": {
+          "total_nodes": 21023,
+          "op_kind_counts": {
+            "placeholder": 314,
+            "call_function": 20708,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 884,
+            "_c10d_functional.wait_tensor.default": 1253,
+            "_c10d_functional.all_reduce.default": 59,
+            "_c10d_functional.reduce_scatter_tensor.default": 310,
+            "_dtensor.shard_dim_alltoall.default": 6
+          },
+          "total_collective_ops": 2512,
+          "total_wait_tensor_ops": 1253,
+          "total_comm_primitives_excl_wait": 1259,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 6802498496,
+            "_c10d_functional.wait_tensor.default": 7526048704,
+            "_c10d_functional.all_reduce.default": 494927872,
+            "_c10d_functional.reduce_scatter_tensor.default": 228622336,
+            "_dtensor.shard_dim_alltoall.default": 12582912
+          },
+          "total_collective_bytes_excl_wait": 7538631616,
+          "redist_helper_op_counts": {
+            "split": 791,
+            "clone": 954,
+            "reshape": 2650,
+            "permute": 3434,
+            "slice": 226,
+            "cat": 509
+          },
+          "total_redist_helper_ops": 8564
+        },
+        "fw_partition": {
+          "total_nodes": 6658,
+          "op_kind_counts": {
+            "placeholder": 313,
+            "call_function": 6344,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 407,
+            "_c10d_functional.wait_tensor.default": 463,
+            "_c10d_functional.all_reduce.default": 56
+          },
+          "total_collective_ops": 926,
+          "total_wait_tensor_ops": 463,
+          "total_comm_primitives_excl_wait": 463,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 832136144,
+            "_c10d_functional.wait_tensor.default": 1301898192,
+            "_c10d_functional.all_reduce.default": 469762048
+          },
+          "total_collective_bytes_excl_wait": 1301898192,
+          "redist_helper_op_counts": {
+            "split": 48,
+            "clone": 126,
+            "reshape": 875,
+            "permute": 1126,
+            "slice": 114,
+            "cat": 86
+          },
+          "total_redist_helper_ops": 2375
+        },
+        "bw_partition": {
+          "total_nodes": 16352,
+          "op_kind_counts": {
+            "placeholder": 1053,
+            "call_function": 15298,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 847,
+            "_c10d_functional.wait_tensor.default": 1160,
+            "_c10d_functional.reduce_scatter_tensor.default": 310,
+            "_c10d_functional.all_reduce.default": 3,
+            "_dtensor.shard_dim_alltoall.default": 6
+          },
+          "total_collective_ops": 2326,
+          "total_wait_tensor_ops": 1160,
+          "total_comm_primitives_excl_wait": 1166,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 6426747888,
+            "_c10d_functional.wait_tensor.default": 6680536048,
+            "_c10d_functional.reduce_scatter_tensor.default": 228622336,
+            "_c10d_functional.all_reduce.default": 25165824,
+            "_dtensor.shard_dim_alltoall.default": 12582912
+          },
+          "total_collective_bytes_excl_wait": 6693118960,
+          "redist_helper_op_counts": {
+            "reshape": 1775,
+            "split": 743,
+            "clone": 828,
+            "permute": 2502,
+            "slice": 112,
+            "cat": 423
+          },
+          "total_redist_helper_ops": 6383
+        }
+      },
+      "B1_full": {
+        "apply_common_s": 35.43787440000051,
+        "mark_fsdp_s": 0.007301499999812222,
+        "aot_compile_s": 4.23895149999953,
+        "apply_total_s": 39.68412739999985,
+        "parallel_gm": {
+          "total_nodes": 18537,
+          "op_kind_counts": {
+            "placeholder": 314,
+            "call_function": 18222,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 535,
+            "_c10d_functional.wait_tensor.default": 930,
+            "_c10d_functional.all_reduce.default": 57,
+            "_c10d_functional.reduce_scatter_tensor.default": 338,
+            "_dtensor.shard_dim_alltoall.default": 6
+          },
+          "total_collective_ops": 1866,
+          "total_wait_tensor_ops": 930,
+          "total_comm_primitives_excl_wait": 936,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 3543233472,
+            "_c10d_functional.wait_tensor.default": 4367446976,
+            "_c10d_functional.all_reduce.default": 478150656,
+            "_c10d_functional.reduce_scatter_tensor.default": 346062848,
+            "_dtensor.shard_dim_alltoall.default": 15728640
+          },
+          "total_collective_bytes_excl_wait": 4383175616,
+          "redist_helper_op_counts": {
+            "split": 410,
+            "clone": 594,
+            "reshape": 2650,
+            "permute": 3434,
+            "slice": 226,
+            "cat": 190
+          },
+          "total_redist_helper_ops": 7504
+        },
+        "fw_partition": {
+          "total_nodes": 6402,
+          "op_kind_counts": {
+            "placeholder": 313,
+            "call_function": 6088,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 347,
+            "_c10d_functional.wait_tensor.default": 403,
+            "_c10d_functional.all_reduce.default": 56
+          },
+          "total_collective_ops": 806,
+          "total_wait_tensor_ops": 403,
+          "total_comm_primitives_excl_wait": 403,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 787542992,
+            "_c10d_functional.wait_tensor.default": 1257305040,
+            "_c10d_functional.all_reduce.default": 469762048
+          },
+          "total_collective_bytes_excl_wait": 1257305040,
+          "redist_helper_op_counts": {
+            "split": 13,
+            "clone": 118,
+            "reshape": 875,
+            "permute": 1126,
+            "slice": 114,
+            "cat": 57
+          },
+          "total_redist_helper_ops": 2303
+        },
+        "bw_partition": {
+          "total_nodes": 14063,
+          "op_kind_counts": {
+            "placeholder": 1053,
+            "call_function": 13009,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 528,
+            "_c10d_functional.wait_tensor.default": 867,
+            "_c10d_functional.reduce_scatter_tensor.default": 338,
+            "_c10d_functional.all_reduce.default": 1,
+            "_dtensor.shard_dim_alltoall.default": 6
+          },
+          "total_collective_ops": 1740,
+          "total_wait_tensor_ops": 867,
+          "total_comm_primitives_excl_wait": 873,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 3205755888,
+            "_c10d_functional.wait_tensor.default": 3560207344,
+            "_c10d_functional.reduce_scatter_tensor.default": 346062848,
+            "_c10d_functional.all_reduce.default": 8388608,
+            "_dtensor.shard_dim_alltoall.default": 15728640
+          },
+          "total_collective_bytes_excl_wait": 3575935984,
+          "redist_helper_op_counts": {
+            "reshape": 1775,
+            "split": 397,
+            "clone": 476,
+            "permute": 2503,
+            "slice": 112,
+            "cat": 133
+          },
+          "total_redist_helper_ops": 5396
+        }
+      },
+      "delta_replay_minus_full": {
+        "apply_total_s": 6.974259200000233,
+        "apply_common_s": 6.266551199998503,
+        "aot_compile_s": 0.7019771000013861,
+        "parallel_gm_nodes": 2486,
+        "comm_primitives_excl_wait": 323,
+        "collective_bytes_excl_wait": 3155456000,
+        "redist_helper_ops": 1060
+      }
+    },
+    "loki_apply": {
+      "B0_replay": {
+        "apply_common_s": 17.28045469999961,
+        "mark_fsdp_s": 0.010542900001382804,
+        "aot_compile_s": 5.764519799999107,
+        "apply_total_s": 23.0555174000001,
+        "template_stats": {
+          "prep_s": 1.084372400000575,
+          "templated_lower_and_cleanup_s": 15.025248300000385,
+          "finalize_dce_shard_params_s": 1.1288661999988108,
+          "update_descriptors_s": 0.03931850000117265,
+          "apply_common_total_s": 17.278614200000447,
+          "total_segments": 165,
+          "template_misses": 8,
+          "template_hits": 101,
+          "trunk_segments": 56,
+          "templated_nodes": 8077,
+          "trunk_nodes": 1881
+        },
+        "parallel_gm": {
+          "total_nodes": 23059,
+          "op_kind_counts": {
+            "placeholder": 314,
+            "call_function": 22744,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 983,
+            "_c10d_functional.wait_tensor.default": 1352,
+            "_dtensor.shard_dim_alltoall.default": 276,
+            "_c10d_functional.all_reduce.default": 59,
+            "_c10d_functional.reduce_scatter_tensor.default": 310
+          },
+          "total_collective_ops": 2980,
+          "total_wait_tensor_ops": 1352,
+          "total_comm_primitives_excl_wait": 1628,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 8289058752,
+            "_c10d_functional.wait_tensor.default": 9012608960,
+            "_dtensor.shard_dim_alltoall.default": 437256192,
+            "_c10d_functional.all_reduce.default": 494927872,
+            "_c10d_functional.reduce_scatter_tensor.default": 228622336
+          },
+          "total_collective_bytes_excl_wait": 9449865152,
+          "redist_helper_op_counts": {
+            "split": 956,
+            "clone": 961,
+            "reshape": 2818,
+            "permute": 3770,
+            "slice": 226,
+            "cat": 613
+          },
+          "total_redist_helper_ops": 9344
+        }
+      },
+      "B1_full": {
+        "apply_common_s": 17.428611500001352,
+        "mark_fsdp_s": 0.007504799999878742,
+        "aot_compile_s": 2.8401118999991013,
+        "apply_total_s": 20.276228200000332,
+        "template_stats": {
+          "prep_s": 0.9890625000007276,
+          "templated_lower_and_cleanup_s": 15.297529999999824,
+          "finalize_dce_shard_params_s": 1.1015427000002092,
+          "update_descriptors_s": 0.03809719999844674,
+          "apply_common_total_s": 17.42700269999841,
+          "total_segments": 165,
+          "template_misses": 5,
+          "template_hits": 104,
+          "trunk_segments": 56,
+          "templated_nodes": 8077,
+          "trunk_nodes": 1881
+        },
+        "parallel_gm": {
+          "total_nodes": 20130,
+          "op_kind_counts": {
+            "placeholder": 314,
+            "call_function": 19815,
+            "output": 1
+          },
+          "collective_op_counts": {
+            "_c10d_functional.all_gather_into_tensor.default": 560,
+            "_c10d_functional.wait_tensor.default": 955,
+            "_dtensor.shard_dim_alltoall.default": 282,
+            "_c10d_functional.all_reduce.default": 57,
+            "_c10d_functional.reduce_scatter_tensor.default": 338
+          },
+          "total_collective_ops": 2192,
+          "total_wait_tensor_ops": 955,
+          "total_comm_primitives_excl_wait": 1237,
+          "collective_bytes_by_op": {
+            "_c10d_functional.all_gather_into_tensor.default": 3713073088,
+            "_c10d_functional.wait_tensor.default": 4537286592,
+            "_dtensor.shard_dim_alltoall.default": 446693376,
+            "_c10d_functional.all_reduce.default": 478150656,
+            "_c10d_functional.reduce_scatter_tensor.default": 346062848
+          },
+          "total_collective_bytes_excl_wait": 4983979968,
+          "redist_helper_op_counts": {
+            "split": 492,
+            "clone": 594,
+            "reshape": 2818,
+            "permute": 3770,
+            "slice": 226,
+            "cat": 190
+          },
+          "total_redist_helper_ops": 8090
+        }
+      }
+    }
+  },
+  "mystery2_coarsening_763_to_191": {
+    "total_graph_nodes": 10273,
+    "coarsen_stats": {
+      "raw_groups_before_coarsening": 759,
+      "coarsened_groups_total": 192,
+      "contracted_weak_root_nodes": 567,
+      "frozen_unchanged_groups": 0,
+      "frozen_tiny_byte_groups": 0,
+      "active_groups_domain_gt_1": 176
+    },
+    "coarsen_solve_s": 6.244069800000943,
+    "objective_full_us": 1051810.8547326955,
+    "objective_coarsen_us": 1109373.4371449817,
+    "objective_gap_pct": 5.4727123373256115,
+    "all_contractions_zero_comm_verified": true,
+    "contracted_by_category": {
+      "view_shape_slice": 226,
+      "elementwise_pointwise": 248,
+      "other": 67,
+      "norm_reduction": 26
+    },
+    "contracted_by_phase": {
+      "forward": 260,
+      "backward": 307
+    },
+    "contracted_by_locality": {
+      "trunk_to_trunk": 153,
+      "layer_to_trunk_boundary": 23,
+      "same_layer": 389,
+      "cross_layer": 2
+    },
+    "contracted_top_ops": [
+      {
+        "op": "mul",
+        "count": 118
+      },
+      {
+        "op": "alias",
+        "count": 90
+      },
+      {
+        "op": "convert_element_type",
+        "count": 53
+      },
+      {
+        "op": "permute",
+        "count": 47
+      },
+      {
+        "op": "add",
+        "count": 43
+      },
+      {
+        "op": "pow",
+        "count": 26
+      },
+      {
+        "op": "view",
+        "count": 24
+      },
+      {
+        "op": "sum",
+        "count": 17
+      },
+      {
+        "op": "expand",
+        "count": 14
+      },
+      {
+        "op": "unsqueeze",
+        "count": 13
+      },
+      {
+        "op": "clone",
+        "count": 13
+      },
+      {
+        "op": "neg",
+        "count": 13
+      },
+      {
+        "op": "div",
+        "count": 13
+      },
+      {
+        "op": "getitem",
+        "count": 11
+      },
+      {
+        "op": "mean",
+        "count": 9
+      }
+    ],
+    "retained_groups_by_anchor_type": {
+      "parameter_or_placeholder": 16,
+      "uncontracted_weak_or_boundary": 56,
+      "strong_compute_anchor": 81,
+      "coupled_or_dtype_cast": 39
+    },
+    "retained_group_root_size_stats": {
+      "min": 1,
+      "median": 2.0,
+      "mean": 6.09375,
+      "p90": 26,
+      "max": 57,
+      "buckets": {
+        "1": 79,
+        "2-5": 77,
+        "6-15": 11,
+        "16-48": 25
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "fast_cost_verification": {
+    "checked_nodes": 80,
+    "max_abs_diff_us": 0.0
+  },
+  "B1-Full": {
+    "plan_s": 40.12454433739185,
+    "build_s": 19.05607958137989,
+    "solve_s": 19.32426927983761,
+    "groups": 763,
+    "objective_us": 1002305.1491738606,
+    "changed_parameter_nodes": 3,
+    "changed_parameter_elements": 4194304,
+    "boundary_comm_us": 47018.84853515625
+  },
+  "E2a-Coarsen": {
+    "plan_s": 7.663994647562504,
+    "build_s": 6.324064984917641,
+    "solve_s": 1.280254602432251,
+    "coarsen_stats": {
+      "raw_groups_before_coarsening": 763,
+      "coarsened_groups_total": 191,
+      "contracted_weak_root_nodes": 572,
+      "frozen_unchanged_groups": 0,
+      "frozen_tiny_byte_groups": 0,
+      "active_groups_domain_gt_1": 176
+    },
+    "bp_iters_used": 36,
+    "objective_us": 1019969.677809564,
+    "objective_gap_pct": 1.7623902910469227,
+    "changed_parameter_nodes": 4,
+    "changed_parameter_elements": 159776768,
+    "speedup_vs_full_x": 5.235460902905676
+  },
+  "E2b-GeneralPold": {
+    "plan_s": 6.329324707388878,
+    "build_s": 5.937458917498589,
+    "solve_s": 0.3367660194635391,
+    "coarsen_stats": {
+      "raw_groups_before_coarsening": 763,
+      "coarsened_groups_total": 191,
+      "contracted_weak_root_nodes": 572,
+      "frozen_unchanged_groups": 0,
+      "frozen_tiny_byte_groups": 142,
+      "active_groups_domain_gt_1": 34
+    },
+    "bp_iters_used": 36,
+    "objective_us": 2124107.976166223,
+    "objective_gap_pct": 111.92228513611816,
+    "changed_parameter_nodes": 0,
+    "changed_parameter_elements": 0,
+    "graph_param_strategy_changes": 0,
+    "speedup_vs_full_x": 6.339466877177324
+  },
+  "adaptive_oom_tests": {
+    "old_1k_high1_budget_est": {
+      "total_param_bytes": 1192099840,
+      "global_saved_act_bytes": 12906932868,
+      "est_local_act_bytes": 3710743199,
+      "avail_for_persistent_bytes": 17227222369,
+      "recommended_high": 1.0,
+      "min_sharded_ratio": 0.25
+    },
+    "old_1k_high1_param_mem_ratio": 0.6838709677419355,
+    "S=2048": {
+      "budget_est": {
+        "total_param_bytes": 1192099840,
+        "global_saved_act_bytes": 24624196228,
+        "est_local_act_bytes": 7079456415,
+        "avail_for_persistent_bytes": 13858509153,
+        "recommended_high": 1.0,
+        "min_sharded_ratio": 0.25
+      },
+      "plan_s": 9.679662726819515,
+      "active_groups": 25,
+      "avg_param_mem_ratio": 0.6838709677419355,
+      "changed_parameter_nodes": 0,
+      "changed_parameter_elements": 0,
+      "objective_us": 1018400.8960622875
+    },
+    "S=4096": {
+      "budget_est": {
+        "total_param_bytes": 1192099840,
+        "global_saved_act_bytes": 48058722948,
+        "est_local_act_bytes": 13816882847,
+        "avail_for_persistent_bytes": 7121082721,
+        "recommended_high": 1.0,
+        "min_sharded_ratio": 0.25
+      },
+      "plan_s": 10.619723089039326,
+      "active_groups": 25,
+      "avg_param_mem_ratio": 0.6838709677419355,
+      "changed_parameter_nodes": 0,
+      "changed_parameter_elements": 0,
+      "objective_us": 1835585.49948692
+    },
+    "S=8192": {
+      "budget_est": {
+        "total_param_bytes": 1192099840,
+        "global_saved_act_bytes": 94927776388,
+        "est_local_act_bytes": 27291735711,
+        "avail_for_persistent_bytes": -6353770143,
+        "recommended_high": 0.25,
+        "min_sharded_ratio": 0.25
+      },
+      "plan_s": 11.150285497307777,
+      "active_groups": 20,
+      "avg_param_mem_ratio": 0.25,
+      "changed_parameter_nodes": 310,
+      "changed_parameter_elements": 596049920,
+      "objective_us": 3824158.809068253
+    }
+  },
+  "elastic_2gpu_1k": {
+    "full_plan_s": 15.57618273794651,
+    "full_groups": 763,
+    "full_obj_us": 686046.2644781936,
+    "sepia_plan_s": 0.9962334409356117,
+    "sepia_coarsen_stats": {
+      "raw_groups_before_coarsening": 763,
+      "coarsened_groups_total": 191,
+      "contracted_weak_root_nodes": 572,
+      "frozen_unchanged_groups": 0,
+      "frozen_tiny_byte_groups": 0,
+      "active_groups_domain_gt_1": 176
+    },
+    "sepia_obj_us": 724096.8598110081,
+    "objective_gap_pct": 5.546359961854141,
+    "speedup_x": 15.63507316449662
+  }
+}

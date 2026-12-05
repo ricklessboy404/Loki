@@ -1,0 +1,47 @@
+{
+  "plan": "/root/sj-tmp/sepia-20261129/results/full.exact.json",
+  "seq_len": 2048,
+  "batch_size": 4,
+  "world_size": 4,
+  "steps": 50,
+  "warmup": 5,
+  "use_sepia_apply": true,
+  "status": "OK",
+  "apply_wall_s": 18.717749759554863,
+  "apply_timings": {
+    "sepia_detail": {
+      "prep_s": 0.5544811710715294,
+      "templated_lower_and_cleanup_s": 9.418667562305927,
+      "finalize_dce_shard_params_s": 0.9591286033391953,
+      "update_descriptors_s": 0.03799505531787872,
+      "apply_common_total_s": 10.972644381225109,
+      "total_segments": 55,
+      "template_misses": 2,
+      "template_hits": 50,
+      "trunk_segments": 3,
+      "templated_nodes": 9022,
+      "trunk_nodes": 829
+    },
+    "apply_common_s": 10.974936917424202,
+    "mark_fsdp_s": 0.009525150060653687,
+    "aot_compile_joint_s": 7.724304512143135,
+    "apply_total_no_alloc_s": 18.70876657962799
+  },
+  "param_mem_gb": 0.28081607818603516,
+  "mean_step_s": 1.762570549696684,
+  "median_step_s": 1.7597195208072662,
+  "min_step_s": 1.753046378493309,
+  "max_step_s": 1.7972208857536316,
+  "tokens_per_s": 4647.757221071088,
+  "median_tokens_per_s": 4655.287335928367,
+  "peak_mem_gb": 11.94956922531128,
+  "first_loss": 12.125,
+  "last_loss": 12.0625,
+  "all_ranks_status": [
+    "OK",
+    "OK",
+    "OK",
+    "OK"
+  ],
+  "max_rank_peak_mem_gb": 11.94956922531128
+}

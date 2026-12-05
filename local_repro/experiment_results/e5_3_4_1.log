@@ -1,0 +1,136 @@
+2026-12-04T12:12:14.011+08:00 ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'loki_e5.py', 'e5_3_4_1', '4', '1', '0', '1', '1']
+W1204 12:12:15.572000 5232 torch/distributed/run.py:982] 
+W1204 12:12:15.572000 5232 torch/distributed/run.py:982] *****************************************
+W1204 12:12:15.572000 5232 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1204 12:12:15.572000 5232 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+[rank3]:W1204 12:13:49.249000 5304 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Replicate(), Replicate()), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+[rank2]:W1204 12:13:49.252000 5303 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Replicate(), Replicate()), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+[rank1]:W1204 12:13:49.258000 5302 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Replicate(), Replicate()), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+[rank0]:W1204 12:13:50.197000 5301 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Replicate(), Replicate()), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 221, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 141, in main
+[rank0]:     target=compile_model(cfg,m,new_grid,L)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e5.py", line 25, in compile_model
+[rank0]:     with ap:
+[rank0]:          ^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 368, in __enter__
+[rank0]:     sharding_optimizer = ShardingOptimizer(
+[rank0]:         self.gm,
+[rank0]:     ...<11 lines>...
+[rank0]:         strategy_radius=self.strategy_radius,
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 320, in __init__
+[rank0]:     self.strats = self.build_sharding_metadata()
+[rank0]:                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/optimize_sharding.py", line 451, in build_sharding_metadata
+[rank0]:     strats[node] = get_placement_options_for_node(
+[rank0]:                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         self.mesh, node, user_strats, user_args, user_kwargs
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 724, in get_placement_options_for_node
+[rank0]:     return get_placement_options(mesh, node.target, specs, user_args, user_kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/placement_options.py", line 378, in get_placement_options
+[rank0]:     out_strat = get_op_strategy(op, op_schema)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/shardings/dtensor_sharding_helpers.py", line 361, in get_op_strategy
+[rank0]:     return propagator.op_strategy_funcs[op](op_schema)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 1397, in reshape_strategy
+[rank0]:     input_tgt_placements, output_placements = propagate_shape_and_sharding(
+[rank0]:                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         input_src_spec.placements,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     ...<3 lines>...
+[rank0]:         strict_view,
+[rank0]:         ^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 675, in propagate_shape_and_sharding
+[rank0]:     input_tgt_placements, input_to_output_tensor_dims = propagator.analyze()
+[rank0]:                                                         ~~~~~~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/tensor/_ops/_view_ops.py", line 811, in analyze
+[rank0]:     raise RuntimeError(
+[rank0]:     ...<3 lines>...
+[rank0]:     )
+[rank0]: RuntimeError: This operation would remove or reshape sharded dimension 1, which requires redistribution. Please redistribute the input first.
+[rank0]:[W1204 12:14:22.970149551 ProcessGroupNCCL.cpp:1641] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1204 12:14:26.766000 5232 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 5302 closing signal SIGTERM
+W1204 12:14:26.767000 5232 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 5303 closing signal SIGTERM
+W1204 12:14:26.768000 5232 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 5304 closing signal SIGTERM
+E1204 12:14:27.987000 5232 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 0 (pid: 5301) of binary: /root/sj-tmp/ap-length/env126/bin/python
+Traceback (most recent call last):
+  File "/root/sj-tmp/ap-length/env126/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+    ~~~^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+loki_e5.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-04_12:14:27
+  host      : c42952a39b99
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 5302)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 5302
+[2]:
+  time      : 2026-12-04_12:14:27
+  host      : c42952a39b99
+  rank      : 2 (local_rank: 2)
+  exitcode  : -15 (pid: 5303)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 5303
+[3]:
+  time      : 2026-12-04_12:14:27
+  host      : c42952a39b99
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 5304)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 5304
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-04_12:14:26
+  host      : c42952a39b99
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 5301) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

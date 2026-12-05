@@ -1,0 +1,679 @@
+=== [GPU SUITE 2/4] E2 Isolated Cold-Process 4-GPU 50-Step Throughput ===
+W1129 15:40:16.000000 4760 torch/distributed/run.py:982] 
+W1129 15:40:16.000000 4760 torch/distributed/run.py:982] *****************************************
+W1129 15:40:16.000000 4760 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:40:16.000000 4760 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/full.exact.json", "seq_len": 2048, "batch_size": 4, "world_size": 4, "steps": 50, "warmup": 5, "use_sepia_apply": false, "status": "OK", "apply_wall_s": 46.30795116722584, "apply_timings": {"apply_common_s": 36.893196895718575, "mark_fsdp_s": 0.009750500321388245, "aot_compile_joint_s": 9.387613371014595, "apply_total_no_alloc_s": 46.29056076705456}, "param_mem_gb": 0.28081607818603516, "mean_step_s": 1.8126762475073337, "median_step_s": 1.8122641444206238, "min_step_s": 1.787570908665657, "max_step_s": 1.8488738685846329, "tokens_per_s": 4519.284682670206, "median_tokens_per_s": 4520.312353593997, "peak_mem_gb": 11.94956922531128, "first_loss": 12.125, "last_loss": 12.0625, "all_ranks_status": ["OK", "OK", "OK", "OK"], "max_rank_peak_mem_gb": 11.94956922531128}
+W1129 15:43:45.728000 4940 torch/distributed/run.py:982] 
+W1129 15:43:45.728000 4940 torch/distributed/run.py:982] *****************************************
+W1129 15:43:45.728000 4940 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:43:45.728000 4940 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/full.exact.json", "seq_len": 2048, "batch_size": 4, "world_size": 4, "steps": 50, "warmup": 5, "use_sepia_apply": true, "status": "OK", "apply_wall_s": 18.717749759554863, "apply_timings": {"sepia_detail": {"prep_s": 0.5544811710715294, "templated_lower_and_cleanup_s": 9.418667562305927, "finalize_dce_shard_params_s": 0.9591286033391953, "update_descriptors_s": 0.03799505531787872, "apply_common_total_s": 10.972644381225109, "total_segments": 55, "template_misses": 2, "template_hits": 50, "trunk_segments": 3, "templated_nodes": 9022, "trunk_nodes": 829}, "apply_common_s": 10.974936917424202, "mark_fsdp_s": 0.009525150060653687, "aot_compile_joint_s": 7.724304512143135, "apply_total_no_alloc_s": 18.70876657962799}, "param_mem_gb": 0.28081607818603516, "mean_step_s": 1.762570549696684, "median_step_s": 1.7597195208072662, "min_step_s": 1.753046378493309, "max_step_s": 1.7972208857536316, "tokens_per_s": 4647.757221071088, "median_tokens_per_s": 4655.287335928367, "peak_mem_gb": 11.94956922531128, "first_loss": 12.125, "last_loss": 12.0625, "all_ranks_status": ["OK", "OK", "OK", "OK"], "max_rank_peak_mem_gb": 11.94956922531128}
+W1129 15:46:44.656000 5148 torch/distributed/run.py:982] 
+W1129 15:46:44.656000 5148 torch/distributed/run.py:982] *****************************************
+W1129 15:46:44.656000 5148 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:46:44.656000 5148 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/e2a_coarsen.exact.json", "seq_len": 2048, "batch_size": 4, "world_size": 4, "steps": 50, "warmup": 5, "use_sepia_apply": true, "status": "OK", "apply_wall_s": 18.395469561219215, "apply_timings": {"sepia_detail": {"prep_s": 0.5540866106748581, "templated_lower_and_cleanup_s": 9.22186067700386, "finalize_dce_shard_params_s": 0.9094882011413574, "update_descriptors_s": 0.03799846023321152, "apply_common_total_s": 10.725810505449772, "total_segments": 55, "template_misses": 2, "template_hits": 50, "trunk_segments": 3, "templated_nodes": 9022, "trunk_nodes": 829}, "apply_common_s": 10.727901332080364, "mark_fsdp_s": 0.009452864527702332, "aot_compile_joint_s": 7.649122543632984, "apply_total_no_alloc_s": 18.38647674024105}, "param_mem_gb": 0.28081607818603516, "mean_step_s": 1.6989835079014302, "median_step_s": 1.6985056400299072, "min_step_s": 1.689843013882637, "max_step_s": 1.7238326370716095, "tokens_per_s": 4821.706603920298, "median_tokens_per_s": 4823.063172080933, "peak_mem_gb": 13.108182907104492, "first_loss": 12.125, "last_loss": 12.0625, "all_ranks_status": ["OK", "OK", "OK", "OK"], "max_rank_peak_mem_gb": 13.108182907104492}
+W1129 15:49:39.740000 5324 torch/distributed/run.py:982] 
+W1129 15:49:39.740000 5324 torch/distributed/run.py:982] *****************************************
+W1129 15:49:39.740000 5324 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:49:39.740000 5324 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/e2b_general_pold.exact.json", "seq_len": 2048, "batch_size": 4, "world_size": 4, "steps": 50, "warmup": 5, "use_sepia_apply": true, "status": "OK", "apply_wall_s": 18.202867977321148, "apply_timings": {"sepia_detail": {"prep_s": 0.5528829097747803, "templated_lower_and_cleanup_s": 9.223189249634743, "finalize_dce_shard_params_s": 0.9047639816999435, "update_descriptors_s": 0.03822287917137146, "apply_common_total_s": 10.721409752964973, "total_segments": 55, "template_misses": 2, "template_hits": 50, "trunk_segments": 3, "templated_nodes": 9022, "trunk_nodes": 829}, "apply_common_s": 10.723566636443138, "mark_fsdp_s": 0.009402833878993988, "aot_compile_joint_s": 7.459392823278904, "apply_total_no_alloc_s": 18.192362293601036}, "param_mem_gb": 0.28081607818603516, "mean_step_s": 1.6999713519215585, "median_step_s": 1.6993760913610458, "min_step_s": 1.6917376816272736, "max_step_s": 1.7215049415826797, "tokens_per_s": 4818.904736682882, "median_tokens_per_s": 4820.592711433849, "peak_mem_gb": 13.108182907104492, "first_loss": 12.125, "last_loss": 12.0625, "all_ranks_status": ["OK", "OK", "OK", "OK"], "max_rank_peak_mem_gb": 13.108182907104492}
+=== [GPU SUITE 2b/4] Real 4-GPU OOM Boundary Test (S=4096 & S=8192) ===
+W1129 15:52:34.044000 5521 torch/distributed/run.py:982] 
+W1129 15:52:34.044000 5521 torch/distributed/run.py:982] *****************************************
+W1129 15:52:34.044000 5521 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:52:34.044000 5521 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+[rank3]:[W1129 15:53:39.050779211 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank2]:[W1129 15:53:39.050882070 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank0]:[W1129 15:53:40.825281502 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank1]:[W1129 15:53:40.825305692 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank0]:[W1129 15:53:40.163207552 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank2]:[W1129 15:53:40.163268481 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank0]:[W1129 15:53:40.163730988 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank2]:[W1129 15:53:40.163782728 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank3]:[W1129 15:53:40.223072970 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank3]:[W1129 15:53:40.223342719 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank1]:[W1129 15:53:40.225710492 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank1]:[W1129 15:53:40.226061570 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/old_high1_1k.exact.json", "seq_len": 4096, "batch_size": 4, "world_size": 4, "steps": 5, "warmup": 2, "use_sepia_apply": true, "status": "OOM", "apply_wall_s": 15.295058399438858, "apply_timings": {"sepia_detail": {"prep_s": 0.22676538676023483, "templated_lower_and_cleanup_s": 8.32338521629572, "finalize_dce_shard_params_s": 0.7966377958655357, "update_descriptors_s": 0.03970786929130554, "apply_common_total_s": 9.388787440955639, "total_segments": 55, "template_misses": 2, "template_hits": 50, "trunk_segments": 3, "templated_nodes": 9022, "trunk_nodes": 829}, "apply_common_s": 9.390550874173641, "mark_fsdp_s": 0.00565473735332489, "aot_compile_joint_s": 5.888219252228737, "apply_total_no_alloc_s": 15.284424863755703}, "param_mem_gb": 0.7088761329650879, "peak_mem_gb": 19.91519594192505, "error": "CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 3.05 GiB is free. Process 4081766 has 20.63 GiB memory in use. Of the allocated memory 16.44 GiB is allocated by PyTorch, and 3.74 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.", "all_ranks_status": ["OOM", "OOM", "OOM", "OOM"], "max_rank_peak_mem_gb": 19.91519594192505}
+W1129 15:53:48.501000 5708 torch/distributed/run.py:982] 
+W1129 15:53:48.501000 5708 torch/distributed/run.py:982] *****************************************
+W1129 15:53:48.501000 5708 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:53:48.501000 5708 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+[rank3]:[W1129 15:54:55.640353456 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank2]:[W1129 15:54:55.640381106 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank0]:[W1129 15:54:55.826820225 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank1]:[W1129 15:54:55.826841415 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 3272409088, total: 25438126080).
+[rank0]:[W1129 15:54:55.156457691 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank2]:[W1129 15:54:55.157041147 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank0]:[W1129 15:54:55.157395385 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank2]:[W1129 15:54:55.157615843 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank1]:[W1129 15:54:55.240560184 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank1]:[W1129 15:54:55.240885772 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank3]:[W1129 15:54:55.245176732 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+[rank3]:[W1129 15:54:55.245760618 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 3276603392, total: 25438126080).
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/e2_adaptive_4096.exact.json", "seq_len": 4096, "batch_size": 4, "world_size": 4, "steps": 5, "warmup": 2, "use_sepia_apply": true, "status": "OOM", "apply_wall_s": 15.948474399745464, "apply_timings": {"sepia_detail": {"prep_s": 0.2263592779636383, "templated_lower_and_cleanup_s": 8.499065428972244, "finalize_dce_shard_params_s": 0.827215276658535, "update_descriptors_s": 0.03674689680337906, "apply_common_total_s": 9.591689079999924, "total_segments": 55, "template_misses": 2, "template_hits": 50, "trunk_segments": 3, "templated_nodes": 9022, "trunk_nodes": 829}, "apply_common_s": 9.593310445547104, "mark_fsdp_s": 0.005715973675251007, "aot_compile_joint_s": 6.340627424418926, "apply_total_no_alloc_s": 15.939653843641281}, "param_mem_gb": 0.7088761329650879, "peak_mem_gb": 19.91519594192505, "error": "CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 3.05 GiB is free. Process 4083427 has 20.63 GiB memory in use. Of the allocated memory 16.44 GiB is allocated by PyTorch, and 3.74 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.", "all_ranks_status": ["OOM", "OOM", "OOM", "OOM"], "max_rank_peak_mem_gb": 19.91519594192505}
+W1129 15:55:03.634000 5884 torch/distributed/run.py:982] 
+W1129 15:55:03.634000 5884 torch/distributed/run.py:982] *****************************************
+W1129 15:55:03.634000 5884 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:55:03.634000 5884 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+[rank1]:[W1129 15:56:09.225032001 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 2259484672, total: 25438126080).
+[rank0]:[W1129 15:56:09.232621430 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 2259484672, total: 25438126080).
+[rank1]:[W1129 15:56:10.388339010 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 2326593536, total: 25438126080).
+[rank0]:[W1129 15:56:10.388547818 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 2326593536, total: 25438126080).
+[rank3]:[W1129 15:56:10.560191240 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 2259484672, total: 25438126080).
+[rank2]:[W1129 15:56:10.597559393 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 2259484672, total: 25438126080).
+[rank3]:[W1129 15:56:10.780139440 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 2326593536, total: 25438126080).
+[rank2]:[W1129 15:56:10.780234229 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 2326593536, total: 25438126080).
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/old_high1_1k.exact.json", "seq_len": 8192, "batch_size": 4, "world_size": 4, "steps": 5, "warmup": 2, "use_sepia_apply": true, "status": "OOM", "apply_wall_s": 15.554723732173443, "apply_timings": {"sepia_detail": {"prep_s": 0.22790496051311493, "templated_lower_and_cleanup_s": 8.310845673084259, "finalize_dce_shard_params_s": 0.8234492689371109, "update_descriptors_s": 0.03671521693468094, "apply_common_total_s": 9.401267349720001, "total_segments": 55, "template_misses": 2, "template_hits": 50, "trunk_segments": 3, "templated_nodes": 9022, "trunk_nodes": 829}, "apply_common_s": 9.402901001274586, "mark_fsdp_s": 0.00580335408449173, "aot_compile_joint_s": 6.135459043085575, "apply_total_no_alloc_s": 15.544163398444653}, "param_mem_gb": 0.7088761329650879, "peak_mem_gb": 20.617838382720947, "error": "CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 2.17 GiB is free. Process 4085068 has 21.52 GiB memory in use. Of the allocated memory 20.57 GiB is allocated by PyTorch, and 535.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentatio", "all_ranks_status": ["OOM", "OOM", "OOM", "OOM"], "max_rank_peak_mem_gb": 20.617838382720947}
+W1129 15:56:17.724000 6050 torch/distributed/run.py:982] 
+W1129 15:56:17.724000 6050 torch/distributed/run.py:982] *****************************************
+W1129 15:56:17.724000 6050 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:56:17.724000 6050 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+[rank3]:[W1129 15:57:27.539937318 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 1355612160, total: 25438126080).
+[rank1]:[W1129 15:57:27.540081907 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 1355612160, total: 25438126080).
+[rank2]:[W1129 15:57:27.540110167 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 1355612160, total: 25438126080).
+[rank0]:[W1129 15:57:27.540124417 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 1355612160, total: 25438126080).
+[rank1]:[W1129 15:57:27.616657121 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 1489829888, total: 25438126080).
+[rank2]:[W1129 15:57:27.624482307 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 1489829888, total: 25438126080).
+[rank3]:[W1129 15:57:27.624510837 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 1489829888, total: 25438126080).
+[rank0]:[W1129 15:57:27.632246264 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 1489829888, total: 25438126080).
+GPU_VERIFY_RESULT: {"plan": "/root/sj-tmp/sepia-20261129/results/e2_adaptive_8192.exact.json", "seq_len": 8192, "batch_size": 4, "world_size": 4, "steps": 5, "warmup": 2, "use_sepia_apply": true, "status": "OOM", "apply_wall_s": 17.879255950450897, "apply_timings": {"sepia_detail": {"prep_s": 0.3752446249127388, "templated_lower_and_cleanup_s": 9.09542678296566, "finalize_dce_shard_params_s": 0.916160099208355, "update_descriptors_s": 0.037663526833057404, "apply_common_total_s": 10.426835909485817, "total_segments": 55, "template_misses": 2, "template_hits": 50, "trunk_segments": 3, "templated_nodes": 9022, "trunk_nodes": 829}, "apply_common_s": 10.42838367819786, "mark_fsdp_s": 0.007665008306503296, "aot_compile_joint_s": 7.432770691812038, "apply_total_no_alloc_s": 17.868819378316402}, "param_mem_gb": 0.28081607818603516, "peak_mem_gb": 21.81041431427002, "error": "CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 1.39 GiB is free. Process 4086419 has 22.30 GiB memory in use. Of the allocated memory 21.78 GiB is allocated by PyTorch, and 38.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation", "all_ranks_status": ["OOM", "OOM", "OOM", "OOM"], "max_rank_peak_mem_gb": 21.81041431427002}
+=== [GPU SUITE 3/4] E4 End-to-End 4-GPU Trajectory (1024 -> 2048 -> 4096 -> 1024 hot) ===
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] 
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] *****************************************
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 15:57:34.849000 6226 torch/distributed/run.py:982] *****************************************
+=== [E4] Cold Startup at 4-GPU S=1024 ===
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+E4_COLD_1K: {"cold_symbolic_s": 63.59372493624687, "mat_1k_s": 3.382143519818783, "apply_1k": {"apply_common_s": 12.326961137354374, "aot_compile_s": 4.0329659804701805, "module_wrap_s": 0.00908215343952179, "apply_total_s": 16.369009271264076}, "steady_1k": {"mean_step_s": 1.6386305525898934, "median_step_s": 1.6324507668614388, "tokens_per_s": 2499.6482541633177, "peak_mem_gb": 7.15177059173584, "first_loss": 12.125, "last_loss": 12.125}}
+=== [E4] Transition -> S=2048 ===
+/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+E4_TRANSITION_S2048: {"target_seq_len": 2048, "cache_hit": false, "T_trace_s": 7.787735864520073, "T_trace_graph_s": 3.206275150179863, "T_trace_init_s": 4.324014484882355, "T_plan_s": 9.846690438687801, "T_apply_s": 16.19144979119301, "apply_detail": {"apply_common_s": 12.158975571393967, "aot_compile_s": 4.023387648165226, "module_wrap_s": 0.009071320295333862, "apply_total_s": 16.191434539854527}, "T_migrate_s": 0.1651396080851555, "T_total_pause_s": 33.99101570248604, "budget_recommended_high": 0.25, "coarsen_stats": {"raw_groups_before_coarsening": 773, "coarsened_groups_total": 187, "contracted_weak_root_nodes": 586, "frozen_unchanged_groups": 0, "frozen_tiny_byte_groups": 0, "active_groups_domain_gt_1": 172}, "migration": {"changed_parameter_tensors": 0, "logical_cross_rank_payload_bytes": 0, "unknown_payload_tensors": 0}, "steady_state": {"mean_step_s": 1.694565537571907, "median_step_s": 1.6935370825231075, "tokens_per_s": 4834.277470163872, "peak_mem_gb": 13.698345184326172, "first_loss": 12.0, "last_loss": 12.125}}
+=== [E4] Transition -> S=4096 ===
+[rank3]:[W1129 16:01:42.915400365 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank1]:[W1129 16:01:42.934347445 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank2]:[W1129 16:01:42.943298484 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank0]:[W1129 16:01:42.951964994 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 258801664, total: 25438126080).
+[rank2]:[W1129 16:01:42.179390183 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank2]:[W1129 16:01:42.290868027 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank3]:[W1129 16:01:42.350955205 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank0]:[W1129 16:01:42.351469851 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank3]:[W1129 16:01:42.351794079 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank0]:[W1129 16:01:43.353559157 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank1]:[W1129 16:01:43.395507339 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank1]:[W1129 16:01:43.396559061 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 4978638848 bytes (free: 359464960, total: 25438126080).
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank0]:     mode_e2e_4gpu(args)
+[rank0]:     ~~~~~~~~~~~~~^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank0]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank0]:     loss.backward()
+[rank0]:     ~~~~~~~~~~~~~^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank0]:     torch.autograd.backward(
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank0]:     _engine_run_backward(
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         tensors,
+[rank0]:         ^^^^^^^^
+[rank0]:     ...<5 lines>...
+[rank0]:         accumulate_grad=True,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank0]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:         t_outputs, *args, **kwargs
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )  # Calls into the C++ engine to run the backward pass
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank0]:     return self._get_user_fn()(self, *args)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank0]:     return CompiledFunction._bwd_fn(
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         flat_args,
+[rank0]:         ^^^^^^^^^^
+[rank0]:     ...<5 lines>...
+[rank0]:         CompiledFunction._double_backward,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank0]:     return call_func_at_runtime_with_args(
+[rank0]:         compiled_bw,
+[rank0]:     ...<2 lines>...
+[rank0]:         disable_amp=disable_amp,
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank0]:     out = normalize_as_list(f(args))
+[rank0]:                             ~^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank0]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank0]:     return self.run(initial_env=env)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank0]:     self.env[node] = self.run_node(node)
+[rank0]:                      ~~~~~~~~~~~~~^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank0]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank0]:     return target(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088057 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank0]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank0]: Original traceback:
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank0]:     res = self._export_root(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank0]:     output = super().forward(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank0]:     return torch.nn.functional.cross_entropy(
+[rank0]:     
+
+[rank0]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank3]:     main()
+[rank3]:     ~~~~^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank3]:     mode_e2e_4gpu(args)
+[rank3]:     ~~~~~~~~~~~~~^^^^^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank3]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank3]:     loss.backward()
+[rank3]:     ~~~~~~~~~~~~~^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank3]:     torch.autograd.backward(
+[rank3]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank3]:     _engine_run_backward(
+[rank3]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         tensors,
+[rank3]:         ^^^^^^^^
+[rank3]:     ...<5 lines>...
+[rank3]:         accumulate_grad=True,
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank3]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:         t_outputs, *args, **kwargs
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )  # Calls into the C++ engine to run the backward pass
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank3]:     return self._get_user_fn()(self, *args)
+[rank3]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank3]:     return CompiledFunction._bwd_fn(
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         flat_args,
+[rank3]:         ^^^^^^^^^^
+[rank3]:     ...<5 lines>...
+[rank3]:         CompiledFunction._double_backward,
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank3]:     return call_func_at_runtime_with_args(
+[rank3]:         compiled_bw,
+[rank3]:     ...<2 lines>...
+[rank3]:         disable_amp=disable_amp,
+[rank3]:     )
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank3]:     out = normalize_as_list(f(args))
+[rank3]:                             ~^^^^^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank3]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank3]:     return self.run(initial_env=env)
+[rank3]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank3]:     self.env[node] = self.run_node(node)
+[rank3]:                      ~~~~~~~~~~~~~^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank3]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank3]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank3]:     return target(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank3]:     return self._op(*args, **kwargs)
+[rank3]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 3 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088060 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank3]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank3]: Original traceback:
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank3]:     res = self._export_root(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank3]:     output = super().forward(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank3]:     return torch.nn.functional.cross_entropy(
+[rank3]:     
+
+[rank3]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank2]:     main()
+[rank2]:     ~~~~^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank2]:     mode_e2e_4gpu(args)
+[rank2]:     ~~~~~~~~~~~~~^^^^^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank2]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank2]:     loss.backward()
+[rank2]:     ~~~~~~~~~~~~~^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank2]:     torch.autograd.backward(
+[rank2]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank2]:     _engine_run_backward(
+[rank2]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         tensors,
+[rank2]:         ^^^^^^^^
+[rank2]:     ...<5 lines>...
+[rank2]:         accumulate_grad=True,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank2]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:         t_outputs, *args, **kwargs
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )  # Calls into the C++ engine to run the backward pass
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank2]:     return self._get_user_fn()(self, *args)
+[rank2]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank2]:     return CompiledFunction._bwd_fn(
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         flat_args,
+[rank2]:         ^^^^^^^^^^
+[rank2]:     ...<5 lines>...
+[rank2]:         CompiledFunction._double_backward,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank2]:     return call_func_at_runtime_with_args(
+[rank2]:         compiled_bw,
+[rank2]:     ...<2 lines>...
+[rank2]:         disable_amp=disable_amp,
+[rank2]:     )
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank2]:     out = normalize_as_list(f(args))
+[rank2]:                             ~^^^^^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank2]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank2]:     return self.run(initial_env=env)
+[rank2]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank2]:     self.env[node] = self.run_node(node)
+[rank2]:                      ~~~~~~~~~~~~~^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank2]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank2]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank2]:     return target(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank2]:     return self._op(*args, **kwargs)
+[rank2]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 2 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088059 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank2]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank2]: Original traceback:
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank2]:     res = self._export_root(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank2]:     output = super().forward(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank2]:     return torch.nn.functional.cross_entropy(
+[rank2]:     
+
+[rank2]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 498, in <module>
+[rank1]:     main()
+[rank1]:     ~~~~^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 490, in main
+[rank1]:     mode_e2e_4gpu(args)
+[rank1]:     ~~~~~~~~~~~~~^^^^^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 283, in mode_e2e_4gpu
+[rank1]:     steady = run_steps(pm_cur, opt_cur, config, 4, target_L, mesh, device, warmup=3, steps=n_steps)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py", line 122, in run_steps
+[rank1]:     loss.backward()
+[rank1]:     ~~~~~~~~~~~~~^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank1]:     torch.autograd.backward(
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank1]:     _engine_run_backward(
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         tensors,
+[rank1]:         ^^^^^^^^
+[rank1]:     ...<5 lines>...
+[rank1]:         accumulate_grad=True,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+[rank1]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:         t_outputs, *args, **kwargs
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )  # Calls into the C++ engine to run the backward pass
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/autograd/function.py", line 374, in apply_boxed
+[rank1]:     return self._get_user_fn()(self, *args)
+[rank1]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3532, in backward
+[rank1]:     return CompiledFunction._bwd_fn(
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         flat_args,
+[rank1]:         ^^^^^^^^^^
+[rank1]:     ...<5 lines>...
+[rank1]:         CompiledFunction._double_backward,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3613, in _backward_impl
+[rank1]:     return call_func_at_runtime_with_args(
+[rank1]:         compiled_bw,
+[rank1]:     ...<2 lines>...
+[rank1]:         disable_amp=disable_amp,
+[rank1]:     )
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 151, in call_func_at_runtime_with_args
+[rank1]:     out = normalize_as_list(f(args))
+[rank1]:                             ~^^^^^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py", line 95, in run
+[rank1]:     return torch.fx.Interpreter(fx_g).boxed_run(args)
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 264, in boxed_run
+[rank1]:     return self.run(initial_env=env)
+[rank1]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank1]:     self.env[node] = self.run_node(node)
+[rank1]:                      ~~~~~~~~~~~~~^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 294, in run_node
+[rank1]:     return getattr(self, n.op)(n.target, args, kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/interpreter.py", line 377, in call_function
+[rank1]:     return target(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank1]:     return self._op(*args, **kwargs)
+[rank1]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 1 has a total capacity of 23.69 GiB of which 342.81 MiB is free. Process 4088058 has 23.35 GiB memory in use. Of the allocated memory 19.02 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[rank1]: While executing %where_self : [num_users=1] = call_function[target=torch.ops.aten.where.self](args = (%eq_tensor, %scalar_tensor_default_1, %scalar_tensor_default), kwargs = {})
+[rank1]: Original traceback:
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/functional_export.py", line 243, in forward
+[rank1]:     res = self._export_root(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/upstream/autoparallel/cast_parametrization.py", line 196, in forward
+[rank1]:     output = super().forward(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/plan_3090.py", line 71, in forward
+[rank1]:     return torch.nn.functional.cross_entropy(
+[rank1]:     
+
+[rank1]: Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+W1129 16:01:55.480000 6226 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 6294 closing signal SIGTERM
+W1129 16:01:55.481000 6226 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 6295 closing signal SIGTERM
+W1129 16:01:55.481000 6226 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 6296 closing signal SIGTERM
+E1129 16:01:56.011000 6226 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 3 (pid: 6297) of binary: /root/sj-tmp/ap-length/env126/bin/python
+Traceback (most recent call last):
+  File "/root/sj-tmp/ap-length/env126/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+    ~~~^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/root/sj-tmp/sepia-20261129/exp_e4_e2e_and_elastic.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-29_16:01:56
+  host      : c42952a39b99
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 6294) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-29_16:01:56
+  host      : c42952a39b99
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 6295) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-29_16:01:56
+  host      : c42952a39b99
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 6296) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-29_16:01:55
+  host      : c42952a39b99
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 6297) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+=== [GPU SUITE 4/4] E4 Elastic 4->2 GPU Shrink (vs 30s Spot Grace Period) ===
+W1129 16:01:58.189000 6435 torch/distributed/run.py:982] 
+W1129 16:01:58.189000 6435 torch/distributed/run.py:982] *****************************************
+W1129 16:01:58.189000 6435 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1129 16:01:58.189000 6435 torch/distributed/run.py:982] *****************************************
+=== [E4-Elastic] 1. Native Cold 2-GPU Reconfig (S=1024) ===
+/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1129 16:03:07.123533437 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+=== [E4-Elastic] 2. Sepia Elastic 4->2 GPU Reconfig (S=1024) ===
+/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+E4_ELASTIC_RESULT: {
+  "mode": "elastic_4to2_gpu_1024",
+  "native_cold_2gpu": {
+    "T_trace_s": 27.294233828783035,
+    "T_plan_s": 15.956572823226452,
+    "T_apply_s": 51.79180525243282,
+    "T_total_s": 95.04261190444231,
+    "objective_us": 687360.5653313819
+  },
+  "sepia_elastic_4to2_gpu": {
+    "T_trace_s": 3.736452229321003,
+    "T_trace_graph_s": 3.2806786447763443,
+    "T_trace_init_s": 0.17184068262577057,
+    "T_plan_s": 1.0399376899003983,
+    "T_apply_s": 15.107836313545704,
+    "apply_detail": {
+      "apply_common_s": 11.312172688543797,
+      "aot_compile_s": 3.780887298285961,
+      "module_wrap_s": 0.014764048159122467,
+      "apply_total_s": 15.10782403498888
+    },
+    "T_total_s": 19.884226232767105,
+    "objective_us": 725887.2897004965,
+    "objective_gap_pct": 5.605023958646883,
+    "speedup_vs_cold_x": 4.779799364172498,
+    "fits_30s_spot_grace_period": true,
+    "trace_stats": {
+      "rebound_roots": 0,
+      "enumerated_roots": 1182,
+      "copied_cluster_nodes": 9070,
+      "reused_clusters": true,
+      "concretize_s": 0.016169428825378418,
+      "strategy_s": 0.13922510296106339,
+      "cluster_s": 0.0019219368696212769,
+      "validate_s": 0.009058341383934021,
+      "init_total_s": 0.17184068262577057
+    },
+    "coarsen_stats": {
+      "raw_groups_before_coarsening": 773,
+      "coarsened_groups_total": 187,
+      "contracted_weak_root_nodes": 586,
+      "frozen_unchanged_groups": 0,
+      "frozen_tiny_byte_groups": 0,
+      "active_groups_domain_gt_1": 172
+    },
+    "real_2gpu_weight_load_s": 9.862102031707764,
+    "steady_2gpu_20steps": {
+      "mean_step_s": 1.6671350568532943,
+      "median_step_s": 1.6664070934057236,
+      "tokens_per_s": 2456.9095246135435,
+      "peak_mem_gb": 10.481876850128174,
+      "first_loss": 12.125,
+      "last_loss": 12.125
+    }
+  }
+}
+GPU_SUITE_ALL_DONE

@@ -1,0 +1,100 @@
+ALL SYNTAX OK
+=== [SUITE 1/6] E1 v2 (Optimized T_trace) ===
+=== [E1] Step 1: Cold symbolic startup at 4-GPU S=1024 ===
+COLD_SYM_1K: {"cold_symbolic_trace_s": 62.82674944400787, "materialize_1k_s": 3.3015368804335594, "init_1k_cold_s": 10.476971425116062, "cluster_links": 9070, "total_nodes": 10253}
+=== [E1] Step 2: 4-GPU S=1024 -> S=2048 (Cold vs Sepia-Trace) ===
+E1_4GPU_2K: {
+  "cold_graph_s": 22.079170040786266,
+  "cold_init_s": 11.042219035327435,
+  "cold_trace_total_s": 33.1213890761137,
+  "sepia_graph_s": 3.241405837237835,
+  "sepia_init_s": 1.3883634880185127,
+  "sepia_trace_total_s": 4.629769325256348,
+  "speedup_trace_x": 7.154004173691696,
+  "speedup_init_x": 7.953406388615857,
+  "sepia_init_detail": {
+    "rebound_roots": 1182,
+    "enumerated_roots": 0,
+    "copied_cluster_nodes": 9070,
+    "reused_clusters": true,
+    "concretize_s": 0.01584336906671524,
+    "strategy_s": 1.3554740026593208,
+    "cluster_s": 0.0026940181851387024,
+    "validate_s": 0.008607238531112671,
+    "init_total_s": 1.3883634880185127
+  },
+  "equivalence": {
+    "node_count_match": false,
+    "ref_nodes": 10164,
+    "fast_nodes": 10252,
+    "exact_strategy_match_pct": 0.0
+  }
+}
+=== [E1] Step 3: 4-GPU S=1024 -> S=4096 (Sepia-Trace vs Cold) ===
+E1_4GPU_4K: {
+  "cold_trace_total_s": 31.22971311211586,
+  "cold_init_s": 11.825038626790047,
+  "sepia_graph_s": 3.2443089187145233,
+  "sepia_init_s": 1.3716931641101837,
+  "sepia_trace_total_s": 4.616002082824707,
+  "speedup_trace_x": 6.7655327167888135,
+  "sepia_init_detail": {
+    "rebound_roots": 1182,
+    "enumerated_roots": 0,
+    "copied_cluster_nodes": 9070,
+    "reused_clusters": true,
+    "concretize_s": 0.015509001910686493,
+    "strategy_s": 1.3397594764828682,
+    "cluster_s": 0.0023277103900909424,
+    "validate_s": 0.008613064885139465,
+    "init_total_s": 1.3716931641101837
+  },
+  "equivalence": {
+    "node_count_match": false,
+    "ref_nodes": 10164,
+    "fast_nodes": 10252,
+    "exact_strategy_match_pct": 0.0
+  }
+}
+=== [E1] Step 4: Elastic Mesh (2,2) -> (2,) at S=1024 ===
+E1_ELASTIC_2GPU: {
+  "cold_trace_total_s": 28.88314712792635,
+  "cold_init_s": 5.162706561386585,
+  "sepia_graph_s": 3.2460235729813576,
+  "sepia_init_s": 0.18718352913856506,
+  "sepia_trace_total_s": 3.4332071021199226,
+  "speedup_trace_x": 8.412876435590414,
+  "sepia_init_detail": {
+    "rebound_roots": 0,
+    "enumerated_roots": 1182,
+    "copied_cluster_nodes": 9070,
+    "reused_clusters": true,
+    "concretize_s": 0.01636774092912674,
+    "strategy_s": 0.1557142212986946,
+    "cluster_s": 0.0018978193402290344,
+    "validate_s": 0.007546067237854004,
+    "init_total_s": 0.18718352913856506
+  },
+  "equivalence": {
+    "node_count_match": false,
+    "ref_nodes": 10164,
+    "fast_nodes": 10252,
+    "exact_strategy_match_pct": 0.0
+  }
+}
+=== [SUITE 2/6] E2 v3 (Coarsen + Soft General P_old + Anti-OOM) ===
+=== [E2] Part 1: 4-GPU S=1024 -> S=2048 ===
+FAST_COST_VERIFY: {'checked_nodes': 80, 'max_abs_diff_us': 0.0}
+E2_B1_FULL: {"plan_s": 40.29408210515976, "build_s": 18.864726431667805, "solve_s": 19.6976440474391, "groups": 763, "objective_us": 1002305.1491738606, "changed_parameter_nodes": 3, "changed_parameter_elements": 4194304, "boundary_comm_us": 47018.84853515625}
+E2a_COARSEN: {"plan_s": 7.69604679197073, "build_s": 6.3775864616036415, "solve_s": 1.2630507051944733, "coarsen_stats": {"raw_groups_before_coarsening": 763, "coarsened_groups_total": 191, "contracted_weak_root_nodes": 572, "frozen_unchanged_groups": 0, "frozen_tiny_byte_groups": 0, "active_groups_domain_gt_1": 176}, "bp_iters_used": 36, "objective_us": 1019969.677809564, "objective_gap_pct": 1.7623902910469227, "changed_parameter_nodes": 4, "changed_parameter_elements": 159776768, "speedup_vs_full_x": 5.235685696089906}
+E2b_GENERAL_POLD: {"plan_s": 7.8549110889434814, "build_s": 6.536316588521004, "solve_s": 1.2631025314331055, "coarsen_stats": {"raw_groups_before_coarsening": 763, "coarsened_groups_total": 191, "contracted_weak_root_nodes": 572, "frozen_unchanged_groups": 0, "frozen_tiny_byte_groups": 0, "active_groups_domain_gt_1": 176}, "bp_iters_used": 36, "objective_us": 1019969.677809564, "objective_gap_pct": 1.7623902910469227, "changed_parameter_nodes": 4, "changed_parameter_elements": 159776768, "graph_param_strategy_changes": 1, "speedup_vs_full_x": 5.1297948059370695}
+=== [E2] Part 2: Adaptive Memory Budget / Anti-OOM at S=1024 -> S=4096 & S=8192 ===
+E2_ADAPTIVE S=2048: {"budget_est": {"total_param_bytes": 1192099840, "global_saved_act_bytes": 24624196228, "est_local_act_bytes": 7079456415, "avail_for_persistent_bytes": 13858509153, "recommended_high": 1.0, "min_sharded_ratio": 0.25}, "plan_s": 12.457243785262108, "active_groups": 181, "avg_param_mem_ratio": 0.6838709677419355, "changed_parameter_nodes": 0, "changed_parameter_elements": 0, "objective_us": 1015898.067245767}
+E2_ADAPTIVE S=4096: {"budget_est": {"total_param_bytes": 1192099840, "global_saved_act_bytes": 48058722948, "est_local_act_bytes": 13816882847, "avail_for_persistent_bytes": 7121082721, "recommended_high": 1.0, "min_sharded_ratio": 0.25}, "plan_s": 15.07732729613781, "active_groups": 181, "avg_param_mem_ratio": 0.6838709677419355, "changed_parameter_nodes": 0, "changed_parameter_elements": 0, "objective_us": 1823987.331562773}
+E2_ADAPTIVE S=8192: {"budget_est": {"total_param_bytes": 1192099840, "global_saved_act_bytes": 94927776388, "est_local_act_bytes": 27291735711, "avail_for_persistent_bytes": -6353770143, "recommended_high": 0.25, "min_sharded_ratio": 0.25}, "plan_s": 15.008337773382664, "active_groups": 176, "avg_param_mem_ratio": 0.25, "changed_parameter_nodes": 310, "changed_parameter_elements": 596049920, "objective_us": 2684491.4588762512}
+=== [E2] Part 3: Elastic 2-GPU (Mesh=(2,)) Planning ===
+E2_ELASTIC_2GPU: {"full_plan_s": 15.862708188593388, "full_groups": 763, "full_obj_us": 686046.2644781936, "sepia_plan_s": 5.5459887608885765, "sepia_coarsen_stats": {"raw_groups_before_coarsening": 763, "coarsened_groups_total": 191, "contracted_weak_root_nodes": 572, "frozen_unchanged_groups": 0, "frozen_tiny_byte_groups": 0, "active_groups_domain_gt_1": 176}, "sepia_obj_us": 724096.8598110081, "objective_gap_pct": 5.546359961854141, "speedup_x": 2.86021282633322}
+=== [SUITE 2/5] E3 skip_redundant_gm_recompile L1 Audit & Timing ===
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+ImportError: cannot import name 'compare_graph_sigs' from 'exp_e3_consistency_and_speed' (/root/sj-tmp/sepia-20261129/exp_e3_consistency_and_speed.py)

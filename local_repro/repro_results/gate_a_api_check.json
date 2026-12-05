@@ -1,0 +1,114 @@
+{
+  "python": "3.11.7 (tags/v3.11.7:fa7a6f2, Dec  4 2023, 19:24:49) [MSC v.1937 64 bit (AMD64)]",
+  "torch_checks": {
+    "BundledAOTAutogradSerializableCallable": {
+      "ok": true,
+      "detail": "<class 'torch._dynamo.aot_compile_types.BundledAOTAutogradSerializableCallable'>"
+    },
+    "aot_compile_joint_with_descriptors_serializable": {
+      "ok": true,
+      "detail": true
+    },
+    "GraphPickler": {
+      "ok": true,
+      "detail": "<class 'torch.fx._graph_pickler.GraphPickler'>"
+    },
+    "compile_on_one_rank": {
+      "ok": true,
+      "detail": false
+    },
+    "RegionalOutputCode": {
+      "ok": true,
+      "detail": "<class 'torch._inductor.output_code.RegionalOutputCode'>"
+    },
+    "FakeStore": {
+      "ok": true,
+      "detail": "<class 'torch.testing._internal.distributed.fake_pg.FakeStore'>"
+    }
+  },
+  "autoparallel_checks": {
+    "AutoParallel_init_params": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "ShardingOptimizer_init_params": {
+      "ok": true,
+      "detail": [
+        "self",
+        "gm",
+        "mesh",
+        "repeated_subgraphs",
+        "persistent_aliases",
+        "solver_time_limit_seconds",
+        "grad_reduce_dtype"
+      ]
+    },
+    "ApproximateShardingSolver": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "get_identical_regions": {
+      "ok": true,
+      "detail": "<function get_identical_regions at 0x000001E652F4E520>"
+    },
+    "api.JointGraphResult": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "api._add_alias": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "api._replace_view_mm_view_with_einsum": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "api._suppress_wait_tensor_side_effect": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "api.mark_fsdp_all_gather_recomputation": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "api.flatten_and_convert_inputs_to_local_shapes": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "api.make_parallel_module": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    }
+  },
+  "loki_imports": {
+    "loki_common": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "loki_handoff": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "sepia_trace": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "sepia_plan": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "sepia_apply": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "controlled": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    },
+    "plan_3090": {
+      "ok": false,
+      "error": "ImportError: cannot import name 'uniform' from 'torch._inductor.decomposition' (C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\_inductor\\decomposition.py)"
+    }
+  },
+  "torch_version": "2.11.0+cu128"
+}

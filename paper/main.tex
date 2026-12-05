@@ -1,0 +1,206 @@
+%% PPoPP Submission Template (ACM SIGPLAN, two-column, 10pt)
+%% Page limit: 10 pages of text and figures, excluding references.
+\documentclass[sigplan,10pt,review,anonymous]{acmart}
+
+%% Standard SIGPLAN review settings: hide ACM copyright/reference strip during review, show page numbers
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\settopmatter{printfolios=true,printccs=false,printacmref=false}
+
+\usepackage{xspace}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{enumitem}
+
+%% System name macro
+\newcommand{\sys}{\textsc{Sepia}\xspace}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\begin{document}
+
+\title{\sys: Fast Dynamic Operator-Level Parallelism Reconfiguration for Large Model Training}
+
+\author{Anonymous Author(s)}
+\affiliation{%
+  \institution{Anonymous Institution}
+  \city{Anonymous City}
+  \country{Anonymous Country}
+}
+
+\begin{abstract}
+Modern large model training increasingly exhibits dynamic runtime shifts---including variable sequence lengths in reasoning reinforcement learning (e.g., GRPO online rollouts), shifting modality token ratios in multimodal training, and tight preemption grace periods (e.g., 30\,s--120\,s) on volatile cloud instances.
+While operator-level automatic parallelization compilers discover fine-grained sharding strategies without manual model rewriting, adapting to runtime workload or topology changes incurs prohibitive reconfiguration overhead: our diagnosis of a state-of-the-art PyTorch-based operator-level auto-parallelizer shows that a single full reconfiguration stalls training for over 124\,seconds across joint-graph tracing (33.5\,s), sharding search (41.6\,s), and distributed graph lowering and compilation (47.0\,s).
+
+We present \sys, a dynamic operator-level parallelism reconfiguration framework that compresses end-to-end reconfiguration preparation from minutes to a few seconds.
+Rather than relying on static offline multi-graph pre-compilation or model-specific freezing heuristics, \sys (1) reuses topological joint graphs and operator strategy spaces across shape transitions via literal-patched fast shape propagation, (2) warm-starts sharding optimization from the active strategy $P_{\text{old}}$ with migration-cost-aware and memory-bounded graph coarsening, and (3) accelerates distributed FX graph rewriting via incremental and templated sharding lowering.
+\todo{Fill in final end-to-end reconfiguration latency, throughput speedup, and OOM-avoidance results across models and workloads once experiments complete.}
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+%% ============================================================================
+%% Section 1: Introduction
+%% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Large-scale model training is shifting from static, uniform workloads to highly dynamic execution environments.
+First, in online reinforcement learning for reasoning models (e.g., GRPO~\cite{deepseekr1}), rollout sequence lengths are revealed only at runtime and drift substantially across batches and training stages, leaving only tens of seconds of actor update time per iteration~\cite{sheng2025hybridflow}.
+Second, in long-context curriculum training and multimodal fine-tuning, sequence length buckets and vision-to-text token ratios change across phases, shifting compute and memory bottlenecks dynamically~\cite{ge2024hotspa,ge2025bytescale}.
+Third, training on cloud spot or preemptible instances imposes strict hardware reclamation deadlines---such as a 2-minute notice on AWS and only a 30-second grace period on Azure and GCP~\cite{duan2024parcae,thorpe2023bamboo}.
+
+Under such shifts, keeping a static parallelization strategy degrades throughput severely---or triggers out-of-memory (OOM) failures when activation footprints surge.
+In our measurements on Qwen3-0.6B across $4\times$ RTX~3090 GPUs, doubling sequence length from 1024 to 2048 under a static strategy forfeits up to $46.2\%$ potential throughput compared to an adapted sharding plan.
+
+Existing dynamic training systems leave a critical gap for \emph{operator-level automatic parallelism}:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Multi-graph offline pre-compilation} (e.g., HotSPa~\cite{ge2024hotspa}) pre-compiles a small fixed set of hybrid-parallel graphs for 1D sequence-length buckets, which handles intra-step switching well, but faces combinatorial explosion and host/device memory pressure across multidimensional shifts (e.g., multimodal ratios $\times$ sequence lengths $\times$ elastic device meshes).
+    \item \textbf{Live runtime handoff} (e.g., LiveR~\cite{liu2026liver}, TrainMover~\cite{lao2025trainmover}) hides communicator initialization and state streaming in a background shadow world for manual Megatron-LM parallelism, cutting the foreground commit pause to 2--6\,s. However, manual frameworks require virtually zero compiler planning time, while their background preparation still spans tens of seconds. Applying operator-level automatic parallelization (e.g., Alpa~\cite{zheng2022alpa}, Meta AutoParallel) introduces a $>120$\,s \emph{compiler reconfiguration tax}---spanning joint forward-backward graph capture, thousand-node sharding search, and distributed graph rewriting/compilation---that exceeds short RL update phases and 30\,s spot grace periods even if executed asynchronously.
+\end{itemize}
+
+\todo{Finalize core technical challenges and quantified contributions after completing theoretical design.}
+
+%% ============================================================================
+%% Section 2: Background and Motivation
+%% ============================================================================
+\section{Background and Motivation}
+\label{sec:background}
+
+\subsection{Operator-Level Auto-Parallelism Pipeline}
+Unlike manual 3D-parallel frameworks (e.g., Megatron-LM~\cite{shoeybi2019megatron}) where tensor, pipeline, and context parallelisms are hand-crafted into layer definitions, operator-level automatic parallelization systems (such as Alpa~\cite{zheng2022alpa}, Tofu~\cite{wang2019tofu}, and PyTorch/DTensor-based Meta AutoParallel) parallelize arbitrary PyTorch models through a three-stage compiler pipeline:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Joint Graph Capture \& Strategy Enumeration ($T_{\text{trace}}$):} Traces the forward-backward joint ATen FX graph via AOTAutograd and enumerates valid DTensor placement strategies and redistribution costs for every operator.
+    \item \textbf{Sharding Optimization ($T_{\text{plan}}$):} Formulates a global optimization problem (e.g., ILP) over operator decision groups to minimize communication and execution cost under per-device memory constraints.
+    \item \textbf{Sharding Lowering \& Compilation ($T_{\text{apply}}$):} Rewrites the joint FX graph into local tensor operations with explicit collective primitives (\texttt{apply\_sharding}), performs graph cleanup, and compiles the distributed graph (\texttt{aot\_compile\_joint}).
+\end{enumerate}
+
+\subsection{Empirical Diagnosis of Reconfiguration Bottlenecks}
+To quantify the cost of dynamic reconfiguration, we profile Meta AutoParallel on Qwen3-0.6B (28 Transformer layers, 10,165 joint-graph nodes) across $4\times$ NVIDIA RTX~3090 GPUs ($2\times 2$ device mesh) when transitioning sequence length from $S=1024$ to $S=2048$.
+
+\begin{table}[t]
+\centering
+\caption{End-to-end reconfiguration pause breakdown of baseline Meta AutoParallel on Qwen3-0.6B ($S: 1024 \rightarrow 2048$, $4\times$ RTX~3090).}
+\label{tab:baseline_breakdown}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Stage} & \textbf{Sub-component} & \textbf{Time (s)} & \textbf{Share} \\
+\midrule
+\multirow{2}{*}{$T_{\text{trace}}$ (33.5\,s)} & \texttt{build\_model\_graph} & 21.0 & 16.9\% \\
+ & \texttt{ShardingOptimizer.\_\_init\_\_} & 12.3 & 9.9\% \\
+\midrule
+$T_{\text{plan}}$ (41.6\,s) & ILP Sharding Search (763 groups) & 41.6 & 33.4\% \\
+\midrule
+\multirow{4}{*}{$T_{\text{apply}}$ (47.0\,s)} & \texttt{apply\_sharding} (FX rewrite) & 30.8 & 24.7\% \\
+ & \texttt{cleanup} passes & 5.7 & 4.6\% \\
+ & \texttt{aot\_compile\_joint} & 9.0 & 7.2\% \\
+ & \texttt{fwd\_only\_compile} (unused in train) & 1.3 & 1.0\% \\
+\midrule
+\textbf{Total} & End-to-End Reconfiguration Stall & \textbf{124.6} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Observation 1: Reconfiguration yields major throughput gains, while static cost models severely underestimate benefits.}
+Replaying the $S=1024$ strategy at $S=2048$ achieves only $3,056.2$~tokens/s, whereas re-searching yields $4,277.2$--$4,470.9$~tokens/s ($+40.0\%$ to $+46.3\%$), even with zero persistent parameter migration across GPUs. However, the static analytical cost model predicts only a $+3.27\%$ gain, showing that naive static-cost gating can miss lucrative transitions.
+
+\paragraph{Observation 2: Prefix-layer partial switching offers no ``free-lunch'' shortcut.}
+Switching only $k \in \{0, 7, 14, 21, 28\}$ Transformer layers yields a strictly linear throughput recovery curve; global sequence-length shifts alter activation shapes across every layer uniformly.
+
+\paragraph{Observation 3: No single stage dominates; all three compiler stages are tens-of-seconds bottlenecks.}
+As shown in Table~\ref{tab:baseline_breakdown}, even eliminating any two stages entirely still leaves $>30$\,s of overhead. Achieving sub-5-second reconfiguration requires holistic co-design across tracing, planning, and lowering.
+
+%% ============================================================================
+%% Section 3: System Overview
+%% ============================================================================
+\section{\sys Overview}
+\label{sec:overview}
+
+\todo{Add architecture diagram and end-to-end workflow of \sys once Sections~\ref{sec:planner} and~\ref{sec:compiler} are finalized.}
+
+\sys is designed around three guiding principles:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Architecture-Agnostic Generality:} No hardcoded model assumptions (e.g., no manual head/tail layer freezing or unconditionally pinned parameters), supporting Dense, MoE, and multimodal architectures uniformly.
+    \item \textbf{Migration- and Memory-Aware Continuity:} Treats the active sharding plan $P_{\text{old}}$ as a first-class prior---accounting for persistent state redistribution cost and per-device memory limits directly in optimization.
+    \item \textbf{Full-Pipeline Compiler Reuse:} Eliminates redundant work across $T_{\text{trace}}$, $T_{\text{plan}}$, and $T_{\text{apply}}$ by exploiting topological invariance across shape shifts and structural repetition across layers.
+\end{enumerate}
+
+%% ============================================================================
+%% Section 4: Migration-Aware Warm-Started Planning
+%% ============================================================================
+\section{Migration-Aware Warm-Started Planning}
+\label{sec:planner}
+
+\todo{Flesh out Theoretical Problem 2 (General utilization of $P_{\text{old}}$: migration cost in objective + memory budget constraints for OOM prevention + sensitivity-guided search space scoping) and Theoretical Problem 3-$T_{\text{plan}}$ (Tofu/Alpa-inspired weak-operator binding and graph coarsening).}
+
+%% ============================================================================
+%% Section 5: Shape-Agile Tracing and Fast Sharding Lowering
+%% ============================================================================
+\section{Shape-Agile Tracing and Fast Sharding Lowering}
+\label{sec:compiler}
+
+\subsection{Topological Graph \& Strategy Space Reuse ($T_{\text{trace}}$)}
+In our preliminary prototype on Qwen3-0.6B ($S: 1024 \rightarrow 2048$), the joint graph retains identical topological structure (\texttt{graph\_identity}), with only 653 out of 10,165 nodes carrying shape-dependent literal arguments.
+Patching literals and running \texttt{FastShapeProp} reduces graph construction from $21.0$\,s to $2.32$\,s ($9.0\times$ speedup) with $100\%$ exact shape, dtype, and strategy-count equivalence across all 10,164 compute and placeholder nodes.
+
+\todo{Extend $T_{\text{trace}}$ reuse to eliminate the remaining $13.2$\,s in \texttt{ShardingOptimizer.\_\_init\_\_} via cross-shape strategy enumeration and subgraph clustering reuse.}
+
+\subsection{Templated and Incremental Sharding Lowering ($T_{\text{apply}}$)}
+\todo{Flesh out Theoretical Problem 3-$T_{\text{apply}}$: compressing the $30.8$\,s \texttt{apply\_sharding} bottleneck via repeated-block lowering templates or delta FX graph patching, plus skipping redundant \texttt{fwd\_only\_compile} in training.}
+
+%% ============================================================================
+%% Section 6: Evaluation
+%% ============================================================================
+\section{Evaluation}
+\label{sec:eval}
+
+\todo{Strictly adhere to experimental fairness and reproducibility guidelines: clearly document hardware/software configs, models, workload trajectories, baselines, and exact measurement definitions.}
+
+\subsection{Experimental Setup}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Hardware \& Software:} \todo{Document $4\times$ RTX~3090 ($2\times 2$ mesh) and any larger multi-node GPU setups, PyTorch / Meta AutoParallel versions, CUDA / NCCL versions.}
+    \item \textbf{Models \& Workloads:} \todo{Dense (e.g., Qwen3), MoE, Multimodal; dynamic sequence-length trajectories, GRPO rollout traces, memory-pressure / OOM boundary transitions.}
+    \item \textbf{Baselines:} Static Replay, Full Cold Reconfiguration, HotSPa-style Pre-compilation (where applicable), Ablation variants.
+\end{itemize}
+
+\subsection{End-to-End Reconfiguration Latency \& Goodput}
+\todo{Populate after implementation and real-machine runs.}
+
+\subsection{Stage-by-Stage Breakdown ($T_{\text{trace}}$, $T_{\text{plan}}$, $T_{\text{apply}}$)}
+\todo{Populate after implementation and real-machine runs.}
+
+\subsection{Generality Across Architectures \& Memory Pressure (OOM)}
+\todo{Verify whether migration-aware planning automatically keeps 0-byte parameter movement when memory suffices, while selectively re-sharding parameters to avoid OOM under tight memory budgets.}
+
+%% ============================================================================
+%% Section 7: Related Work
+%% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Automatic Parallelization Compilers.}
+Alpa~\cite{zheng2022alpa}, Tofu~\cite{wang2019tofu}, Galvatron~\cite{miao2022galvatron}, and PyTorch DTensor/AutoParallel automate intra- and inter-operator sharding discovery via hierarchical DP or ILP solvers. However, they are designed as offline, ahead-of-time compilers prior to training, incurring tens of seconds to minutes of tracing, solving, and compilation overhead that prohibits frequent online adaptation.
+
+\paragraph{Dynamic Sequence-Length Parallelism.}
+ByteScale~\cite{ge2025bytescale} optimizes data- and context-parallel communication balance for variable sequence lengths within a static model partitioning paradigm.
+HotSPa~\cite{ge2024hotspa} switches among 4--8 pre-compiled hybrid-parallel graphs inside mini-batches, which excels at sub-step switching over 1D sequence buckets, whereas \sys targets on-demand, sub-5-second compiler reconfiguration without exhaustive multi-graph pre-compilation across multidimensional workload or topology shifts.
+
+\paragraph{Elastic Training and Live Reconfiguration.}
+Bamboo~\cite{thorpe2023bamboo}, Oobleck~\cite{jang2023oobleck}, Parcae~\cite{duan2024parcae}, TrainMover~\cite{lao2025trainmover}, and LiveR~\cite{liu2026liver} reduce cluster rescaling downtime on spot or failure-prone instances.
+Notably, LiveR~\cite{liu2026liver} hides process/NCCL initialization and online state streaming in an asynchronous shadow world atop Megatron-LM, achieving 2--6\,s foreground commit pauses.
+Because Megatron-LM uses hand-coded 3D parallelism, LiveR incurs negligible compiler planning or graph-lowering latency, though its background shadow-world preparation still requires tens of seconds.
+\sys addresses the orthogonal bottleneck unique to \emph{operator-level automatic parallelizers}: compressing the $>120$\,s compiler preparation pipeline ($T_{\text{trace}} + T_{\text{plan}} + T_{\text{apply}}$) itself to seconds so that automatic parallelization can respond within tight RL update phases and 30\,s spot grace periods, and compose cleanly with live state-handoff runtimes.
+
+%% ============================================================================
+%% Section 8: Conclusion
+%% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+\todo{Summarize \sys design and key empirical findings once evaluation is finalized.}
+
+%% References do NOT count toward the 10-page PPoPP limit
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

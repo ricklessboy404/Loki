@@ -1,0 +1,34 @@
+{
+  "plan": "/root/sj-tmp/sepia-20261129/results/full.exact.json",
+  "seq_len": 2048,
+  "batch_size": 4,
+  "world_size": 4,
+  "steps": 50,
+  "warmup": 5,
+  "use_sepia_apply": false,
+  "status": "OK",
+  "apply_wall_s": 46.30795116722584,
+  "apply_timings": {
+    "apply_common_s": 36.893196895718575,
+    "mark_fsdp_s": 0.009750500321388245,
+    "aot_compile_joint_s": 9.387613371014595,
+    "apply_total_no_alloc_s": 46.29056076705456
+  },
+  "param_mem_gb": 0.28081607818603516,
+  "mean_step_s": 1.8126762475073337,
+  "median_step_s": 1.8122641444206238,
+  "min_step_s": 1.787570908665657,
+  "max_step_s": 1.8488738685846329,
+  "tokens_per_s": 4519.284682670206,
+  "median_tokens_per_s": 4520.312353593997,
+  "peak_mem_gb": 11.94956922531128,
+  "first_loss": 12.125,
+  "last_loss": 12.0625,
+  "all_ranks_status": [
+    "OK",
+    "OK",
+    "OK",
+    "OK"
+  ],
+  "max_rank_peak_mem_gb": 11.94956922531128
+}

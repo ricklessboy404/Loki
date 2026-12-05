@@ -1,0 +1,413 @@
+W1204 17:49:36.333000 1384 torch/distributed/run.py:982] 
+W1204 17:49:36.333000 1384 torch/distributed/run.py:982] *****************************************
+W1204 17:49:36.333000 1384 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1204 17:49:36.333000 1384 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+background ready route1 sidecar 1024 2048 24
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 322, in <module>
+[rank1]:     run(sys.argv[1])
+[rank1]:     ~~~^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 263, in run
+[rank1]:     post = [gpu_step(new, next_adam, config, grid, target, i, epoch) for i in range(count)]
+[rank1]:             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 152, in gpu_step
+[rank1]:     loss = model(x)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/sepia-20261129/loki_handoff.py", line 88, in forward
+[rank1]:     result=compiled(*args)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/aot_compile_types.py", line 221, in __call__
+[rank1]:     return self.compiled_fn(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/aot_autograd_result.py", line 742, in forward
+[rank1]:     return compiled_fn(list(runtime_args))
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2594, in __call__
+[rank1]:     return self.compiled_fn(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank1]:     result = _codegen_runtime_wrapper(
+[rank1]:         _inner_compiled_fn,
+[rank1]:     ...<2 lines>...
+[rank1]:         args,
+[rank1]:     )
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 11, in _runtime_wrapper
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank1]:     return f(*args)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank1]:     return CompiledFunction._fwd_fn(
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         ctx,
+[rank1]:         ^^^^
+[rank1]:     ...<4 lines>...
+[rank1]:         CompiledFunction.compiled_fw,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 2, in _compiled_forward
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_inductor/output_code.py", line 1260, in __call__
+[rank1]:     return self._graph_module(*inputs)
+[rank1]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 1007, in call_wrapped
+[rank1]:     return self._wrapped_call(self, *args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 514, in __call__
+[rank1]:     raise e
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 500, in __call__
+[rank1]:     return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:   File "<eval_with_key>.165", line 5, in forward
+[rank1]:     all_gather_into_tensor = torch.ops._c10d_functional.all_gather_into_tensor.default(primals_1, 2, '1');  primals_1 = None
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank1]:     return self._op(*args, **kwargs)
+[rank1]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank1]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank1]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 926, in redispatch
+[rank1]:     return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 477, in __torch_dispatch__
+[rank1]:     res = func(*args, **kwargs)
+[rank1]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank1]:     return self._op(*args, **kwargs)
+[rank1]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]: RuntimeError: Could not resolve the process group registered under the name 1
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 322, in <module>
+[rank0]:     run(sys.argv[1])
+[rank0]:     ~~~^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 263, in run
+[rank0]:     post = [gpu_step(new, next_adam, config, grid, target, i, epoch) for i in range(count)]
+[rank0]:             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 152, in gpu_step
+[rank0]:     loss = model(x)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/sepia-20261129/loki_handoff.py", line 88, in forward
+[rank0]:     result=compiled(*args)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/aot_compile_types.py", line 221, in __call__
+[rank0]:     return self.compiled_fn(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/aot_autograd_result.py", line 742, in forward
+[rank0]:     return compiled_fn(list(runtime_args))
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2594, in __call__
+[rank0]:     return self.compiled_fn(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank0]:     result = _codegen_runtime_wrapper(
+[rank0]:         _inner_compiled_fn,
+[rank0]:     ...<2 lines>...
+[rank0]:         args,
+[rank0]:     )
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 11, in _runtime_wrapper
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank0]:     return f(*args)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank0]:     return CompiledFunction._fwd_fn(
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         ctx,
+[rank0]:         ^^^^
+[rank0]:     ...<4 lines>...
+[rank0]:         CompiledFunction.compiled_fw,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 2, in _compiled_forward
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_inductor/output_code.py", line 1260, in __call__
+[rank0]:     return self._graph_module(*inputs)
+[rank0]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 1007, in call_wrapped
+[rank0]:     return self._wrapped_call(self, *args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 514, in __call__
+[rank0]:     raise e
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 500, in __call__
+[rank0]:     return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "<eval_with_key>.165", line 5, in forward
+[rank0]:     all_gather_into_tensor = torch.ops._c10d_functional.all_gather_into_tensor.default(primals_1, 2, '1');  primals_1 = None
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank0]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank0]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 926, in redispatch
+[rank0]:     return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 477, in __torch_dispatch__
+[rank0]:     res = func(*args, **kwargs)
+[rank0]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]: RuntimeError: Could not resolve the process group registered under the name 1
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 322, in <module>
+[rank2]:     run(sys.argv[1])
+[rank2]:     ~~~^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 263, in run
+[rank2]:     post = [gpu_step(new, next_adam, config, grid, target, i, epoch) for i in range(count)]
+[rank2]:             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 152, in gpu_step
+[rank2]:     loss = model(x)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/sepia-20261129/loki_handoff.py", line 88, in forward
+[rank2]:     result=compiled(*args)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/aot_compile_types.py", line 221, in __call__
+[rank2]:     return self.compiled_fn(*args, **kwargs)
+[rank2]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/aot_autograd_result.py", line 742, in forward
+[rank2]:     return compiled_fn(list(runtime_args))
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2594, in __call__
+[rank2]:     return self.compiled_fn(*args, **kwargs)
+[rank2]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank2]:     result = _codegen_runtime_wrapper(
+[rank2]:         _inner_compiled_fn,
+[rank2]:     ...<2 lines>...
+[rank2]:         args,
+[rank2]:     )
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 11, in _runtime_wrapper
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank2]:     return f(*args)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank2]:     return CompiledFunction._fwd_fn(
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank2]:         ctx,
+[rank2]:         ^^^^
+[rank2]:     ...<4 lines>...
+[rank2]:         CompiledFunction.compiled_fw,
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     )
+[rank2]:     ^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 2, in _compiled_forward
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_inductor/output_code.py", line 1260, in __call__
+[rank2]:     return self._graph_module(*inputs)
+[rank2]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 1007, in call_wrapped
+[rank2]:     return self._wrapped_call(self, *args, **kwargs)
+[rank2]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 514, in __call__
+[rank2]:     raise e
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 500, in __call__
+[rank2]:     return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:   File "<eval_with_key>.165", line 5, in forward
+[rank2]:     all_gather_into_tensor = torch.ops._c10d_functional.all_gather_into_tensor.default(primals_1, 2, '1');  primals_1 = None
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank2]:     return self._op(*args, **kwargs)
+[rank2]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank2]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank2]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 926, in redispatch
+[rank2]:     return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+[rank2]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+[rank2]:     return disable_fn(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 477, in __torch_dispatch__
+[rank2]:     res = func(*args, **kwargs)
+[rank2]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank2]:     return self._op(*args, **kwargs)
+[rank2]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank2]: RuntimeError: Could not resolve the process group registered under the name 1
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 322, in <module>
+[rank3]:     run(sys.argv[1])
+[rank3]:     ~~~^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 263, in run
+[rank3]:     post = [gpu_step(new, next_adam, config, grid, target, i, epoch) for i in range(count)]
+[rank3]:             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_e6_route1.py", line 152, in gpu_step
+[rank3]:     loss = model(x)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/sepia-20261129/loki_handoff.py", line 88, in forward
+[rank3]:     result=compiled(*args)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/aot_compile_types.py", line 221, in __call__
+[rank3]:     return self.compiled_fn(*args, **kwargs)
+[rank3]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/aot_autograd_result.py", line 742, in forward
+[rank3]:     return compiled_fn(list(runtime_args))
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2594, in __call__
+[rank3]:     return self.compiled_fn(*args, **kwargs)
+[rank3]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank3]:     result = _codegen_runtime_wrapper(
+[rank3]:         _inner_compiled_fn,
+[rank3]:     ...<2 lines>...
+[rank3]:         args,
+[rank3]:     )
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 11, in _runtime_wrapper
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank3]:     return f(*args)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank3]:     return CompiledFunction._fwd_fn(
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank3]:         ctx,
+[rank3]:         ^^^^
+[rank3]:     ...<4 lines>...
+[rank3]:         CompiledFunction.compiled_fw,
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:     )
+[rank3]:     ^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 2, in _compiled_forward
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_inductor/output_code.py", line 1260, in __call__
+[rank3]:     return self._graph_module(*inputs)
+[rank3]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 1007, in call_wrapped
+[rank3]:     return self._wrapped_call(self, *args, **kwargs)
+[rank3]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 514, in __call__
+[rank3]:     raise e
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/fx/graph_module.py", line 500, in __call__
+[rank3]:     return super(self.cls, obj).__call__(*args, **kwargs)  # type: ignore[misc]
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:   File "<eval_with_key>.165", line 5, in forward
+[rank3]:     all_gather_into_tensor = torch.ops._c10d_functional.all_gather_into_tensor.default(primals_1, 2, '1');  primals_1 = None
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank3]:     return self._op(*args, **kwargs)
+[rank3]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank3]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank3]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 926, in redispatch
+[rank3]:     return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+[rank3]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+[rank3]:     return disable_fn(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 477, in __torch_dispatch__
+[rank3]:     res = func(*args, **kwargs)
+[rank3]:   File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py", line 916, in __call__
+[rank3]:     return self._op(*args, **kwargs)
+[rank3]:            ~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank3]: RuntimeError: Could not resolve the process group registered under the name 1
+/root/miniconda3/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-s2jf_0yx'}
+  warnings.warn(
+W1204 17:53:38.166000 1384 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1454 closing signal SIGTERM
+W1204 17:53:38.168000 1384 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1456 closing signal SIGTERM
+W1204 17:53:38.168000 1384 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1457 closing signal SIGTERM
+E1204 17:53:38.734000 1384 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 1 (pid: 1455) of binary: /root/sj-tmp/ap-length/env126/bin/python
+Traceback (most recent call last):
+  File "/root/sj-tmp/ap-length/env126/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+    ~~~^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+loki_e6_route1.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-04_17:53:38
+  host      : c42952a39b99
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1454) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-04_17:53:38
+  host      : c42952a39b99
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1456) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-04_17:53:38
+  host      : c42952a39b99
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1457) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-04_17:53:38
+  host      : c42952a39b99
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1455) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
