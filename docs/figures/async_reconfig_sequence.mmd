@@ -1,0 +1,34 @@
+sequenceDiagram
+    actor U as 调度器
+    participant T as 训练进程 Rank 0-3<br/>(4×GPU)
+    participant S as Sidecar 进程<br/>(独立 CPU 核, 低优先级)
+
+    activate T
+    loop 旧配置训练
+        T->>T: step
+    end
+    activate U
+    U-)T: 重配置请求
+    deactivate U
+    Note over T: 在 step 边缘处理
+    T-)S: 异步投递编译任务
+    activate S
+    par 前台训练不停 (拖慢约 -2%~+4%)
+        loop step N+1 ... N+k
+            T->>T: step
+        end
+    and 后台编译约 30 s
+        S->>+S: 构图 + 分区 + 生成统一源码
+        deactivate S
+        S--)T: 交付源码包 (1.94 MiB)
+    end
+    deactivate S
+    rect rgb(214, 234, 255)
+        Note over T: step 边缘切换, 停顿不到 1 s
+        T->>+T: 本地绑定通信组/分片, 加载新图
+        deactivate T
+    end
+    loop 新配置训练
+        T->>T: step
+    end
+    deactivate T

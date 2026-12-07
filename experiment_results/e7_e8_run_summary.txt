@@ -1,0 +1,128 @@
+===== e7_S1_C1_eager.log =====
+===== e7_S1_C2_eager.log =====
+===== e7_S1_C3_eager.log =====
+===== e7_S1_C3_eager_attempt0.log =====
+===== e7_S1_C3_eager_retry1.log =====
+===== e7_S1_C4_eager.log =====
+===== e7_S1_C5_eager.log =====
+===== e7_S1_C6_eager.log =====
+===== e7_S1_C7_eager.log =====
+===== e7_S1_C8_eager.log =====
+===== e7_S2_C1_compile.log =====
+===== e7_S2_C1_eager.log =====
+===== e7_S2_C2_eager.log =====
+===== e7_S2_C3_compile.log =====
+===== e7_S2_C3_eager.log =====
+===== e7_S2_C3_eager_attempt0.log =====
+===== e7_S2_C3_eager_retry1.log =====
+===== e7_S2_C4_eager.log =====
+===== e7_S2_C5_compile.log =====
+===== e7_S2_C5_eager.log =====
+===== e7_S2_C6_eager.log =====
+===== e7_S2_C7_eager.log =====
+===== e7_S2_C8_compile.log =====
+===== e7_S2_C8_eager.log =====
+===== e7_S3_C1_eager.log =====
+===== e7_S3_C2_eager.log =====
+===== e7_S3_C3_eager.log =====
+===== e7_S3_C4_eager.log =====
+===== e7_S3_C5_eager.log =====
+===== e7_S3_C6_eager.log =====
+===== e7_S3_C7_eager.log =====
+===== e7_S3_C8_eager.log =====
+===== e8_cold_1024_eager.log =====
+===== e8_cold_1024_off.log =====
+===== e8_cold_1024_on.log =====
+===== e8_cold_2048_eager.log =====
+===== e8_cold_2048_off.log =====
+===== e8_cold_2048_on.log =====
+===== e8_cold_4096_on.log =====
+===== e8_dynamic.log =====
+===== e8_prewarm.log =====
+===== e8_route2.log =====
+===== stage1_finalize.log =====
+===== stage1_nan_guard.log =====
+===== stage1_repair.log =====
+2026-12-06T13:45:20.137+08:00 LAUNCH e7_S1_C3_eager_retry1 ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '3'] cache /tmp/loki_e8_cache_20261206_134459_e7_S1_C3_eager_retry1
+2026-12-06T13:52:12.522+08:00 FINISH {'key': 'e7_S1_C3_eager_retry1', 'exit_code': 0, 'seconds': 412.3846364021301, 'log': 'experiment_results/stage1_raw/e7_S1_C3_eager_retry1.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134459_e7_S1_C3_eager_retry1', 'finished_at': '2026-12-06T13:52:12.521+08:00'}
+===== stage1_repair_second.log =====
+2026-12-06T13:48:51.517+08:00 LAUNCH e7_S2_C3_eager_retry1 ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '3'] cache /tmp/loki_e8_cache_20261206_134602_e7_S2_C3_eager_retry1
+2026-12-06T13:52:12.521+08:00 FINISH {'key': 'e7_S2_C3_eager_retry1', 'exit_code': 0, 'seconds': 201.00342202186584, 'log': 'experiment_results/stage1_raw/e7_S2_C3_eager_retry1.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134602_e7_S2_C3_eager_retry1', 'finished_at': '2026-12-06T13:52:12.520+08:00'}
+===== stage1_reprice.log =====
+===== stage1_suite.log =====
+2026-12-06T13:41:20.912+08:00 LAUNCH e7_S1_C3_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '3'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C3_eager
+2026-12-06T13:43:18.779+08:00 FINISH {'key': 'e7_S1_C3_eager', 'exit_code': 0, 'seconds': 117.8658812046051, 'log': 'experiment_results/stage1_raw/e7_S1_C3_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C3_eager', 'finished_at': '2026-12-06T13:43:18.778+08:00'}
+2026-12-06T13:43:18.779+08:00 LAUNCH e7_S2_C3_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '3'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C3_eager
+2026-12-06T13:52:12.523+08:00 FINISH {'key': 'e7_S2_C3_eager', 'exit_code': 0, 'seconds': 533.7434520721436, 'log': 'experiment_results/stage1_raw/e7_S2_C3_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C3_eager', 'finished_at': '2026-12-06T13:52:12.523+08:00'}
+2026-12-06T13:52:12.524+08:00 LAUNCH e7_S1_C1_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '1'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C1_eager
+2026-12-06T13:54:46.459+08:00 FINISH {'key': 'e7_S1_C1_eager', 'exit_code': 0, 'seconds': 153.9347207546234, 'log': 'experiment_results/stage1_raw/e7_S1_C1_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C1_eager', 'finished_at': '2026-12-06T13:54:46.459+08:00'}
+2026-12-06T13:54:46.460+08:00 LAUNCH e7_S1_C2_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '2'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C2_eager
+2026-12-06T13:55:42.295+08:00 FINISH {'key': 'e7_S1_C2_eager', 'exit_code': 0, 'seconds': 55.83351111412048, 'log': 'experiment_results/stage1_raw/e7_S1_C2_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C2_eager', 'finished_at': '2026-12-06T13:55:42.294+08:00'}
+2026-12-06T13:55:42.295+08:00 LAUNCH e7_S1_C4_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '4'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C4_eager
+2026-12-06T13:59:36.000+08:00 FINISH {'key': 'e7_S1_C4_eager', 'exit_code': 0, 'seconds': 233.7039680480957, 'log': 'experiment_results/stage1_raw/e7_S1_C4_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C4_eager', 'finished_at': '2026-12-06T13:59:36.000+08:00'}
+2026-12-06T13:59:36.001+08:00 LAUNCH e7_S1_C5_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '5'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C5_eager
+2026-12-06T14:03:43.577+08:00 FINISH {'key': 'e7_S1_C5_eager', 'exit_code': 0, 'seconds': 247.57573914527893, 'log': 'experiment_results/stage1_raw/e7_S1_C5_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C5_eager', 'finished_at': '2026-12-06T14:03:43.577+08:00'}
+2026-12-06T14:03:43.581+08:00 LAUNCH e7_S1_C6_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '6'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C6_eager
+2026-12-06T14:05:07.653+08:00 FINISH {'key': 'e7_S1_C6_eager', 'exit_code': 0, 'seconds': 84.0710825920105, 'log': 'experiment_results/stage1_raw/e7_S1_C6_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C6_eager', 'finished_at': '2026-12-06T14:05:07.652+08:00'}
+2026-12-06T14:05:07.653+08:00 LAUNCH e7_S1_C7_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '7'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C7_eager
+2026-12-06T14:06:31.478+08:00 FINISH {'key': 'e7_S1_C7_eager', 'exit_code': 0, 'seconds': 83.8239426612854, 'log': 'experiment_results/stage1_raw/e7_S1_C7_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C7_eager', 'finished_at': '2026-12-06T14:06:31.477+08:00'}
+2026-12-06T14:06:31.478+08:00 LAUNCH e7_S1_C8_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S1', '8'] cache /tmp/loki_e8_cache_20261206_134119_e7_S1_C8_eager
+2026-12-06T14:09:29.040+08:00 FINISH {'key': 'e7_S1_C8_eager', 'exit_code': 0, 'seconds': 177.56068301200867, 'log': 'experiment_results/stage1_raw/e7_S1_C8_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S1_C8_eager', 'finished_at': '2026-12-06T14:09:29.039+08:00'}
+2026-12-06T14:09:29.041+08:00 LAUNCH e7_S2_C1_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '1'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C1_eager
+2026-12-06T14:12:06.845+08:00 FINISH {'key': 'e7_S2_C1_eager', 'exit_code': 0, 'seconds': 157.80308318138123, 'log': 'experiment_results/stage1_raw/e7_S2_C1_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C1_eager', 'finished_at': '2026-12-06T14:12:06.844+08:00'}
+2026-12-06T14:12:06.845+08:00 LAUNCH e7_S2_C2_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '2'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C2_eager
+2026-12-06T14:13:02.779+08:00 FINISH {'key': 'e7_S2_C2_eager', 'exit_code': 0, 'seconds': 55.932860136032104, 'log': 'experiment_results/stage1_raw/e7_S2_C2_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C2_eager', 'finished_at': '2026-12-06T14:13:02.778+08:00'}
+2026-12-06T14:13:02.780+08:00 LAUNCH e7_S2_C4_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '4'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C4_eager
+2026-12-06T14:26:48.898+08:00 FINISH {'key': 'e7_S2_C4_eager', 'exit_code': 1, 'seconds': 826.1175894737244, 'log': 'experiment_results/stage1_raw/e7_S2_C4_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C4_eager', 'finished_at': '2026-12-06T14:26:48.898+08:00'}
+2026-12-06T14:26:48.899+08:00 LAUNCH e7_S2_C5_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '5'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C5_eager
+2026-12-06T14:30:31.335+08:00 FINISH {'key': 'e7_S2_C5_eager', 'exit_code': 0, 'seconds': 222.4349536895752, 'log': 'experiment_results/stage1_raw/e7_S2_C5_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C5_eager', 'finished_at': '2026-12-06T14:30:31.334+08:00'}
+2026-12-06T14:30:31.336+08:00 LAUNCH e7_S2_C6_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '6'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C6_eager
+2026-12-06T14:31:57.736+08:00 FINISH {'key': 'e7_S2_C6_eager', 'exit_code': 0, 'seconds': 86.39925932884216, 'log': 'experiment_results/stage1_raw/e7_S2_C6_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C6_eager', 'finished_at': '2026-12-06T14:31:57.735+08:00'}
+2026-12-06T14:31:57.737+08:00 LAUNCH e7_S2_C7_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '7'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C7_eager
+2026-12-06T14:33:24.062+08:00 FINISH {'key': 'e7_S2_C7_eager', 'exit_code': 0, 'seconds': 86.32376432418823, 'log': 'experiment_results/stage1_raw/e7_S2_C7_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C7_eager', 'finished_at': '2026-12-06T14:33:24.061+08:00'}
+2026-12-06T14:33:24.062+08:00 LAUNCH e7_S2_C8_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '8'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C8_eager
+2026-12-06T14:36:49.211+08:00 FINISH {'key': 'e7_S2_C8_eager', 'exit_code': 0, 'seconds': 205.14807295799255, 'log': 'experiment_results/stage1_raw/e7_S2_C8_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C8_eager', 'finished_at': '2026-12-06T14:36:49.210+08:00'}
+2026-12-06T14:36:49.212+08:00 LAUNCH e7_S3_C1_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '1'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C1_eager
+2026-12-06T14:37:25.567+08:00 FINISH {'key': 'e7_S3_C1_eager', 'exit_code': 1, 'seconds': 36.35478973388672, 'log': 'experiment_results/stage1_raw/e7_S3_C1_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C1_eager', 'finished_at': '2026-12-06T14:37:25.567+08:00'}
+2026-12-06T14:37:25.569+08:00 LAUNCH e7_S3_C2_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '2'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C2_eager
+2026-12-06T14:38:02.575+08:00 FINISH {'key': 'e7_S3_C2_eager', 'exit_code': 1, 'seconds': 37.005576848983765, 'log': 'experiment_results/stage1_raw/e7_S3_C2_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C2_eager', 'finished_at': '2026-12-06T14:38:02.574+08:00'}
+2026-12-06T14:38:02.576+08:00 LAUNCH e7_S3_C3_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '3'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C3_eager
+2026-12-06T14:41:19.271+08:00 FINISH {'key': 'e7_S3_C3_eager', 'exit_code': 0, 'seconds': 196.69504523277283, 'log': 'experiment_results/stage1_raw/e7_S3_C3_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C3_eager', 'finished_at': '2026-12-06T14:41:19.271+08:00'}
+2026-12-06T14:41:19.272+08:00 LAUNCH e7_S3_C4_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '4'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C4_eager
+2026-12-06T14:44:38.511+08:00 FINISH {'key': 'e7_S3_C4_eager', 'exit_code': 1, 'seconds': 199.23769783973694, 'log': 'experiment_results/stage1_raw/e7_S3_C4_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C4_eager', 'finished_at': '2026-12-06T14:44:38.510+08:00'}
+2026-12-06T14:44:38.512+08:00 LAUNCH e7_S3_C5_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '5'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C5_eager
+2026-12-06T14:48:37.496+08:00 FINISH {'key': 'e7_S3_C5_eager', 'exit_code': 0, 'seconds': 238.98240542411804, 'log': 'experiment_results/stage1_raw/e7_S3_C5_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C5_eager', 'finished_at': '2026-12-06T14:48:37.495+08:00'}
+2026-12-06T14:48:37.496+08:00 LAUNCH e7_S3_C6_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '6'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C6_eager
+2026-12-06T14:50:01.447+08:00 FINISH {'key': 'e7_S3_C6_eager', 'exit_code': 0, 'seconds': 83.95043683052063, 'log': 'experiment_results/stage1_raw/e7_S3_C6_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C6_eager', 'finished_at': '2026-12-06T14:50:01.447+08:00'}
+2026-12-06T14:50:01.448+08:00 LAUNCH e7_S3_C7_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '7'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C7_eager
+2026-12-06T14:51:25.200+08:00 FINISH {'key': 'e7_S3_C7_eager', 'exit_code': 0, 'seconds': 83.75083565711975, 'log': 'experiment_results/stage1_raw/e7_S3_C7_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C7_eager', 'finished_at': '2026-12-06T14:51:25.199+08:00'}
+2026-12-06T14:51:25.201+08:00 LAUNCH e7_S3_C8_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S3', '8'] cache /tmp/loki_e8_cache_20261206_134119_e7_S3_C8_eager
+2026-12-06T14:52:27.651+08:00 FINISH {'key': 'e7_S3_C8_eager', 'exit_code': 1, 'seconds': 62.44967985153198, 'log': 'experiment_results/stage1_raw/e7_S3_C8_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S3_C8_eager', 'finished_at': '2026-12-06T14:52:27.650+08:00'}
+2026-12-06T14:52:27.655+08:00 LAUNCH e7_S2_C1_compile ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '1', '--backend', 'compile'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C1_compile
+2026-12-06T14:58:17.977+08:00 FINISH {'key': 'e7_S2_C1_compile', 'exit_code': 0, 'seconds': 350.32118129730225, 'log': 'experiment_results/stage1_raw/e7_S2_C1_compile.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C1_compile', 'finished_at': '2026-12-06T14:58:17.976+08:00'}
+2026-12-06T14:58:17.990+08:00 LAUNCH e7_S2_C3_compile ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '3', '--backend', 'compile'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C3_compile
+2026-12-06T15:05:00.796+08:00 FINISH {'key': 'e7_S2_C3_compile', 'exit_code': 0, 'seconds': 402.80534982681274, 'log': 'experiment_results/stage1_raw/e7_S2_C3_compile.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C3_compile', 'finished_at': '2026-12-06T15:05:00.796+08:00'}
+2026-12-06T15:05:00.801+08:00 LAUNCH e7_S2_C5_compile ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '5', '--backend', 'compile'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C5_compile
+2026-12-06T15:11:14.583+08:00 FINISH {'key': 'e7_S2_C5_compile', 'exit_code': 0, 'seconds': 373.781375169754, 'log': 'experiment_results/stage1_raw/e7_S2_C5_compile.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C5_compile', 'finished_at': '2026-12-06T15:11:14.582+08:00'}
+2026-12-06T15:11:14.601+08:00 LAUNCH e7_S2_C8_compile ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e7_estimator_audit.py', 'S2', '8', '--backend', 'compile'] cache /tmp/loki_e8_cache_20261206_134119_e7_S2_C8_compile
+2026-12-06T15:15:12.894+08:00 FINISH {'key': 'e7_S2_C8_compile', 'exit_code': 1, 'seconds': 238.29201412200928, 'log': 'experiment_results/stage1_raw/e7_S2_C8_compile.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e7_S2_C8_compile', 'finished_at': '2026-12-06T15:15:12.893+08:00'}
+2026-12-06T15:15:12.896+08:00 LAUNCH e8_cold_1024_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'cold', '--length', '1024', '--mode', 'eager'] cache /tmp/loki_e8_cache_20261206_134119_e8_cold_1024_eager
+2026-12-06T15:18:40.325+08:00 FINISH {'key': 'e8_cold_1024_eager', 'exit_code': 0, 'seconds': 207.42830204963684, 'log': 'experiment_results/stage1_raw/e8_cold_1024_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_cold_1024_eager', 'finished_at': '2026-12-06T15:18:40.324+08:00'}
+2026-12-06T15:18:40.326+08:00 LAUNCH e8_cold_1024_off ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'cold', '--length', '1024', '--mode', 'off'] cache /tmp/loki_e8_cache_20261206_134119_e8_cold_1024_off
+2026-12-06T15:22:52.501+08:00 FINISH {'key': 'e8_cold_1024_off', 'exit_code': 1, 'seconds': 252.17425727844238, 'log': 'experiment_results/stage1_raw/e8_cold_1024_off.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_cold_1024_off', 'finished_at': '2026-12-06T15:22:52.500+08:00'}
+2026-12-06T15:22:52.502+08:00 LAUNCH e8_cold_1024_on ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'cold', '--length', '1024', '--mode', 'on'] cache /tmp/loki_e8_cache_20261206_134119_e8_cold_1024_on
+2026-12-06T15:27:10.499+08:00 FINISH {'key': 'e8_cold_1024_on', 'exit_code': 1, 'seconds': 257.9961807727814, 'log': 'experiment_results/stage1_raw/e8_cold_1024_on.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_cold_1024_on', 'finished_at': '2026-12-06T15:27:10.498+08:00'}
+2026-12-06T15:27:10.500+08:00 LAUNCH e8_cold_2048_eager ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'cold', '--length', '2048', '--mode', 'eager'] cache /tmp/loki_e8_cache_20261206_134119_e8_cold_2048_eager
+2026-12-06T15:30:36.291+08:00 FINISH {'key': 'e8_cold_2048_eager', 'exit_code': 0, 'seconds': 205.79079842567444, 'log': 'experiment_results/stage1_raw/e8_cold_2048_eager.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_cold_2048_eager', 'finished_at': '2026-12-06T15:30:36.291+08:00'}
+2026-12-06T15:30:36.292+08:00 LAUNCH e8_cold_2048_off ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'cold', '--length', '2048', '--mode', 'off'] cache /tmp/loki_e8_cache_20261206_134119_e8_cold_2048_off
+2026-12-06T15:37:14.124+08:00 FINISH {'key': 'e8_cold_2048_off', 'exit_code': 0, 'seconds': 397.8312921524048, 'log': 'experiment_results/stage1_raw/e8_cold_2048_off.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_cold_2048_off', 'finished_at': '2026-12-06T15:37:14.124+08:00'}
+2026-12-06T15:37:14.125+08:00 LAUNCH e8_cold_2048_on ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'cold', '--length', '2048', '--mode', 'on'] cache /tmp/loki_e8_cache_20261206_134119_e8_cold_2048_on
+2026-12-06T15:43:59.277+08:00 FINISH {'key': 'e8_cold_2048_on', 'exit_code': 0, 'seconds': 405.15113949775696, 'log': 'experiment_results/stage1_raw/e8_cold_2048_on.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_cold_2048_on', 'finished_at': '2026-12-06T15:43:59.277+08:00'}
+2026-12-06T15:43:59.278+08:00 LAUNCH e8_cold_4096_on ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'cold', '--length', '4096', '--mode', 'on'] cache /tmp/loki_e8_cache_20261206_134119_e8_cold_4096_on
+2026-12-06T15:48:03.739+08:00 FINISH {'key': 'e8_cold_4096_on', 'exit_code': 1, 'seconds': 244.46051931381226, 'log': 'experiment_results/stage1_raw/e8_cold_4096_on.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_cold_4096_on', 'finished_at': '2026-12-06T15:48:03.739+08:00'}
+2026-12-06T15:48:03.741+08:00 LAUNCH e8_dynamic ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'dynamic'] cache /tmp/loki_e8_cache_20261206_134119_e8_dynamic
+2026-12-06T15:52:20.507+08:00 FINISH {'key': 'e8_dynamic', 'exit_code': 1, 'seconds': 256.7658631801605, 'log': 'experiment_results/stage1_raw/e8_dynamic.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_e8_dynamic', 'finished_at': '2026-12-06T15:52:20.507+08:00'}
+2026-12-06T15:52:20.508+08:00 LAUNCH e8_route2 ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'route2'] cache /tmp/loki_e8_cache_20261206_134119_route2
+2026-12-06T16:00:11.940+08:00 FINISH {'key': 'e8_route2', 'exit_code': 0, 'seconds': 471.43168663978577, 'log': 'experiment_results/stage1_raw/e8_route2.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_route2', 'finished_at': '2026-12-06T16:00:11.940+08:00'}
+2026-12-06T16:00:11.941+08:00 LAUNCH e8_prewarm ['/root/sj-tmp/ap-length/env126/bin/torchrun', '--standalone', '--nproc-per-node=4', 'exp_e8_compile_probe.py', 'prewarm'] cache /tmp/loki_e8_cache_20261206_134119_route2
+2026-12-06T16:01:44.046+08:00 FINISH {'key': 'e8_prewarm', 'exit_code': 0, 'seconds': 92.10443782806396, 'log': 'experiment_results/stage1_raw/e8_prewarm.log', 'cache_dir': '/tmp/loki_e8_cache_20261206_134119_route2', 'finished_at': '2026-12-06T16:01:44.046+08:00'}
