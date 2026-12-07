@@ -16,10 +16,26 @@
 
 ---
 
-## 2. 模块化 `loki/` 目标统一上游基线（待第 2 步更新）
+## 2. 模块化 `loki/` 统一上游基线（已锁定）
 
-- **目标拉取分支**：`meta-pytorch/autoparallel` `origin/main`（将在拉取审计后更新具体 commit hash、日期及功能矩阵）。
-- **状态**：`PENDING_FETCH_AUDIT`
+- **状态**：`LOCKED`（2026-12-07 拍板锁定）
+- **上游 Ref**：`origin/kaijian/final-opt-split`（`third_party/autoparallel/` 本地锁定分支 `loki-base`）
+- **精确 Commit**：`d10ad59b9bd47cff50a3b185f5bff0df241f649b`（2026-11-05，`Add corrected split-dimension seed search`）
+- **与 `origin/main` 的关系**：已变基至 2026-10-19 的 `main`（merge-base `5e0ab948b6a9eaf8ce09da1ee0cf7b7250ba84cc`），较当前 `origin/main`（`2bac0ef`，2026-11-20）落后 25 个修复提交（含 `#536` 重叠调度耗时毫秒单位修复、`#561` 跨桶循环依赖校验等）。
+- **本地验证环境（`.venv_repro`）**：`torch 2.11.0+cu128`、`pulp 3.0.2`、`scipy 1.17.1`、`highspy` 未安装（远端 4×3090 环境为 `PyTorch 2.14.1+cu126`）。
+
+### 上游能力分布对比表
+
+| 上游特性 | `loki-base` (`d10ad59`) | `origin/main` (`2bac0ef`) | 其他未合入 Open PR / 分支 |
+| :--- | :---: | :---: | :--- |
+| `repeated_subgraphs` + `skipped_clusters`（#545/#547） | ✅ 已包含 | ✅ 已包含 | — |
+| `apply_prefetch_discount`（#550）+ 按字节显存约束（#551） | ✅ 已包含 | ✅ 已包含 | — |
+| `fast_build` + `solve_lp_relaxation` + 懒构造 TRW-S（`ApproximateShardingSolver`） | ✅ 已包含 | ❌ 尚未合入 | PR #521 / #522 |
+| `MeasuredCommTable`（用户实测通信校准表） | ❌ 未包含 | ❌ 尚未合入 | `aa0fbcc`（`fmassa` 分支） |
+| `HiGHS` MILP 后端 | ❌ 未包含 | ❌ 尚未合入 | Open PR #599 |
+| `flex_local_map`（MoE 多候选择优） | ❌ 未包含 | ❌ 尚未合入 | Open PR #518 / #525 |
+
+- **后续升级触发条件**：待上游 PR #521/#522（TRW-S / LP）与 PR #599（HiGHS）正式合入 `meta-pytorch/autoparallel` `main` 后，将 `loki-base` 整体重定基（re-pin）至 `origin/main`。
 
 ---
 

@@ -152,6 +152,18 @@
 
 ---
 
+### 2026-12-07｜上游 AutoParallel 重叠度核查、GitHub 仓库同步与统一底座锁定
+
+- **背景与目标**：核查本项目现有代码/论文与上游 `meta-pytorch/autoparallel` 的版本差异与功能边界，整理积压的阶段一成果同步到 GitHub，并为即将建设的模块化 `loki/` 代码库锁定唯一上游基线。
+- **关键改动与核查结论**：
+  1. **三版本分裂核查**：确认远端 `E0–E8` 实际运行在 `origin/kaijian/final_optimize`（`b374f7f`，2026-07-26），本地 `P2` 复现在 `origin/kaijian/paper-submission`（`099ba29`，2026-10-12），本地 `third_party/autoparallel` 原停在 `origin/main`（`2bac0ef`，2026-11-20）。经拉取远端确认 `origin/main` 仍停在 `2bac0ef`，尚未合入 PR #521/#522（`fast_build` / LP relaxation / 懒构造 TRW-S）、PR #599（HiGHS）、`aa0fbcc`（`MeasuredCommTable`）及 PR #518/#525（`flex_local_map`）。
+  2. **重叠度与边界锁定**：明确将单次图内 `repeated_subgraphs`/`skipped_clusters`、底层静态求解器（TRW-S/LP/HiGHS）、按字节显存约束、`apply_prefetch_discount`、实测通信表与 `flex_local_map` 划为**直接复用的 `autoparallel` 基线**（并标记早期 `controlled.py` 的 `export_template`/`expand_template` 仅作归档、不再进入 `loki/`）；将跨形状/跨网格 `T_trace` 缓存、降图期代表层模板化拼接 `T_apply`（`loki_apply.py`）、Sidecar + 源码级交付 + `loki::select_shard`、`P_old` 迁移代价软摊销与暖启动、以及 `torch.distributed.pipelining` PP + 分层 3D 规划锁定为 **Loki 核心差异化边界**。同步纠正论文草稿中将 `solver="approx"`（TRW-S）误标为 `"ILP"` 的口径偏差。
+  3. **GitHub 仓库治理与阶段一同步**：对 [task_loki_stage1_audit_and_compile_for_gpt.md](file:///e:/Auto%20Parallel%20Gemini/task_loki_stage1_audit_and_compile_for_gpt.md) 中远端 SSH 账号密码完成脱敏（`CREDENTIAL_HITS = 0`），新建 [UPSTREAM_PINS.md](file:///e:/Auto%20Parallel%20Gemini/UPSTREAM_PINS.md)，并将积压的 27 个阶段一文件提交推送至 `origin/main`（`bb32a31`）。
+  4. **统一底座锁定**：将 `third_party/autoparallel` 切换并锁定至分支 `loki-base` -> `origin/kaijian/final-opt-split`（`d10ad59b9bd47cff50a3b185f5bff0df241f649b`，2026-11-05），同时具备 `skipped_clusters`、按字节显存约束、`apply_prefetch_discount`、`fast_build`、LP relaxation 与懒构造 TRW-S；保留 `local_repro/upstream_paper/` 与 `remote_backup/` 不动以保证历史实验可复现。
+- **产出文件**：[UPSTREAM_PINS.md](file:///e:/Auto%20Parallel%20Gemini/UPSTREAM_PINS.md)、[RESEARCH_LOG.md](file:///e:/Auto%20Parallel%20Gemini/RESEARCH_LOG.md)、脱敏后的 [task_loki_stage1_audit_and_compile_for_gpt.md](file:///e:/Auto%20Parallel%20Gemini/task_loki_stage1_audit_and_compile_for_gpt.md)。
+
+---
+
 ## 后续追加模板（供每次进展更新使用）
 
 ```markdown
