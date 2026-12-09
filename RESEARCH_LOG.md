@@ -164,6 +164,59 @@
 
 ---
 
+### 2026-12-09｜投稿路线锁定、论文统一主线收拢与传输“部分隐藏”约束记录
+
+- **背景与目标**：结合 2027 年 9 月下旬前拿到录用结果的硬死线与近期期末考试安排，敲定目标会议与倒排工期，解决原有方案“碎片化工程感”“AutoParallel 补丁质疑”“与 Alpa/Hetu v2 撞车”三大隐患，并沉淀阶段二规划搜索与数据面传输的升级设计。
+- **关键决策与设计结论**：
+  1. **投稿路线与检查点**：放弃 2027-01-19 的 ACM SIGOPS ATC 2027（避开期末周及半成品硬冲），考完试后（1 月中旬）集中 4 个月打磨独立 3D 系统，主攻 **EuroSys 2028 Spring（CCF-A，预计 2027-05-14 截稿、8 月下旬出结果）**；设定 **2027-04-20 Go/No-Go 检查点**，若届时数据/外部基线/8-16 卡扩展未达标，立即转投 4 月底 **PACT 2027 / ICPP 2027（CCF-B）** 守住 9 月下旬底线。
+  2. **论文主线收拢（去碎片化 & 明确边界）**：将整篇工作统一收编在**“运行态算子级自动并行的参数化差分演化”**主线下，凝练两大核心抽象——① **延迟绑定参数化并行 IR**（统一收编形状补丁、模板降图、Sidecar 源码级交付与 `loki::select_shard`）；② **驻留状态与带宽预算协同的差分规划与切换**。明确将 PP + 两级分解（沿用 Alpa 思路）、激活重计算与聚合双缓冲划为完备性底座而非原创算法；Related Work 重点对标 HotSPa（离线多图预编译无法应对未知变长与弹性新拓扑）。
+  3. **旧状态深度指导搜索（`loki_plan.py` 升级方向）**：规划在现有初始保底评分基础上，补充**对偶热启动**（$\lambda_{\text{old}}^*$ 与 TRW-S 边消息 `msg_old`）、**基于 $P_{\text{old}}$ 上界的安全候选域剪枝**（避免硬冻结劣化）与 **Stage 2 差分邻域精修**。
+  4. **数据面优化与“部分隐藏”现实约束**：设计“张量聚合双缓冲打包（64–128 MB 桶）+ BF16 权重优先同步提交 + AdamW 优化器状态异步重叠”，但**明确记录用户指出的关键物理限制**——受限于单步计算时长与优化器字节量不匹配（优化器占总状态 66%–85%）、以及后台流与前台 FSDP/TP/PP 集合通信共享物理链路导致的 **NCCL 链路竞争（Contention）**，优化器迁移**无法做到 100% 免费隐藏，只能实现部分隐藏（Partial Hiding）**。后续规划器将用实测并发折扣带宽下的**真实部分隐藏预算**替代拍脑袋的 `amortize_steps=30`，且真机实验必须如实测量并汇报首步拖慢率与实际隐藏比例。
+- **产出文件**：[LOKI_DELTA_DESIGN_AND_VENUE_PLAN.md](file:///e:/Auto%20Parallel%20Gemini/docs/LOKI_DELTA_DESIGN_AND_VENUE_PLAN.md)、[CHECKLIST.md](file:///e:/Auto%20Parallel%20Gemini/CHECKLIST.md)、[RESEARCH_LOG.md](file:///e:/Auto%20Parallel%20Gemini/RESEARCH_LOG.md)。
+
+---
+
+### 2026-12-09｜Unified 三阶段持久化重配置图（MVP）三方对照重跑与控制面封口决策
+
+- **背景与实验条件**：
+  - 关闭游戏后台 CPU 争抢干扰后，沿用 [exp_unified_3stage_mvp.py](file:///e:/Auto%20Parallel%20Gemini/local_repro/exp_unified_3stage_mvp.py) 重跑 Native AutoParallel、当前版 Loki 与 Unified 三阶段持久化重配置图（[loki_unified_graph.py](file:///e:/Auto%20Parallel%20Gemini/local_repro/loki_unified_graph.py)）三方端到端对照实验。
+  - **硬件与模拟环境**：Windows 本地 `i7-12700H`，PyTorch `2.11.0+cu128` 分配 `8` 个 CPU 线程；使用 `FakeStore` 模拟 `2×2` 四卡网格，查表使用 `rtx3090_calibrated` 代价表；模型为 `Qwen3-0.6B`（`28` 层），`Batch=4`。
+  - **测试口径**：同一次顺序运行，每组测 `1` 次；当前版 Loki 与 Unified 的首次冷启动另计，下表仅统计单次切换的三阶段耗时；开跑前 `5` 秒整机 CPU 利用率为 `21.9%`（后台其余进程占用未单独核实）。
+
+- **实测结果对比表**：
+
+| 方法与场景 | 构图 (s) | 求解 (s) | 降图与分区 (s) | 总耗时 (s) |
+|---|---:|---:|---:|---:|
+| Native `S=2048` | 27.19 | 22.60 | 41.21 | **91.00** |
+| 当前版 Loki `1024→2048` | 4.01 | 11.37 | 17.64 | **33.01** |
+| Unified `1024→2048` | 1.32 | 10.90 | 9.09 | **21.31** |
+| Native `S=4096` | 24.86 | 21.48 | 36.84 | **83.18** |
+| 当前版 Loki `2048→4096` | 4.07 | 11.79 | 16.36 | **32.22** |
+| Unified `2048→4096` | 1.15 | 10.99 | 7.77 | **19.92** |
+| Unified `4096→2048`（切回已见形状） | 1.06 | 2.51 | 6.53 | **10.11** |
+
+- **核心发现、瓶颈拆解与如实局限**：
+  1. **加速比与两轮稳定性**：两次首次切换（`1024→2048`、`2048→4096`）中，Unified 相对当前版 Loki 分别加速 **`1.55×`** 和 **`1.62×`**，相对对应长度 Native 分别加速 **`4.27×`** 和 **`4.18×`**；切回已见形状（`4096→2048`）总耗时 **`10.11 s`**（相对 Native `S=2048` 加速 **`9.00×`**）。对比上轮开游戏干扰记录（[unified_3stage_mvp.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/unified_3stage_mvp.json)：Native `S=2048` `175.71 s`、Loki `67.83 s`、Unified `43.33 s`），本轮三方耗时均等比例回落约 `48%–53%`，相对加速趋势稳定一致。
+  2. **等价性校验全通过**：T1（`1024→2048`）和 T2（`2048→4096`）各 **`7/7`** 项等价性校验全部 `PASS`，逐节点形状差异均为 `0`；在相同分片方案下，Unified 与 Native 的集合通信计数、输出形状和数据类型完全一致。
+  3. **瓶颈拆解**：
+     - **构图（Stage 1）已接近见底**：压至 `1.06–1.32 s`（占总耗时约 `6%`），不再是主要矛盾。
+     - **首次切换最大瓶颈为“重新建因子表”**：首次遇到新形状时，因子表建表仍需 **`8.86–9.11 s`**，导致首次求解耗时（`10.90–10.99 s`）占总耗时约一半且与当前版 Loki（`11.37–11.79 s`）接近；而切回已见形状（`4096→2048`）时因子表命中缓存仅耗时 **`0.046 s`**，求解总耗时随之骤降至 `2.51 s`。
+     - **降图与分区（Stage 3）遇到 PyTorch AOT 硬底噪**：通过按块缓存降图微模板，Unified 首次切换降图从 Loki 的 `17.64 s / 16.36 s` 减半至 `9.09 s / 7.77 s`；但切回已见形状时块模板全命中仍需 **`6.53 s`**（占 `10.11 s` 的 `64.6%`），主要来自 PyTorch `aot_compile_joint_with_descriptors` 前反向联合图分区的固定开销。
+  4. **实验局限（如实记录）**：
+     - 每组仅测 `1` 次，且开跑前整机 CPU 仍有 `21.9%` 占用，尚未达到多次重复取均值/标准差的论文级测量严谨度；
+     - 冷启动时间未摊入单次切换统计，收益依赖动态变长频繁切换及桶形状复用；
+     - Unified 求解目标值与上轮当前版 Loki 一致，相对 Native 理论单步执行耗时仍高约 `3.1%–4.9%`（上轮记录：`S=2048` 为 `1,084,733 vs 1,051,811 us`，`S=4096` 为 `1,654,918 vs 1,577,576 us`），需在长跑 Goodput 账本中诚实计入；
+     - 本轮仍为 `0.6B` 小模型 + `FakeStore` 模拟四卡单维序列长度变化，未涵盖真实 GPU 显存守卫与多卡数据迁移耗时。
+  5. **控制面封口与后续重心决策**：避免继续抠编译细节导致“头疼医头脚疼医脚”与论文主线碎片化，决定**仅将首次因子表建表（`~9 s`）收编入“持久化图 + 按块复用”同一抽象中即可给控制面封口**；**不重写或魔改 PyTorch 内部 AOT 分区器**（留给后台 Sidecar 异步执行或已见形状结果缓存）；封口后重心立刻转回真机多卡的**显存守卫（防 OOM）**与**旧状态感知数据面迁移优化**。
+  6. **控制面封口优化实测（[loki_unified_graph.py](file:///e:/Auto%20Parallel%20Gemini/local_repro/loki_unified_graph.py) 参数化边模板 + 静态边缓存 + 算子自代价去重）**：
+     - **实现要点**：在 `UnifiedLokiSolver` 中引入跨形状持久化 `edge_tmpl_cache`（按边预编译一次参数化拓扑模板，动态边只按去重后的通信桶向量化赋值 `R[rows, cols]`）、`edge_R_cache`（静态权重/常量边直接跳过循环）、Stage 1/Stage 2 共享边模板键 `ekey`（使 Stage 2 精修直接 O(1) 命中 Stage 1 矩阵），以及 `_self_cost_vec_lazy` 按唯一策略去重、非 FLOP 算子跳过 `tree_flatten` 的 `compute_dedup` 缓存。
+     - **初版实测（干净负载下，`cold_build_s = 61.874 s`）**：`T1 (1024→2048)` 的 `T_plan_build_s` 从 `~9 s` 降至 **`4.879 s`**（`T_plan_s = 6.954 s`，`T_total_s = 17.026 s`）；`T2 (2048→4096)` 的 `T_plan_build_s` 降至 **`4.786 s`**（`T_plan_s = 6.752 s`，`T_total_s = 13.848 s`）；`T3 (4096→2048)` 为 `T_plan_build_s = 0.046 s`、`T_plan_s = 2.490 s`、`T_total_s = 10.617 s`。
+     - **最终版验证（统一 Stage 1/2 共享 `ekey` + 跳过 0-FLOP `tree_flatten`）**：T1/T2 等价性校验均 **`7/7` 全通过**，`objective_us` 与原版完全一致（`1084733.284` / `1654917.869` / `1084733.284`）。单次剖分实测 Stage 2（`enable_coarsening=False`）`_build_factors` 边矩阵耗时已降至 **`0.015 s`**（`_build_factors` 总计 `0.146 s`）；在 Stage 1 与 Stage 2 对比中，`T_plan_build_s / T_plan_solve_s` 比值从优化前的 `4.28×`（`9.153 / 2.137 s`）降为 `1.82–1.97×`（`13.431 / 7.391 s`、`14.249 / 7.231 s`；注：最终版验证时主机处于约 `3×` 后台负载/降频状态下，`cold_build_s = 166.589–181.276 s`、`T_trace_s = 4.438–4.694 s`，绝对秒数待干净环境重跑确认）。至此控制面开发正式封口，后续重心全面转向真机 `4 × RTX 3090` 显存守卫与数据面迁移优化。
+
+- **产出文件**：[unified_3stage_mvp_rerun_2026-12-09.json](file:///C:/Users/Administrator/Documents/Codex/2026-12-09/e-auto-parallel-gemini/outputs/unified_3stage_mvp_rerun_2026-12-09.json)、[unified_3stage_mvp.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/unified_3stage_mvp.json)（上轮对比基准已保留）、[exp_unified_3stage_mvp.py](file:///e:/Auto%20Parallel%20Gemini/local_repro/exp_unified_3stage_mvp.py)、[loki_unified_graph.py](file:///e:/Auto%20Parallel%20Gemini/local_repro/loki_unified_graph.py)、[RESEARCH_LOG.md](file:///e:/Auto%20Parallel%20Gemini/RESEARCH_LOG.md)。
+
+---
+
 ## 后续追加模板（供每次进展更新使用）
 
 ```markdown
