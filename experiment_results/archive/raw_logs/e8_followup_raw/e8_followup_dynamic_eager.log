@@ -1,0 +1,326 @@
+I1210 10:31:03.388000 357 torch/_inductor/config.py:1478] compile_threads set to 32
+I1210 10:31:03.468000 354 torch/_inductor/config.py:1478] compile_threads set to 32
+I1210 10:31:03.486000 355 torch/_inductor/config.py:1478] compile_threads set to 32
+I1210 10:31:03.498000 356 torch/_inductor/config.py:1478] compile_threads set to 32
+I1210 10:31:04.758000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_mm_plus_mm, device_type=None, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm, device_type=None, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_int_mm, device_type=None, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_scaled_mm, device_type=None, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm, device_type=None, op_name=None
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::baddbmm, device_type=None, op_name=baddbmm
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::addmm, device_type=None, op_name=addmm
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenBiasAddMMConfigHeuristics for template_name=aten::bias_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.759000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.760000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_mm, device_type=None, op_name=mm
+I1210 10:31:04.760000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyDecomposeKConfigHeuristics for template_name=decompose_k, device_type=None, op_name=mm
+I1210 10:31:04.760000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=cuda, op_name=mm
+I1210 10:31:04.760000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=xpu, op_name=mm
+I1210 10:31:04.766000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=None
+I1210 10:31:04.766000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=None
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=baddbmm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=addmm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMAHTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=mm-ah
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=None
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=None
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAEpilogueScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_epilogue_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAMainLoopScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_main_loop_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledBlackwellTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cuda, op_name=None
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=int_mm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=None
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=None
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=baddbmm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=addmm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=scaled_mm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=int_mm
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cpu, op_name=None
+I1210 10:31:04.767000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=None
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=None
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=baddbmm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=addmm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=None
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=addmm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=scaled_mm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=int_mm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=xpu, op_name=None
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=None
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=None
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=baddbmm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=addmm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=scaled_mm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=int_mm
+I1210 10:31:04.768000 357 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=mtia, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_mm_plus_mm, device_type=None, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm, device_type=None, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_int_mm, device_type=None, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_scaled_mm, device_type=None, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm, device_type=None, op_name=None
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::baddbmm, device_type=None, op_name=baddbmm
+I1210 10:31:04.818000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::addmm, device_type=None, op_name=addmm
+I1210 10:31:04.819000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenBiasAddMMConfigHeuristics for template_name=aten::bias_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.819000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.819000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_mm, device_type=None, op_name=mm
+I1210 10:31:04.819000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyDecomposeKConfigHeuristics for template_name=decompose_k, device_type=None, op_name=mm
+I1210 10:31:04.819000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=cuda, op_name=mm
+I1210 10:31:04.819000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=xpu, op_name=mm
+I1210 10:31:04.825000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=None
+I1210 10:31:04.825000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=None
+I1210 10:31:04.825000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=baddbmm
+I1210 10:31:04.825000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=addmm
+I1210 10:31:04.825000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMAHTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=mm-ah
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAEpilogueScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_epilogue_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAMainLoopScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_main_loop_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledBlackwellTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cuda, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=int_mm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=baddbmm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=addmm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=scaled_mm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=int_mm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cpu, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=None
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=baddbmm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=addmm
+I1210 10:31:04.826000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=None
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=addmm
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=scaled_mm
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=int_mm
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=xpu, op_name=None
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=None
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=None
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=baddbmm
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=addmm
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=scaled_mm
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=int_mm
+I1210 10:31:04.827000 354 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=mtia, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_mm_plus_mm, device_type=None, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm, device_type=None, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_int_mm, device_type=None, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_scaled_mm, device_type=None, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.854000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm, device_type=None, op_name=None
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::baddbmm, device_type=None, op_name=baddbmm
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::addmm, device_type=None, op_name=addmm
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenBiasAddMMConfigHeuristics for template_name=aten::bias_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_mm, device_type=None, op_name=mm
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyDecomposeKConfigHeuristics for template_name=decompose_k, device_type=None, op_name=mm
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=cuda, op_name=mm
+I1210 10:31:04.855000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=xpu, op_name=mm
+I1210 10:31:04.855000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_mm_plus_mm, device_type=None, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::bmm, device_type=None, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_int_mm, device_type=None, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::_scaled_mm, device_type=None, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=xpu, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm_dtype, device_type=cuda, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenConfigHeuristics for template_name=aten::mm, device_type=None, op_name=None
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::baddbmm, device_type=None, op_name=baddbmm
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenAddMMConfigHeuristics for template_name=aten::addmm, device_type=None, op_name=addmm
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: ATenBiasAddMMConfigHeuristics for template_name=aten::bias_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.856000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_addmm, device_type=None, op_name=addmm
+I1210 10:31:04.857000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyContiguousMMConfigHeuristics for template_name=contiguous_mm, device_type=None, op_name=mm
+I1210 10:31:04.857000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: EmptyDecomposeKConfigHeuristics for template_name=decompose_k, device_type=None, op_name=mm
+I1210 10:31:04.857000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=cuda, op_name=mm
+I1210 10:31:04.857000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: DecomposeKConfigHeuristics for template_name=decompose_k, device_type=xpu, op_name=mm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=None
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=None
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=baddbmm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=addmm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMAHTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=mm-ah
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=None
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=None
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAEpilogueScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_epilogue_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAMainLoopScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_main_loop_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledBlackwellTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cuda, op_name=None
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=int_mm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=None
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=None
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=baddbmm
+I1210 10:31:04.862000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=addmm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=scaled_mm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=int_mm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cpu, op_name=None
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=None
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=None
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=baddbmm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=addmm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=None
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=addmm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=scaled_mm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=int_mm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=xpu, op_name=None
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=None
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=None
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=baddbmm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=addmm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=scaled_mm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=int_mm
+I1210 10:31:04.863000 355 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=mtia, op_name=None
+I1210 10:31:04.863000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=None
+I1210 10:31:04.863000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=None
+I1210 10:31:04.863000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cuda, op_name=baddbmm
+I1210 10:31:04.863000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=addmm
+I1210 10:31:04.863000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMAHTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=mm-ah
+I1210 10:31:04.863000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDABlackwellAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=addmm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAEpilogueScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_epilogue_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledTMAMainLoopScalingTemplateConfigHeuristic for template_name=triton::scaled_mm_device_tma_main_loop_scaling, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAScaledBlackwellTMATemplateConfigHeuristic for template_name=triton::blackwell_ws_persistent_device_tma, device_type=cuda, op_name=scaled_mm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cuda, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CUDAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cuda, op_name=int_mm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=cpu, op_name=baddbmm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=addmm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=scaled_mm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=cpu, op_name=int_mm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: CPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=cpu, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::bmm, device_type=xpu, op_name=baddbmm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=addmm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=None
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUAddmmPersistentTMATemplateConfigHeuristic for template_name=triton::mm_persistent_tma, device_type=xpu, op_name=addmm
+I1210 10:31:04.864000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=scaled_mm
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=xpu, op_name=int_mm
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: XPUMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=xpu, op_name=None
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=None
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=None
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::bmm, device_type=mtia, op_name=baddbmm
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAAddMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=addmm
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAScaledMMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=scaled_mm
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAInt8MMTemplateConfigHeuristic for template_name=triton::mm, device_type=mtia, op_name=int_mm
+I1210 10:31:04.865000 356 torch/_inductor/heuristics/registry.py:92] Registered template heuristic: MTIAMMPlusMMTemplateConfigHeuristic for template_name=triton::mm_plus_mm, device_type=mtia, op_name=None
+2026-12-10T10:31:05.968+08:00 PHASE_BEGIN eager 1 1024 start_step 0
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+2026-12-10T10:33:41.732+08:00 STEP 1024 0 {'seconds': 8.961210183799267, 'fw_s': 1.5809057280421257, 'bw_s': 3.275539018213749, 'loss': 12.125, 'step': 0}
+2026-12-10T10:33:45.220+08:00 STEP 1024 1 {'seconds': 3.4860488548874855, 'fw_s': 0.744972862303257, 'bw_s': 2.728502504527569, 'loss': 12.125, 'step': 1}
+2026-12-10T10:33:48.713+08:00 STEP 1024 2 {'seconds': 3.4906246438622475, 'fw_s': 0.7400943636894226, 'bw_s': 2.73856995254755, 'loss': 12.125, 'step': 2}
+2026-12-10T10:33:52.212+08:00 STEP 1024 3 {'seconds': 3.496666133403778, 'fw_s': 0.7465015426278114, 'bw_s': 2.7360488027334213, 'loss': 12.125, 'step': 3}
+2026-12-10T10:33:55.707+08:00 STEP 1024 4 {'seconds': 3.4930314421653748, 'fw_s': 0.7551562637090683, 'bw_s': 2.7233038544654846, 'loss': 12.125, 'step': 4}
+2026-12-10T10:33:59.218+08:00 STEP 1024 5 {'seconds': 3.5090267956256866, 'fw_s': 0.7457707077264786, 'bw_s': 2.750475622713566, 'loss': 12.125, 'step': 5}
+2026-12-10T10:34:02.722+08:00 STEP 1024 6 {'seconds': 3.5017432793974876, 'fw_s': 0.7565871998667717, 'bw_s': 2.731512263417244, 'loss': 12.125, 'step': 6}
+2026-12-10T10:34:06.232+08:00 STEP 1024 7 {'seconds': 3.50736166536808, 'fw_s': 0.7517880722880363, 'bw_s': 2.7426892295479774, 'loss': 12.125, 'step': 7}
+2026-12-10T10:34:09.714+08:00 STEP 1024 8 {'seconds': 3.4798355475068092, 'fw_s': 0.7524090483784676, 'bw_s': 2.7129275649785995, 'loss': 12.125, 'step': 8}
+2026-12-10T10:34:13.215+08:00 STEP 1024 9 {'seconds': 3.4989728555083275, 'fw_s': 0.7502688318490982, 'bw_s': 2.735655725002289, 'loss': 12.125, 'step': 9}
+2026-12-10T10:34:16.719+08:00 STEP 1024 10 {'seconds': 3.5022137984633446, 'fw_s': 0.7613879814743996, 'bw_s': 2.7276604548096657, 'loss': 12.125, 'step': 10}
+2026-12-10T10:34:20.184+08:00 STEP 1024 11 {'seconds': 3.462693266570568, 'fw_s': 0.7384575754404068, 'bw_s': 2.710615150630474, 'loss': 12.125, 'step': 11}
+2026-12-10T10:34:23.702+08:00 STEP 1024 12 {'seconds': 3.515440560877323, 'fw_s': 0.7633348032832146, 'bw_s': 2.7391929924488068, 'loss': 12.125, 'step': 12}
+2026-12-10T10:34:27.206+08:00 STEP 1024 13 {'seconds': 3.50270414352417, 'fw_s': 0.7580513209104538, 'bw_s': 2.7318472117185593, 'loss': 12.125, 'step': 13}
+2026-12-10T10:34:30.707+08:00 STEP 1024 14 {'seconds': 3.498233512043953, 'fw_s': 0.7552201971411705, 'bw_s': 2.7292603701353073, 'loss': 12.125, 'step': 14}
+2026-12-10T10:34:34.244+08:00 STEP 1024 15 {'seconds': 3.534779831767082, 'fw_s': 0.7559340223670006, 'bw_s': 2.7662462294101715, 'loss': 12.125, 'step': 15}
+2026-12-10T10:34:37.757+08:00 STEP 1024 16 {'seconds': 3.510803058743477, 'fw_s': 0.7540872544050217, 'bw_s': 2.7434111833572388, 'loss': 12.125, 'step': 16}
+2026-12-10T10:34:41.265+08:00 STEP 1024 17 {'seconds': 3.505471743643284, 'fw_s': 0.7455243393778801, 'bw_s': 2.7468498200178146, 'loss': 12.125, 'step': 17}
+2026-12-10T10:34:44.764+08:00 STEP 1024 18 {'seconds': 3.497540704905987, 'fw_s': 0.7521435543894768, 'bw_s': 2.7325545623898506, 'loss': 12.125, 'step': 18}
+2026-12-10T10:34:48.317+08:00 STEP 1024 19 {'seconds': 3.550714060664177, 'fw_s': 0.7552440613508224, 'bw_s': 2.782315544784069, 'loss': 12.125, 'step': 19}
+2026-12-10T10:34:51.840+08:00 STEP 1024 20 {'seconds': 3.520640507340431, 'fw_s': 0.7570635601878166, 'bw_s': 2.750539630651474, 'loss': 12.125, 'step': 20}
+2026-12-10T10:34:55.343+08:00 STEP 1024 21 {'seconds': 3.5005735605955124, 'fw_s': 0.749661885201931, 'bw_s': 2.738023228943348, 'loss': 12.125, 'step': 21}
+2026-12-10T10:34:58.854+08:00 STEP 1024 22 {'seconds': 3.5092950090765953, 'fw_s': 0.7599301859736443, 'bw_s': 2.73627769947052, 'loss': 12.125, 'step': 22}
+2026-12-10T10:35:02.363+08:00 STEP 1024 23 {'seconds': 3.507036827504635, 'fw_s': 0.755666509270668, 'bw_s': 2.738466367125511, 'loss': 12.125, 'step': 23}
+2026-12-10T10:35:05.869+08:00 STEP 1024 24 {'seconds': 3.5041787028312683, 'fw_s': 0.7662767693400383, 'bw_s': 2.7236077040433884, 'loss': 12.125, 'step': 24}
+2026-12-10T10:35:05.871+08:00 PHASE_END 1 PASS commit=146.731s step0=8.961s med=3504.83ms tps=1168.67
+2026-12-10T10:35:05.871+08:00 PHASE_BEGIN eager 2 2048 start_step 25
+2026-12-10T10:37:22.084+08:00 STEP 2048 25 {'seconds': 7.586769916117191, 'fw_s': 1.0480651408433914, 'bw_s': 2.5655949860811234, 'loss': 12.125, 'step': 25}
+2026-12-10T10:37:25.629+08:00 STEP 2048 26 {'seconds': 3.542802207171917, 'fw_s': 0.9448082521557808, 'bw_s': 2.5838834270834923, 'loss': 12.125, 'step': 26}
+2026-12-10T10:37:29.180+08:00 STEP 2048 27 {'seconds': 3.548352897167206, 'fw_s': 0.9403842315077782, 'bw_s': 2.59404806047678, 'loss': 12.125, 'step': 27}
+2026-12-10T10:37:32.517+08:00 STEP 2048 28 {'seconds': 3.334945522248745, 'fw_s': 0.9281460344791412, 'bw_s': 2.3928036391735077, 'loss': 12.125, 'step': 28}
+2026-12-10T10:37:35.786+08:00 STEP 2048 29 {'seconds': 3.2664233818650246, 'fw_s': 0.873201996088028, 'bw_s': 2.3778802305459976, 'loss': 12.125, 'step': 29}
+2026-12-10T10:37:39.129+08:00 STEP 2048 30 {'seconds': 3.341465041041374, 'fw_s': 0.8972106873989105, 'bw_s': 2.429116629064083, 'loss': 12.125, 'step': 30}
+2026-12-10T10:37:42.421+08:00 STEP 2048 31 {'seconds': 3.289486363530159, 'fw_s': 0.8617254197597504, 'bw_s': 2.413562022149563, 'loss': 12.125, 'step': 31}
+2026-12-10T10:37:45.707+08:00 STEP 2048 32 {'seconds': 3.283667489886284, 'fw_s': 0.8633288592100143, 'bw_s': 2.4061751291155815, 'loss': 12.125, 'step': 32}
+2026-12-10T10:37:49.010+08:00 STEP 2048 33 {'seconds': 3.300736352801323, 'fw_s': 0.8871037811040878, 'bw_s': 2.3981015384197235, 'loss': 12.125, 'step': 33}
+2026-12-10T10:37:52.300+08:00 STEP 2048 34 {'seconds': 3.287927933037281, 'fw_s': 0.8662725687026978, 'bw_s': 2.4067845717072487, 'loss': 12.125, 'step': 34}
+2026-12-10T10:37:55.612+08:00 STEP 2048 35 {'seconds': 3.3096626102924347, 'fw_s': 0.8855201080441475, 'bw_s': 2.410190798342228, 'loss': 12.125, 'step': 35}
+2026-12-10T10:37:58.924+08:00 STEP 2048 36 {'seconds': 3.309752896428108, 'fw_s': 0.8908079192042351, 'bw_s': 2.4028779342770576, 'loss': 12.125, 'step': 36}
+2026-12-10T10:38:02.328+08:00 STEP 2048 37 {'seconds': 3.401361793279648, 'fw_s': 0.8807927221059799, 'bw_s': 2.5050271078944206, 'loss': 12.125, 'step': 37}
+2026-12-10T10:38:05.609+08:00 STEP 2048 38 {'seconds': 3.278227671980858, 'fw_s': 0.8850278779864311, 'bw_s': 2.3794009760022163, 'loss': 12.125, 'step': 38}
+2026-12-10T10:38:08.860+08:00 STEP 2048 39 {'seconds': 3.2489342391490936, 'fw_s': 0.8778275474905968, 'bw_s': 2.3556245118379593, 'loss': 12.125, 'step': 39}
+2026-12-10T10:38:12.168+08:00 STEP 2048 40 {'seconds': 3.3058692887425423, 'fw_s': 0.8661518692970276, 'bw_s': 2.4257233068346977, 'loss': 12.125, 'step': 40}
+2026-12-10T10:38:15.449+08:00 STEP 2048 41 {'seconds': 3.278618425130844, 'fw_s': 0.8716372847557068, 'bw_s': 2.3903461322188377, 'loss': 12.125, 'step': 41}
+2026-12-10T10:38:18.762+08:00 STEP 2048 42 {'seconds': 3.3107404187321663, 'fw_s': 0.8848209902644157, 'bw_s': 2.411498688161373, 'loss': 12.125, 'step': 42}
+2026-12-10T10:38:22.053+08:00 STEP 2048 43 {'seconds': 3.289014793932438, 'fw_s': 0.8611874580383301, 'bw_s': 2.413887284696102, 'loss': 12.125, 'step': 43}
+2026-12-10T10:38:25.311+08:00 STEP 2048 44 {'seconds': 3.25518124550581, 'fw_s': 0.883709266781807, 'bw_s': 2.357028052210808, 'loss': 12.0625, 'step': 44}
+2026-12-10T10:38:28.598+08:00 STEP 2048 45 {'seconds': 3.2846126928925514, 'fw_s': 0.8668106123805046, 'bw_s': 2.40328349173069, 'loss': 12.0625, 'step': 45}
+2026-12-10T10:38:31.892+08:00 STEP 2048 46 {'seconds': 3.2919950261712074, 'fw_s': 0.866550624370575, 'bw_s': 2.4115060791373253, 'loss': 12.0625, 'step': 46}
+2026-12-10T10:38:35.155+08:00 STEP 2048 47 {'seconds': 3.2605636045336723, 'fw_s': 0.8506970256567001, 'bw_s': 2.3940874859690666, 'loss': 12.125, 'step': 47}
+2026-12-10T10:38:38.473+08:00 STEP 2048 48 {'seconds': 3.3140157610177994, 'fw_s': 0.8786319568753242, 'bw_s': 2.4207137748599052, 'loss': 12.0625, 'step': 48}
+2026-12-10T10:38:41.784+08:00 STEP 2048 49 {'seconds': 3.3086171969771385, 'fw_s': 0.876820981502533, 'bw_s': 2.415516823530197, 'loss': 12.0625, 'step': 49}
+2026-12-10T10:38:41.786+08:00 PHASE_END 2 PASS commit=128.616s step0=7.587s med=3290.74ms tps=2489.41
+2026-12-10T10:38:41.786+08:00 PHASE_BEGIN eager 3 1024 start_step 50
+[rank3]:W1210 10:40:45.989000 357 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Shard(dim=0), Shard(dim=0)), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+[rank1]:W1210 10:40:45.989000 355 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Shard(dim=0), Shard(dim=0)), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+[rank0]:W1210 10:40:45.990000 354 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Shard(dim=0), Shard(dim=0)), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+[rank2]:W1210 10:40:45.991000 356 torch/distributed/tensor/_redistribute.py:394] While redistributing from (_StridedShard(dim=0, sf=2), Shard(dim=0)) to (Shard(dim=0), Shard(dim=0)), 2 sequential all_gather operations will be performed. This is suboptimal: multiple collective operations have higher latency (separate kernel launches and synchronization points) and may give inconsistent results between ranks due to different reduction orders. it is not possible to merge non-ascending order all_gather operations.
+2026-12-10T10:40:54.115+08:00 STEP 1024 50 {'seconds': 3.663549207150936, 'fw_s': 1.015661932528019, 'bw_s': 2.6049650460481644, 'loss': 12.125, 'step': 50}
+2026-12-10T10:40:57.456+08:00 STEP 1024 51 {'seconds': 3.339218996465206, 'fw_s': 0.76795794069767, 'bw_s': 2.555338576436043, 'loss': 12.0625, 'step': 51}
+2026-12-10T10:41:00.757+08:00 STEP 1024 52 {'seconds': 3.298942767083645, 'fw_s': 0.7539786323904991, 'bw_s': 2.5291227400302887, 'loss': 12.0625, 'step': 52}
+2026-12-10T10:41:04.064+08:00 STEP 1024 53 {'seconds': 3.304781422019005, 'fw_s': 0.7551654651761055, 'bw_s': 2.5329933390021324, 'loss': 12.0625, 'step': 53}
+2026-12-10T10:41:07.412+08:00 STEP 1024 54 {'seconds': 3.3447528034448624, 'fw_s': 0.765145443379879, 'bw_s': 2.563347116112709, 'loss': 12.0625, 'step': 54}
+2026-12-10T10:41:10.734+08:00 STEP 1024 55 {'seconds': 3.319439209997654, 'fw_s': 0.757805161178112, 'bw_s': 2.543738842010498, 'loss': 12.0625, 'step': 55}
+2026-12-10T10:41:14.096+08:00 STEP 1024 56 {'seconds': 3.360451817512512, 'fw_s': 0.7626202553510666, 'bw_s': 2.582234539091587, 'loss': 12.0625, 'step': 56}
+2026-12-10T10:41:17.405+08:00 STEP 1024 57 {'seconds': 3.3070569708943367, 'fw_s': 0.753372810781002, 'bw_s': 2.5379143953323364, 'loss': 12.0625, 'step': 57}
+2026-12-10T10:41:20.722+08:00 STEP 1024 58 {'seconds': 3.31423432379961, 'fw_s': 0.7558504790067673, 'bw_s': 2.541739486157894, 'loss': 12.0625, 'step': 58}
+2026-12-10T10:41:24.029+08:00 STEP 1024 59 {'seconds': 3.305005080997944, 'fw_s': 0.7747424766421318, 'bw_s': 2.5146874487400055, 'loss': 12.0625, 'step': 59}
+2026-12-10T10:41:27.344+08:00 STEP 1024 60 {'seconds': 3.311873212456703, 'fw_s': 0.7565163522958755, 'bw_s': 2.5373464822769165, 'loss': 12.0625, 'step': 60}
+2026-12-10T10:41:30.724+08:00 STEP 1024 61 {'seconds': 3.3779401034116745, 'fw_s': 0.756524570286274, 'bw_s': 2.602862000465393, 'loss': 12.0625, 'step': 61}
+2026-12-10T10:41:34.053+08:00 STEP 1024 62 {'seconds': 3.3266269490122795, 'fw_s': 0.759723111987114, 'bw_s': 2.548815578222275, 'loss': 12.0625, 'step': 62}
+2026-12-10T10:41:37.445+08:00 STEP 1024 63 {'seconds': 3.3893724232912064, 'fw_s': 0.7621466591954231, 'bw_s': 2.611110642552376, 'loss': 12.0625, 'step': 63}
+2026-12-10T10:41:40.839+08:00 STEP 1024 64 {'seconds': 3.392228849232197, 'fw_s': 0.7626804411411285, 'bw_s': 2.612777389585972, 'loss': 12.0625, 'step': 64}
+2026-12-10T10:41:44.175+08:00 STEP 1024 65 {'seconds': 3.3333948254585266, 'fw_s': 0.7646953091025352, 'bw_s': 2.551780477166176, 'loss': 12.0625, 'step': 65}
+2026-12-10T10:41:47.518+08:00 STEP 1024 66 {'seconds': 3.341130815446377, 'fw_s': 0.7590844333171844, 'bw_s': 2.5663845911622047, 'loss': 12.0625, 'step': 66}
+2026-12-10T10:41:50.778+08:00 STEP 1024 67 {'seconds': 3.258387476205826, 'fw_s': 0.7502838894724846, 'bw_s': 2.49141862988472, 'loss': 12.0625, 'step': 67}
+2026-12-10T10:41:54.062+08:00 STEP 1024 68 {'seconds': 3.2815077528357506, 'fw_s': 0.7708767876029015, 'bw_s': 2.494921550154686, 'loss': 12.0625, 'step': 68}
+2026-12-10T10:41:57.362+08:00 STEP 1024 69 {'seconds': 3.2984137013554573, 'fw_s': 0.7545597031712532, 'bw_s': 2.5261855870485306, 'loss': 12.0625, 'step': 69}
+2026-12-10T10:42:00.697+08:00 STEP 1024 70 {'seconds': 3.332837834954262, 'fw_s': 0.7580816820263863, 'bw_s': 2.5590471997857094, 'loss': 12.0625, 'step': 70}
+2026-12-10T10:42:04.090+08:00 STEP 1024 71 {'seconds': 3.3904583007097244, 'fw_s': 0.7607988640666008, 'bw_s': 2.6137132048606873, 'loss': 12.0625, 'step': 71}
+2026-12-10T10:42:07.417+08:00 STEP 1024 72 {'seconds': 3.3248443007469177, 'fw_s': 0.7623549774289131, 'bw_s': 2.544763818383217, 'loss': 12.0625, 'step': 72}
+2026-12-10T10:42:10.738+08:00 STEP 1024 73 {'seconds': 3.3191789984703064, 'fw_s': 0.7627614587545395, 'bw_s': 2.5409673154354095, 'loss': 12.0625, 'step': 73}
+2026-12-10T10:42:14.075+08:00 STEP 1024 74 {'seconds': 3.334531381726265, 'fw_s': 0.7611768841743469, 'bw_s': 2.557653032243252, 'loss': 12.0625, 'step': 74}
+2026-12-10T10:42:14.076+08:00 PHASE_END 3 PASS commit=128.659s step0=3.664s med=3325.74ms tps=1231.61
+2026-12-10T10:42:14.530+08:00 RESULT e8_followup_dynamic_eager PASS
+I1210 10:42:15.067000 355 torch/_inductor/remote_cache.py:492] Cache Metrics: None
+I1210 10:42:15.067000 355 torch/_inductor/remote_cache.py:492] 
+I1210 10:42:15.067000 357 torch/_inductor/remote_cache.py:492] Cache Metrics: None
+I1210 10:42:15.067000 357 torch/_inductor/remote_cache.py:492] 
+I1210 10:42:15.583000 354 torch/_inductor/remote_cache.py:492] Cache Metrics: None
+I1210 10:42:15.583000 354 torch/_inductor/remote_cache.py:492] 
+I1210 10:42:15.594000 356 torch/_inductor/remote_cache.py:492] Cache Metrics: None
+I1210 10:42:15.594000 356 torch/_inductor/remote_cache.py:492] 

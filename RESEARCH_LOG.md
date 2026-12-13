@@ -217,6 +217,36 @@
 
 ---
 
+### 2026-12-10｜双审稿人（ChatGPT & DeepSeek）初审反馈沉淀与整改边界锁定
+
+- **背景与目标**：将 [LOKI_REVIEW_PROPOSAL.md](file:///e:/Auto%20Parallel%20Gemini/docs/LOKI_REVIEW_PROPOSAL.md) 分别提交给 ChatGPT 与 DeepSeek（基于 143 篇本地文献全文与项目历史日志）两位审稿人按 EuroSys 标准进行初审；双方均给出 Weak Reject 边界评价，并明确指出了收紧系统定位与补齐核心实验的具体路径。另外，先补记本次未锁屏干净工况下重跑控制面最终版的实测验证（`cold_build_s = 65.71 s`、`init_solve_s = 16.40 s`；`T1` 耗时 `16.34 s` [建表 `3.96 s`]、`T2` 耗时 `14.40 s` [建表 `3.84 s`]、`T3` 耗时 `10.08 s` [建表 `0.048 s`]，7/7 校验全通过，确认此前 `166–181 s` 属于 `Win+L` 锁屏降频干扰）。
+- **双方核心共识与全面认领的整改项**（已逐条写入 [CHECKLIST.md](file:///e:/Auto%20Parallel%20Gemini/CHECKLIST.md) 台阶 1.5）：
+  1. **修复 4 处口径与统计硬伤**：撤回单独报 `0.706 s` / `49.4×`，统一改报 `T_event → T_commit → T_first_correct_step` 并按 Eager 与 Compiled 两条执行路径并列展示 `0.742 s` 提交停顿与 `168.648 s / 36.616 s` 首步编译/预热停顿；补全 `参数量 × dtype` 字节表并将 `1/6` 口径改为 E5 实测 `1/3`；重跑 3–5 次 Unified 计时并绑定唯一归档 JSON；分 Eager（`MAPE 44.41%`、`ρ=0.400`）与 Compiled（`MAPE 12.39%`、`ρ=1.000`）报告 E7，按同一纯稳态目标重算步时差，明确等价性分级（L0/L1/L2）与 8B 负号约定。
+  2. **控制面定位升级与主图强对照**：收回 §1.2 对已有系统的绝对化表述，将控制面贡献提炼为**跨配置复用与失效契约（Reuse & Invalidation Contract）**；增设**同条件后台全量重编（Async Full Recompile）**强基线，固定同等通知时刻、CPU 预算、状态迁移实现与 GPU 预热资源，测 `lead_time = 0` 与短提前量场景下的上下双联主图（恢复时间线甘特图 + 累计有效训练曲线与 `Unreconfigured` `break-even` 交叉点）。
+  3. **数据面定位升级**：将第二支柱重构为**“锁 vs 搬（Pin vs Migrate）+ 切或不切（Switch-or-Skip）”在线决策问题**，把状态首次使用期限（deadline）与链路竞争预算引入规划代价并验证其对目标选策的实际改变，同时修正安全剪枝为全局上下界判定。
+  4. **补全设计缺口与文献谱系**：PP 接入后改为按 stage 生成逻辑代码模板（同 stage 内共享 `loki::select_shard`）并实测 `PP=1 ↔ PP=2`；明确多机全局唯一 Coordinator、迁移期分块释放显存上界、优化器未落位时的阻塞等待语义及包含可用显存/版本号的完整缓存键；补齐 2024–2026 热切换与状态迁移谱系对比。
+- **明确反驳与澄清的 4 条边界立场**：
+  1. **反驳将单点 `Pinned` 结果外推为“变长永远无需搬参数”**：`0.6B / 4×RTX 3090 / high=0.25` 在 `S=1024→2048` 显存充裕时参数已被强制全分片，故 `Pinned` 接近 `Full`；但 E6 实测回切 `2048→1024` 仍触发 `2.81 s` 跨卡重分片，长序列逼近显存上限、8B 模型与弹性缩扩容场景均需要搬运能力。接受升级为“锁 vs 搬”的交叉点判据，拒绝“永不搬运”的绝对化结论。
+  2. **反驳跨后端不公平对比**：拒绝拿 Loki-Compiled（E8 开启 `torch.compile()`）的首步 `168.648 s` 对比 Baseline-Eager 的 `34.9 s`；正确对照必须按同后端比较（官方同步 Compiled 首步为 `205.062 s`；Eager 路径切换后无 `168 s` 编译停顿）。
+  3. **坚持单节点独立 Sidecar 的物理隔离必要性**：`E6-Async-Rank0` 已实测 Rank 0 兼职做后台异步编译会导致 `+1,633.8%` 前台步时暴涨与线程冲突，故单节点仍保留独立 Sidecar 做 CPU 隔离与内存单飞；多机层面采纳审稿人建议，采用全局唯一 Coordinator + 哈希校验。
+  4. **第三方闭源基线可行性边界**：对未开源的自研运行时系统（如 DynaTrain、LiveR 等）不做强行复现，在 PyTorch 生态内落地最硬同口径对照（后台全量重编、有预算 HotSPa 风格热缓存、`Pinned` 锁布局、静态最优 3D 与 Checkpoint-Restart），并以硬件理论带宽下界衡量迁移效率。
+- **产出文件**：[LOKI_REVIEW_PROPOSAL.md](file:///e:/Auto%20Parallel%20Gemini/docs/LOKI_REVIEW_PROPOSAL.md)、[CHECKLIST.md](file:///e:/Auto%20Parallel%20Gemini/CHECKLIST.md)、[RESEARCH_LOG.md](file:///e:/Auto%20Parallel%20Gemini/RESEARCH_LOG.md)。
+
+---
+
+### 2026-12-13｜仓库文档整合、噪声与历史实验结果归档
+
+- **背景与目标**：清理项目长期迭代累积的多份重叠文档、早期 `Sepia` 命名遗留、含游戏/锁屏 CPU 干扰的噪声跑分与散落日志，在不丢失任何正负面/OOM 实验证据的前提下，让仓库顶层一眼可检索最新进展。
+- **关键改动与文件去向**：
+  1. **合并主线设计文档**：将 2026-12-09 的 `LOKI_DELTA_DESIGN_AND_VENUE_PLAN.md` 与 `LOKI_REVIEW_PROPOSAL.md` 合并、吸收 Stage 1.5 初审量化数据，新建唯一权威主文档 [LOKI_DESIGN_AND_ROADMAP.md](docs/LOKI_DESIGN_AND_ROADMAP.md)；原两份草稿移入 [docs/archive/proposals/](docs/archive/proposals/)。
+  2. **归档早期/旁支文档与旧幻灯片**：将 [EURO_SYS_DIRECTION_REVIEW.md](docs/reviews/EURO_SYS_DIRECTION_REVIEW.md) 归位至 `docs/reviews/`；早期 Sepia、旧评审摘要、历史 GPT 任务书及课程作业文档移入 [docs/archive/](docs/archive/README.md)；`figures/` 下 2026-11-30 组会幻灯片移入 `figures/archive_20261130_slides/`（保留 `fig_async_sidecar_timeline.png` 原位）；根目录 `remote_backup_20261204.tar.gz` 与 `debug.log` 分别归位至 `remote_backup/` 与 `experiment_results/archive/raw_logs/`。
+  3. **分级归档实验结果（零删档）**：`experiment_results/` 顶层仅保留最新权威结果（`unified_3stage_clean_stats.json`、`stage15_cpu_audits.json`、`phase1_quantitative_audits.json`、`e8_followup.json` 等）及绘图脚本直接读取的数据；将含游戏背景干扰的 `unified_3stage_mvp.json` 等移入 [experiment_results/archive/noisy_or_superseded/](experiment_results/archive/noisy_or_superseded/)，早期 `E0–E4` 结果（含 4K/8K OOM）移入 [experiment_results/archive/early_sepia_e0_e4/](experiment_results/archive/early_sepia_e0_e4/)，原始 `.log` 与 `e8_followup_raw/` 移入 [experiment_results/archive/raw_logs/](experiment_results/archive/raw_logs/)。
+  4. **建立速查导航与补充待办**：新建根目录 [README.md](README.md)、[experiment_results/README.md](experiment_results/README.md) 与 [docs/archive/README.md](docs/archive/README.md)；并在 [CHECKLIST.md](CHECKLIST.md) 台阶 2 登记 `Unified` 二级缓存有界 LRU 淘汰与 `In-place Rebind` 兜底待办。
+- **验证结果**：根目录文档收口为 5 份核心文档（`README.md`、`AGENTS.md`、`CHECKLIST.md`、`RESEARCH_LOG.md`、`UPSTREAM_PINS.md`），全部导航链接与绘图脚本依赖 JSON 均校验通过。
+- **产出文件**：[README.md](README.md)、[docs/LOKI_DESIGN_AND_ROADMAP.md](docs/LOKI_DESIGN_AND_ROADMAP.md)、[experiment_results/README.md](experiment_results/README.md)、[docs/archive/README.md](docs/archive/README.md)、[CHECKLIST.md](CHECKLIST.md)、[RESEARCH_LOG.md](RESEARCH_LOG.md)。
+
+---
+
 ## 后续追加模板（供每次进展更新使用）
 
 ```markdown

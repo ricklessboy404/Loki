@@ -16,8 +16,28 @@
 - [x] ~~在 `4 × RTX 3090` 上做 **Estimator 排名体检**（`E7`：全场景 Top-1 遗憾度 `0%`，编译态 MAPE `12.4%`、`ρ = 1.000` 但 `n=3` 仅作暂不重写内部依据，即时执行主场景 `ρ = 0.400`；暴露原生 4 进程独立求解方案分裂死锁，决定沿用解析模型并强制单一后台广播）~~（2026-12-06）
 - [x] ~~在 `4 × RTX 3090` 上做 **`torch.compile` 摸底测试**（`E8`：稳态吞吐 `+54.84%`；Loki 源码级交付接入编译 0 图断裂、Loss 误差 `0.0`、吞吐 `6,752.8 tokens/s` 与官方持平、峰值显存省 `1.66 GiB`；定位 1024 循环依赖开关与 4096 词表峰值 OOM 根因，跨进程缓存复用 `36.62 s`）~~（2026-12-06）
 
+### 台阶 1.5：初审整改清单（2026-12-10 双审稿人初审反馈吸收）
+> 依据：[EURO_SYS_DIRECTION_REVIEW.md](docs/reviews/EURO_SYS_DIRECTION_REVIEW.md) 与原 [LOKI_REVIEW_PROPOSAL_20261209.md](docs/archive/proposals/LOKI_REVIEW_PROPOSAL_20261209.md) 的双初审反馈（现已整合至 [LOKI_DESIGN_AND_ROADMAP.md](docs/LOKI_DESIGN_AND_ROADMAP.md)），全部整改项作为台阶 2/3/4 验收门槛。
+
+- **口径与证据硬伤修复（4 项）**：
+  - [ ] 统一三段式计时口径 `T_event → T_commit → T_first_correct_step`（撤回单独报 `0.706 s` / `49.4×`），按 Eager 与 Compiled 两条执行路径分别并列汇报提交停顿（`0.742 s`）、首步编译/预热停顿（`168.648 s` / `36.616 s`）与稳态吞吐（`6,752.8 tokens/s`）
+  - [ ] 修正迁移字节比例口径：补全 `参数量 × dtype` 分解表，纠正提案中 `1/6` 与 `E5` 实测 `1/3`（`1.10 GB / 3.30 GB`）的冲突
+  - [ ] 对齐 Unified 控制面计时记录：在固定 CPU 频率/干净负载下重跑 3–5 次，报中位数与极差并绑定唯一归档 JSON（清理 `16.34 s / 21.31 s / 43.33 s` 三版本混用）
+  - [ ] 补齐公正对比与等价性定义：`E7` 分 Eager（`MAPE 44.41%`, `ρ=0.400`）与 Compiled（`MAPE 12.39%`, `ρ=1.000`）两栏并列报告并补候选数 regret 曲线；用同一纯稳态目标函数重算 Loki 与 Native 步时差（纠正跨目标 `3.1%–4.9%` 比较）并补 `break-even` 步数；明确 L0/L1/L2 等价性等级参照与 8B 负号定义
+- **系统设计与定位升级（5 项）**：
+  - [ ] 将控制面核心贡献重构为可检验的**跨配置复用与失效契约（Reuse & Invalidation Contract）**：明确形状/`placement`/`mesh` 变化时，形状推导、代价表、降图模板、可执行产物各自的可复用条件、失效检测（含可用显存与编译器版本进入缓存键）与回退路径
+  - [ ] 解决 PP 接入后的 `rank` 依赖冲突（D1）：改为按 PP stage 生成逻辑代码模板（同 stage 内多卡共用 `loki::select_shard`），并确保真机跑通 `PP=1 ↔ PP=2` 再保留 3D 宣称
+  - [ ] 补齐多机一致性与运行时安全语义（D2/D3/D4/D8）：多机由全局唯一 Coordinator 规划广播 + 版本哈希校验及故障降级；迁移期采用分块边走边释放控制旧/新分片双份驻留峰值显存；显式定义优化器未赶上 `optimizer.step()` 时的阻塞等待语义并计入真实代价
+  - [ ] 升级第二支柱为**“锁 vs 搬（Pin vs Migrate）+ 切或不切（Switch-or-Skip）”的在线决策问题**：以 `break-even` 公式与状态首次使用期限（deadline）+ 链路竞争预算约束为核心，验证加入真实预算后是否真正改变规划选策并提升窗口 Goodput；修正安全剪枝条件为“候选全局代价下界 > 同目标可行全局上界”
+  - [ ] 补齐 2024–2026 相关工作谱系（Tenplex、DynaTrain、LiveR、TrainMover、Hydraulis、ParaDySe、HotSPa、ElasWave、FlexTrain、PartIR、TOAST、ETC、NCCL M2N 等），修正 §1.2 绝对化表述，并对 HotSPa 严格按公开摘要级事实或补全文后描述
+- **主实验与强基线补齐（3 项）**：
+  - [ ] **核心主图实验（同条件后台全量重编强对照）**：给 `Async Full Recompile` 与 `Loki (Parameterized Reuse)` 相同的通知时刻、CPU 预算、状态迁移实现与 GPU 预热资源，测 `lead_time = 0`（临时突袭）与短提前量两种场景，绘出“上下双联图（甘特图 + 累计有效训练曲线 + `Unreconfigured` 交叉 `break-even` 点）”
+  - [ ] 补齐 PyTorch 生态内强基线：有预算的 HotSPa 风格多图热缓存（未命中允许后台重编）、Hydraulis 风格 `Pinned` 固定参数布局对照（含正式 `Pinned vs Migrate` 交叉点实验）、静态最优手工 3D 与 Checkpoint-Restart；对未开源第三方系统（DynaTrain/LiveR 等）以理论带宽下界对照
+  - [ ] 在 `2 节点 × 8 卡`（8B 模型）主图与 `4 × RTX 3090`（明确标注 PCIe 无 NVLink）上补齐 3 次重复（p50/p99）、Sidecar CPU/RSS 账本及完整消融实验
+
 ### 台阶 2：模块化代码库建设、PP 底座、旧状态深挖搜索与传输协同（2027 年 1 月中旬考完试启动）
-- [ ] 建设结构清晰的模块化 **`loki/` 代码库**（拆分图追踪与模板复用、分层 3D 规划、动态峰值显存守卫、源码级交付与后台进程、聚合异步状态迁移），脱离 AutoParallel 外挂形态，并锁定“用户/调度器提供 `DeviceMesh` + 单一后台解耦规划”硬契约（详细设计见 [LOKI_DELTA_DESIGN_AND_VENUE_PLAN.md](docs/LOKI_DELTA_DESIGN_AND_VENUE_PLAN.md)）
+- [ ] 建设结构清晰的模块化 **`loki/` 代码库**（拆分图追踪与模板复用、分层 3D 规划、动态峰值显存守卫、源码级交付与后台进程、聚合异步状态迁移），脱离 AutoParallel 外挂形态，并锁定“用户/调度器提供 `DeviceMesh` + 单一后台解耦规划”硬契约（详细设计见 [LOKI_DESIGN_AND_ROADMAP.md](docs/LOKI_DESIGN_AND_ROADMAP.md)）
+- [ ] 为 `UnifiedReconfigurableGraph` 的 `factor_cache`、`block_lower_cache` 与三类微模板缓存增加固定上限 LRU 淘汰，合并 `sym_gm_template`/`persistent_gm` 冗余副本，并为 `In-place Rebind` 增加失效局部重枚举兜底，实测冷启动净内存增量与连续多形状压力 RSS
 - [ ] 依托 PyTorch 原生 `torch.distributed.pipelining` 设计并接入 **PP + 分层 3D 规划**，消除 16 卡 3D 网格（`2×4×2`）480s 组合爆炸超时，完整支持 DP/FSDP/TP/SP/PP（定位：沿用 Alpa 两级分解思想的系统完备性底座，不包装为原创算法）
 - [ ] 在 `loki_plan.py` 中落地**旧状态指导的在线差分搜索**：对偶热启动（$\lambda_{\text{old}}^*$ 与 TRW-S 边消息 `msg_old`）+ 基于 $P_{\text{old}}$ 上界的安全候选域剪枝 + Stage 2 差分邻域精修
 - [ ] 落地**数据面传输优化与带宽预算协同**：张量聚合双缓冲打包（64–128 MB 固定桶控制额外峰值显存）+ BF16 权重优先同步提交 + AdamW 优化器状态异步**部分重叠**（严格实测 NCCL 链路竞争拖慢与实际隐藏比例，用真实部分隐藏预算取代硬编码 `amortize_steps=30`）

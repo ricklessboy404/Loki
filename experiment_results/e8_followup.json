@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T11:31:08+08:00",
+    "hardware": "4x NVIDIA GeForce RTX 3090 (24 GiB, PCIe Bus-Ids 01/25/41/E1, no NVLink)",
+    "software": "Python 3.13.5, torch 2.14.1+cu126, CUDA 12.6, NCCL 2.29.3, remote AutoParallel b374f7f",
+    "workload": "Qwen3-0.6B (28 layers, Mesh=(2,2), Batch=4, seed=20261126, tokens=53000+step, 5 warmup + 20 measured)"
+  },
+  "subexp_a_dynamic_roundtrip_1024_2048_1024": {
+    "dynamic_eager_control": {
+      "status": "PASS",
+      "phases": [
+        {
+          "phase": 1,
+          "length": 1024,
+          "status": "PASS",
+          "plan_hash": "5f5905fdd1d8c0f9bd7722f2f02ecffca314fceff81b775ea97e26f7588b75e0",
+          "T_autoparallel_compile_s": 134.5915518924594,
+          "T_migrate_s": 0.0,
+          "T_event_to_commit_s": 146.73144160956144,
+          "T_commit_to_first_correct_step_s": 8.961210183799267,
+          "T_event_to_first_correct_step_s": 155.6926517933607,
+          "T_inductor_stall_s": 5.456384960561991,
+          "T_inductor_fw_stall_s": 0.8256735987961292,
+          "T_inductor_bw_stall_s": 0.538388554006815,
+          "median_step_ms": 3504.825223237276,
+          "mean_step_ms": 3505.96297159791,
+          "p90_step_ms": 3520.640507340431,
+          "p99_step_ms": 3550.714060664177,
+          "throughput_tps": 1168.6745384172618,
+          "peak_mem_gib": 9.501262664794922,
+          "start_loss": 12.125,
+          "end_loss": 12.125,
+          "graph_break": false,
+          "cache_delta": {
+            "cache_hit": false,
+            "hit_count": 0,
+            "fx_miss_count": 0,
+            "autograd_miss_count": 0,
+            "guard_miss_count": 0
+          },
+          "max_loss_error_all_steps_vs_eager": null,
+          "max_loss_error_steady_vs_eager": null
+        },
+        {
+          "phase": 2,
+          "length": 2048,
+          "status": "PASS",
+          "plan_hash": "a4b50f713ed098195fb49c65a429dfac0c8f7a7cdd3b603701fbc92d14f488ac",
+          "T_autoparallel_compile_s": 122.9256409779191,
+          "T_migrate_s": 0.144647017121315,
+          "T_event_to_commit_s": 128.61576364934444,
+          "T_commit_to_first_correct_step_s": 7.586769916117191,
+          "T_event_to_first_correct_step_s": 136.20253356546164,
+          "T_inductor_stall_s": 4.296029221266508,
+          "T_inductor_fw_stall_s": 0.17074087634682655,
+          "T_inductor_bw_stall_s": 0.15710730105638504,
+          "median_step_ms": 3290.740694850683,
+          "mean_step_ms": 3297.5225422531366,
+          "p90_step_ms": 3314.0157610177994,
+          "p99_step_ms": 3401.361793279648,
+          "throughput_tps": 2489.409151203787,
+          "peak_mem_gib": 12.225990295410156,
+          "start_loss": 12.125,
+          "end_loss": 12.0625,
+          "graph_break": false,
+          "cache_delta": {
+            "cache_hit": false,
+            "hit_count": 0,
+            "fx_miss_count": 0,
+            "autograd_miss_count": 0,
+            "guard_miss_count": 0
+          },
+          "max_loss_error_all_steps_vs_eager": null,
+          "max_loss_error_steady_vs_eager": null
+        },
+        {
+          "phase": 3,
+          "length": 1024,
+          "status": "PASS",
+          "plan_hash": "5f5905fdd1d8c0f9bd7722f2f02ecffca314fceff81b775ea97e26f7588b75e0",
+          "T_autoparallel_compile_s": 123.65354969352484,
+          "T_migrate_s": 0.12019054591655731,
+          "T_event_to_commit_s": 128.65942607074976,
+          "T_commit_to_first_correct_step_s": 3.663549207150936,
+          "T_event_to_first_correct_step_s": 132.3229752779007,
+          "T_inductor_stall_s": 0.3378135822713375,
+          "T_inductor_fw_stall_s": 0.2554009445011616,
+          "T_inductor_bw_stall_s": 0.05817534774541855,
+          "median_step_ms": 3325.7356248795986,
+          "mean_step_ms": 3330.9457164257765,
+          "p90_step_ms": 3389.3724232912064,
+          "p99_step_ms": 3392.228849232197,
+          "throughput_tps": 1231.6072177710419,
+          "peak_mem_gib": 10.07421875,
+          "start_loss": 12.125,
+          "end_loss": 12.0625,
+          "graph_break": false,
+          "cache_delta": {
+            "cache_hit": false,
+            "hit_count": 0,
+            "fx_miss_count": 0,
+            "autograd_miss_count": 0,
+            "guard_miss_count": 0
+          },
+          "max_loss_error_all_steps_vs_eager": null,
+          "max_loss_error_steady_vs_eager": null
+        }
+      ],
+      "raw_json": "experiment_results/e8_followup_raw/e8_followup_dynamic_eager.json",
+      "raw_log": "experiment_results/e8_followup_raw/e8_followup_dynamic_eager.log"
+    },
+    "dynamic_compiled_overlap_on_autofix_true": {
+      "status": "FAIL_NCCL_DEADLOCK_SIGABRT",
+      "autofix_setting": "torch._inductor.config.aten_distributed_optimizations.overlap_scheduling_autofix_cycles = True",
+      "observation": "Autofix downgraded the 3 cyclic dependency errors at L=1024 to warnings on all 4 ranks (clone_647/767/887 vs wait_tensor_*), unblocking Inductor compilation, but ranks emitted mismatched NCCL collectives at SeqNum=1400 (Rank 0 _ALLGATHER_BASE 2.10M elements vs Rank 1 COALESCED 8192 elements), triggering a 600,000 ms NCCL watchdog timeout SIGABRT on Phase 1 step 0.",
+      "raw_log": "experiment_results/e8_followup_raw/e8_followup_dynamic_compiled.log"
+    },
+    "dynamic_compiled_overlap_off_ablation": {
+      "status": "PASS",
+      "overlap_scheduling": false,
+      "phase3_cache_hit": true,
+      "phase3_cache_evidence": {
+        "cache_hit": true,
+        "hit_count": 2,
+        "fx_miss_count": 0,
+        "autograd_miss_count": 0,
+        "guard_miss_count": 0
+      },
+      "stall_reduction_pct_phase3_vs_phase1": 61.5222795806461,
+      "phases": [
+        {
+          "phase": 1,
+          "length": 1024,
+          "status": "PASS",
+          "plan_hash": "5f5905fdd1d8c0f9bd7722f2f02ecffca314fceff81b775ea97e26f7588b75e0",
+          "T_autoparallel_compile_s": 128.79998692125082,
+          "T_migrate_s": 0.0,
+          "T_event_to_commit_s": 141.01499543339014,
+          "T_commit_to_first_correct_step_s": 160.42652658373117,
+          "T_event_to_first_correct_step_s": 301.4415220171213,
+          "T_inductor_stall_s": 157.41064770519733,
+          "T_inductor_fw_stall_s": 90.42986791208386,
+          "T_inductor_bw_stall_s": 62.70267452299595,
+          "median_step_ms": 3015.87887853384,
+          "mean_step_ms": 3005.54166957736,
+          "p90_step_ms": 3037.054255604744,
+          "p99_step_ms": 3070.3252851963043,
+          "throughput_tps": 1358.1447282761094,
+          "peak_mem_gib": 7.982100963592529,
+          "start_loss": 12.125,
+          "end_loss": 12.125,
+          "graph_break": false,
+          "cache_delta": {
+            "cache_hit": false,
+            "hit_count": 0,
+            "fx_miss_count": 2,
+            "autograd_miss_count": 0,
+            "guard_miss_count": 0
+          },
+          "max_loss_error_all_steps_vs_eager": 0.0,
+          "max_loss_error_steady_vs_eager": 0.0
+        },
+        {
+          "phase": 2,
+          "length": 2048,
+          "status": "PASS",
+          "plan_hash": "a4b50f713ed098195fb49c65a429dfac0c8f7a7cdd3b603701fbc92d14f488ac",
+          "T_autoparallel_compile_s": 138.26089569926262,
+          "T_migrate_s": 0.15211759507656097,
+          "T_event_to_commit_s": 144.55066940188408,
+          "T_commit_to_first_correct_step_s": 132.6479535624385,
+          "T_event_to_first_correct_step_s": 277.19862296432257,
+          "T_inductor_stall_s": 129.37678074464202,
+          "T_inductor_fw_stall_s": 75.55259492993355,
+          "T_inductor_bw_stall_s": 49.92020609602332,
+          "median_step_ms": 3271.1728177964687,
+          "mean_step_ms": 3271.882166340947,
+          "p90_step_ms": 3346.6989398002625,
+          "p99_step_ms": 3375.1758113503456,
+          "throughput_tps": 2504.3005846197707,
+          "peak_mem_gib": 10.55199909210205,
+          "start_loss": 12.125,
+          "end_loss": 12.0625,
+          "graph_break": false,
+          "cache_delta": {
+            "cache_hit": false,
+            "hit_count": 0,
+            "fx_miss_count": 2,
+            "autograd_miss_count": 0,
+            "guard_miss_count": 0
+          },
+          "max_loss_error_all_steps_vs_eager": 0.0625,
+          "max_loss_error_steady_vs_eager": 0.0625
+        },
+        {
+          "phase": 3,
+          "length": 1024,
+          "status": "PASS",
+          "plan_hash": "5f5905fdd1d8c0f9bd7722f2f02ecffca314fceff81b775ea97e26f7588b75e0",
+          "T_autoparallel_compile_s": 135.5356586575508,
+          "T_migrate_s": 0.11846382915973663,
+          "T_event_to_commit_s": 142.83455829322338,
+          "T_commit_to_first_correct_step_s": 63.54381136596203,
+          "T_event_to_first_correct_step_s": 206.3783696591854,
+          "T_inductor_stall_s": 60.568028934299946,
+          "T_inductor_fw_stall_s": 58.07225430756807,
+          "T_inductor_bw_stall_s": 2.419022772461176,
+          "median_step_ms": 2975.7824316620827,
+          "mean_step_ms": 2956.3556980341673,
+          "p90_step_ms": 3036.7534831166267,
+          "p99_step_ms": 3088.923081755638,
+          "throughput_tps": 1376.4447146467744,
+          "peak_mem_gib": 8.544830799102783,
+          "start_loss": 12.125,
+          "end_loss": 12.0625,
+          "graph_break": false,
+          "cache_delta": {
+            "cache_hit": true,
+            "hit_count": 2,
+            "fx_miss_count": 0,
+            "autograd_miss_count": 0,
+            "guard_miss_count": 0
+          },
+          "max_loss_error_all_steps_vs_eager": 0.0,
+          "max_loss_error_steady_vs_eager": 0.0
+        }
+      ],
+      "raw_json": "experiment_results/e8_followup_raw/e8_followup_dynamic_compiled_no_overlap.json",
+      "raw_log": "experiment_results/e8_followup_raw/e8_followup_dynamic_compiled_no_overlap.log.gz"
+    }
+  },
+  "subexp_b_s4096_diagnostic": {
+    "auto_h025": {
+      "tag": "auto_h025",
+      "status": "OOM",
+      "ac_stage_size_in_GiB": "auto",
+      "mem_low": 0.0,
+      "mem_high": 0.25,
+      "autofix_config": {
+        "aten_distributed_optimizations.overlap_scheduling_autofix_cycles": true,
+        "overlap_scheduling_autofix_cycles": "NOT_TOPLEVEL_IN_THIS_TORCH"
+      },
+      "plan_hash": "a413c3039c3144b4dd465d7bd0d56e39002e8ed5c19d2849c9a7a84944a625ef",
+      "T_autoparallel_compile_s": 116.03295094519854,
+      "oom_line": [
+        "    buf3565 = torch.ops._dtensor.shard_dim_alltoall.default(buf3564, 0, 1, 'ad56679d2c95f00a464e146ac76c2deb475d8262')",
+        "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 2.54 GiB is free. Process 2811679 has 21.15 GiB memory in use. Of the allocated memory 20.32 GiB is allocated by PyTorch, and 332.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      ],
+      "raw_json": "experiment_results/e8_followup_raw/e8_followup_s4096_diag_auto_h025.json"
+    },
+    "ac05_l025_h025": {
+      "tag": "ac05_l025_h025",
+      "status": "OOM",
+      "ac_stage_size_in_GiB": "0.5",
+      "mem_low": 0.25,
+      "mem_high": 0.25,
+      "autofix_config": {
+        "aten_distributed_optimizations.overlap_scheduling_autofix_cycles": true,
+        "overlap_scheduling_autofix_cycles": "NOT_TOPLEVEL_IN_THIS_TORCH"
+      },
+      "plan_hash": "a413c3039c3144b4dd465d7bd0d56e39002e8ed5c19d2849c9a7a84944a625ef",
+      "T_autoparallel_compile_s": 117.46362690627575,
+      "oom_line": [
+        "    buf3565 = torch.ops._dtensor.shard_dim_alltoall.default(buf3564, 0, 1, 'ad56679d2c95f00a464e146ac76c2deb475d8262')",
+        "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 2.54 GiB is free. Process 2820592 has 21.15 GiB memory in use. Of the allocated memory 20.32 GiB is allocated by PyTorch, and 331.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      ],
+      "raw_json": "experiment_results/e8_followup_raw/e8_followup_s4096_diag_ac05_l025_h025.json"
+    },
+    "conclusion": "OOM persists identically across both configurations (20.32 GiB allocated, 2.54 GiB free, failing to allocate 4.64 GiB FP32 logits output of _dtensor.shard_dim_alltoall). high=0.25 is already the tightest feasible parameter sharding on 4 GPUs (low=0.25 produces the identical plan_hash), and ac_stage_size_in_GiB=0.5 does not split the FP32 output-head logits tensor."
+  }
+}

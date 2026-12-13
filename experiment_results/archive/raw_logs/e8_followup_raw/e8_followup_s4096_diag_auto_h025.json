@@ -1,0 +1,40 @@
+{
+  "case": "s4096_diag",
+  "tag": "auto_h025",
+  "status": "OOM",
+  "started_at": "2026-12-10T10:59:04.171+08:00",
+  "cache_dir": "/tmp/loki_e8_followup_s4096_auto",
+  "torch_version": "2.14.1+cu126",
+  "cuda_version": "12.6",
+  "autofix_config": {
+    "aten_distributed_optimizations.overlap_scheduling_autofix_cycles": true,
+    "overlap_scheduling_autofix_cycles": "NOT_TOPLEVEL_IN_THIS_TORCH"
+  },
+  "ac_stage_size_in_GiB": "auto",
+  "mem_low": 0.0,
+  "mem_high": 0.25,
+  "plan_hash": "a413c3039c3144b4dd465d7bd0d56e39002e8ed5c19d2849c9a7a84944a625ef",
+  "pred_total_ms": 1459.2196220441288,
+  "pred_compute_ms": 748.8845885789407,
+  "pred_comm_ms": 709.5560334651881,
+  "pred_transition_ms": 0.779,
+  "T_autoparallel_compile_s": 116.03295094519854,
+  "cache_before": {
+    "counters": {
+      "unimplemented": {},
+      "stats": {
+        "calls_captured": 2481,
+        "unique_graphs": 1
+      },
+      "inductor": {
+        "pattern_matcher_count": 593,
+        "pattern_matcher_nodes": 594
+      }
+    },
+    "disk_bytes": 0
+  },
+  "error_message": "Traceback (most recent call last):\n  File \"/root/sj-tmp/sepia-20261129/exp_e8_followup.py\", line 329, in main\n    _run_s4096_diag(cfg, grid, data, a.ac_stage, a.mem_low, a.mem_high, warmup=a.warmup, count=a.count)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/sepia-20261129/exp_e8_followup.py\", line 292, in _run_s4096_diag\n    mres = _measure_phase(fn, opt, cfg, grid, 4, 4096, warmup=warmup, count=count, start=0)\n  File \"/root/sj-tmp/sepia-20261129/exp_e8_followup.py\", line 98, in _measure_phase\n    res = measure(pm, opt, cfg, grid, batch, length, warmup=warmup, count=count, start=start, require_cache_hit=False)\n  File \"/root/sj-tmp/sepia-20261129/stage1_common.py\", line 159, in measure\n    row=step(pm,opt,cfg,grid,batch,length,start+i);rows.append(row)\n  File \"/root/sj-tmp/sepia-20261129/stage1_common.py\", line 151, in step\n    loss=pm(x);torch.cuda.synchronize();f=time.perf_counter()\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py\", line 563, in __call__\n    return super().__call__(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py\", line 1261, in compile_wrapper\n    result = fn(*args, **kwargs)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/root/sj-tmp/sepia-20261129/upstream/autoparallel/api.py\", line 770, in forward\n    def forward(self, *args, **kwargs):\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py\", line 1548, in _fn\n    return fn(*args, **kwargs)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py\", line 1289, in forward\n    return compiled_fn(full_args)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 1189, in runtime_wrapper\n    result = _codegen_runtime_wrapper(\n        _inner_compiled_fn,\n    ...<2 lines>...\n        args,\n    )\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)\", line 11, in _runtime_wrapper\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py\", line 118, in g\n    return f(*args)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 3521, in forward\n    return CompiledFunction._fwd_fn(\n           ~~~~~~~~~~~~~~~~~~~~~~~~^\n        ctx,\n        ^^^^\n    ...<4 lines>...\n        CompiledFunction.compiled_fw,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)\", line 2, in _compiled_forward\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(subclass_wrapper)\", line 1250, in inner_fn\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_inductor/output_code.py\", line 828, in __call__\n    return self.current_callable(inputs)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/tmp/loki_e8_followup_s4096_auto/wr/cwrfvr22ttogc5howkma5hbj4epqqqzkabw5qn37tc56mmhanvrz.py\", line 10739, in call\n    buf3565 = torch.ops._dtensor.shard_dim_alltoall.default(buf3564, 0, 1, 'ad56679d2c95f00a464e146ac76c2deb475d8262')\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py\", line 916, in __call__\n    return self._op(*args, **kwargs)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py\", line 147, in autograd_impl\n    result = redispatch_no_grad(keyset, args, keyword_only_args)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_library/autograd.py\", line 43, in redispatch_no_grad\n    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py\", line 926, in redispatch\n    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_compile.py\", line 54, in inner\n    return disable_fn(*args, **kwargs)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py\", line 1548, in _fn\n    return fn(*args, **kwargs)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 477, in __torch_dispatch__\n    res = func(*args, **kwargs)\n  File \"/root/sj-tmp/ap-length/env126/lib/python3.13/site-packages/torch/_ops.py\", line 916, in __call__\n    return self._op(*args, **kwargs)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.69 GiB of which 2.54 GiB is free. Process 2811679 has 21.15 GiB memory in use. Of the allocated memory 20.32 GiB is allocated by PyTorch, and 332.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+  "partial_steps": null,
+  "numerical_status": null,
+  "finished_at": "2026-12-10T11:02:59.535+08:00"
+}
