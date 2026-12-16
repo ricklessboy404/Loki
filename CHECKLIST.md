@@ -31,23 +31,24 @@
   - [ ] 升级第二支柱为**“锁 vs 搬（Pin vs Migrate）+ 切或不切（Switch-or-Skip）”的在线决策问题**：以 `break-even` 公式与状态首次使用期限（deadline）+ 链路竞争预算约束为核心，验证加入真实预算后是否真正改变规划选策并提升窗口 Goodput；修正安全剪枝条件为“候选全局代价下界 > 同目标可行全局上界”
   - [ ] 补齐 2024–2026 相关工作谱系（Tenplex、DynaTrain、LiveR、TrainMover、Hydraulis、ParaDySe、HotSPa、ElasWave、FlexTrain、PartIR、TOAST、ETC、NCCL M2N 等），修正 §1.2 绝对化表述，并对 HotSPa 严格按公开摘要级事实或补全文后描述
 - **主实验与强基线补齐（3 项）**：
-  - [ ] **核心主图实验（同条件后台全量重编强对照）**：给 `Async Full Recompile` 与 `Loki (Parameterized Reuse)` 相同的通知时刻、CPU 预算、状态迁移实现与 GPU 预热资源，测 `lead_time = 0`（临时突袭）与短提前量两种场景，绘出“上下双联图（甘特图 + 累计有效训练曲线 + `Unreconfigured` 交叉 `break-even` 点）”
+  - [x] ~~在 `4 × RTX 3090` 上完成统一包 `loki/` 集成、强基线 `Async Full Recompile`（全轨迹后台提速 `2.49×–3.81×`，`S=4096` 稳态吞吐高 `4.05×`）与 `1D FSDP2`（`S=1024/4096/8192` 吞吐领先且支持 `Batch=2 < 4`；同时如实记录 `1D FSDP2` 显存更低且 `S=2048` 更快、`Loki Unified` 在 `4096→2048` 回切出现 `4.08 s/step` 退化）~~（2026-12-14；`8B 2×8`、`Pinned vs Migrate` 与动态编译仍待后续补测）
+- [ ] **核心主图实验（同条件后台全量重编强对照）**：给 `Async Full Recompile` 与 `Loki (Parameterized Reuse)` 相同的通知时刻、CPU 预算、状态迁移实现与 GPU 预热资源，测 `lead_time = 0`（临时突袭）与短提前量两种场景，绘出“上下双联图（甘特图 + 累计有效训练曲线 + `Unreconfigured` 交叉 `break-even` 点）”
   - [ ] 补齐 PyTorch 生态内强基线：有预算的 HotSPa 风格多图热缓存（未命中允许后台重编）、Hydraulis 风格 `Pinned` 固定参数布局对照（含正式 `Pinned vs Migrate` 交叉点实验）、静态最优手工 3D 与 Checkpoint-Restart；对未开源第三方系统（DynaTrain/LiveR 等）以理论带宽下界对照
   - [ ] 在 `2 节点 × 8 卡`（8B 模型）主图与 `4 × RTX 3090`（明确标注 PCIe 无 NVLink）上补齐 3 次重复（p50/p99）、Sidecar CPU/RSS 账本及完整消融实验
 
 ### 台阶 2：模块化代码库建设、PP 底座、旧状态深挖搜索与传输协同（2027 年 1 月中旬考完试启动）
 - [ ] 建设结构清晰的模块化 **`loki/` 代码库**（拆分图追踪与模板复用、分层 3D 规划、动态峰值显存守卫、源码级交付与后台进程、聚合异步状态迁移），脱离 AutoParallel 外挂形态，并锁定“用户/调度器提供 `DeviceMesh` + 单一后台解耦规划”硬契约（详细设计见 [LOKI_DESIGN_AND_ROADMAP.md](docs/LOKI_DESIGN_AND_ROADMAP.md)）
-- [ ] 为 `UnifiedReconfigurableGraph` 的 `factor_cache`、`block_lower_cache` 与三类微模板缓存增加固定上限 LRU 淘汰，合并 `sym_gm_template`/`persistent_gm` 冗余副本，并为 `In-place Rebind` 增加失效局部重枚举兜底，实测冷启动净内存增量与连续多形状压力 RSS
+- [x] ~~为 `UnifiedReconfigurableGraph` 的 `factor_cache`、`block_lower_cache` 与三类微模板缓存增加固定上限 LRU 淘汰（`16 / 512 / 1024`），并纳入 `_memory_constraint` 与 `_even_shard_guard` 缓存键~~（2026-12-14；副本合并与回退重枚举仍待进一步清理）
 - [ ] 依托 PyTorch 原生 `torch.distributed.pipelining` 设计并接入 **PP + 分层 3D 规划**，消除 16 卡 3D 网格（`2×4×2`）480s 组合爆炸超时，完整支持 DP/FSDP/TP/SP/PP（定位：沿用 Alpa 两级分解思想的系统完备性底座，不包装为原创算法）
 - [ ] 在 `loki_plan.py` 中落地**旧状态指导的在线差分搜索**：对偶热启动（$\lambda_{\text{old}}^*$ 与 TRW-S 边消息 `msg_old`）+ 基于 $P_{\text{old}}$ 上界的安全候选域剪枝 + Stage 2 差分邻域精修
 - [ ] 落地**数据面传输优化与带宽预算协同**：张量聚合双缓冲打包（64–128 MB 固定桶控制额外峰值显存）+ BF16 权重优先同步提交 + AdamW 优化器状态异步**部分重叠**（严格实测 NCCL 链路竞争拖慢与实际隐藏比例，用真实部分隐藏预算取代硬编码 `amortize_steps=30`）
-- [ ] 补齐**动态峰值显存守卫 + 显存感知激活重计算**，从机制上消除类似 `S=4096` 的假性显存溢出（定位：工程底座，不包装为论文核心创新点）
+- [x] ~~补齐**动态峰值显存守卫 + 显存感知激活重计算**（`TrainingLossMemorySafe`: layer AC + 8 分块交叉熵），在 `4 × RTX 3090` 跑通 `S=4096` 与 `S=8192` 动态切换（定位：工程底座，不包装为论文核心创新点）~~（2026-12-14）
 - [ ] 在 `4 × RTX 3090` 上跑通含 PP 的端到端动态切换（如 `PP=1 ↔ PP=2`）与数值一致性校验
 
 ### 台阶 3：核心对比实验补强、多卡扩展验证与 4/20 检查点
 - [ ] 在下一次集中开机时，顺带补测两项编译遗留验证：开启官方循环依赖自动修复开关测完同进程动态编译回切（`1024 → 2048 → 1024`），以及在显存感知重计算下跑通 `S=4096`（及探索 `S=8192`）防 OOM 动态切换
 - [ ] 实测开启优化器异步重叠后的真实**NCCL 链路竞争开销**（首步前反向拖慢率）与**部分隐藏比例**，验证部分隐藏预算模型相对固定 `amortize_steps=30` 的收益
-- [ ] 在受限条件下补测 8B 表达力边界（如 `Batch < 卡数` 或显存受限逼出 2D/3D 并行，避免宽松环境下纯 FSDP 打平的质疑）
+- [x] ~~在受限条件下验证 `Batch < 卡数`（`Batch=2 < 4`）与长序列 `S=4096/8192` 边界（`2026-12-14`）：通过 `small_batch_guard.py` 修复 `2046 vs 2044` 崩溃并跑通 `Batch=2` 双向切换（`1D FSDP2` 在此场景 `INFEASIBLE`）；在 `selective AC + 8 分块交叉熵` 下一次跑通 `S=4096`（`12.80 GiB`、`11,636.6 tokens/s`）与 `S=8192`（`21.06 GiB`、`15,013.2 tokens/s`）~~（2026-12-14；8B 多机边界仍待后续租卡补测）
 - [ ] 跑一组贴近真实场景的**动态轨迹长跑对比**（Loki vs 原生重配 / 静态最优手工并行 / HotSPa 风格多图预编译 / Checkpoint-Restart），测端到端有效吞吐（Goodput），并视需要评估“先 `0.74 s` 源码级交付切入 + 稳跑后渐进编译热替换”两阶段策略
 - [ ] 投稿前短期按小时租云端 **8 卡 / 双机 16 卡**补测 8B 真机主图与跨卡切换，配合纯 CPU **32/64 卡**编译规划扩展曲线，正面解决 Scaling 审稿质疑
 - [ ] （可选）排查并缓解 `2048 → 1024` 长切短切换后的首步 `4.33 s` 预热毛刺

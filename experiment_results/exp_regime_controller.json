@@ -1,0 +1,305 @@
+{
+  "fit_report": {
+    "B4_S1024": {
+      "num_feasible_eval": 20,
+      "all_mape_pct": 0.1184,
+      "all_max_err_pct": 0.4447,
+      "unseen_mape_pct": 0.094,
+      "unseen_max_err_pct": 0.2904
+    },
+    "B4_S2304": {
+      "num_feasible_eval": 20,
+      "all_mape_pct": 0.1354,
+      "all_max_err_pct": 0.3432,
+      "unseen_mape_pct": 0.1224,
+      "unseen_max_err_pct": 0.3252
+    },
+    "B2_S1280": {
+      "num_feasible_eval": 31,
+      "all_mape_pct": 0.8427,
+      "all_max_err_pct": 4.7446,
+      "unseen_mape_pct": 1.0047,
+      "unseen_max_err_pct": 4.7446
+    }
+  },
+  "trajectories": {
+    "steady_horizon_50": {
+      "action_counts": {
+        "STAY": 6,
+        "SWITCH_CACHED": 4,
+        "COMPILE_NEW": 0,
+        "STAY_AND_BG_COMPILE": 3
+      },
+      "mean_eval_ms": 0.0193,
+      "max_eval_ms": 0.0326,
+      "mean_regret_pct": 0.618,
+      "max_regret_pct": 4.534,
+      "events": [
+        {
+          "step": 0,
+          "shape": "B4_S1024",
+          "action": "INIT",
+          "regime": "regime_short",
+          "eval_ms": 0.0,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 1,
+          "shape": "B4_S1280",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_short",
+          "eval_ms": 0.0122,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 2,
+          "shape": "B4_S1536",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_short",
+          "eval_ms": 0.0066,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 3,
+          "shape": "B4_S1792",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_short",
+          "eval_ms": 0.0042,
+          "regret_pct": 0.073
+        },
+        {
+          "step": 4,
+          "shape": "B4_S2048",
+          "action": "STAY_AND_BG_COMPILE",
+          "reason": "outside_calibrated_range_bg_probe",
+          "regime": "regime_short",
+          "eval_ms": 0.0111,
+          "regret_pct": 0.093
+        },
+        {
+          "step": 5,
+          "shape": "B4_S4096",
+          "action": "STAY_AND_BG_COMPILE",
+          "reason": "outside_calibrated_range_bg_probe",
+          "regime": "regime_long",
+          "eval_ms": 0.0073,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 6,
+          "shape": "B4_S3072",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_long",
+          "eval_ms": 0.0326,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 7,
+          "shape": "B4_S6144",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_long",
+          "eval_ms": 0.0273,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 8,
+          "shape": "B4_S8192",
+          "action": "STAY_AND_BG_COMPILE",
+          "reason": "outside_calibrated_range_bg_probe",
+          "regime": "regime_long",
+          "eval_ms": 0.0257,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 9,
+          "shape": "B4_S2048",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_long",
+          "eval_ms": 0.0248,
+          "regret_pct": 3.332
+        },
+        {
+          "step": 10,
+          "shape": "B4_S1280",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_15.51%",
+          "regime": "regime_short",
+          "eval_ms": 0.0258,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 11,
+          "shape": "B4_S4608",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_17.12%",
+          "regime": "regime_long",
+          "eval_ms": 0.0249,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 12,
+          "shape": "B4_S512",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_34.28%",
+          "regime": "regime_short",
+          "eval_ms": 0.0243,
+          "regret_pct": 4.534
+        },
+        {
+          "step": 13,
+          "shape": "B4_S3584",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_11.85%",
+          "regime": "regime_long",
+          "eval_ms": 0.0241,
+          "regret_pct": 0.0
+        }
+      ]
+    },
+    "short_burst_5": {
+      "action_counts": {
+        "STAY": 6,
+        "SWITCH_CACHED": 4,
+        "COMPILE_NEW": 0,
+        "STAY_AND_BG_COMPILE": 3
+      },
+      "mean_eval_ms": 0.0167,
+      "max_eval_ms": 0.026,
+      "mean_regret_pct": 0.618,
+      "max_regret_pct": 4.534,
+      "events": [
+        {
+          "step": 0,
+          "shape": "B4_S1024",
+          "action": "INIT",
+          "regime": "regime_short",
+          "eval_ms": 0.0,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 1,
+          "shape": "B4_S1280",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_short",
+          "eval_ms": 0.0059,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 2,
+          "shape": "B4_S1536",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_short",
+          "eval_ms": 0.0037,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 3,
+          "shape": "B4_S1792",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_short",
+          "eval_ms": 0.0029,
+          "regret_pct": 0.073
+        },
+        {
+          "step": 4,
+          "shape": "B4_S2048",
+          "action": "STAY_AND_BG_COMPILE",
+          "reason": "outside_calibrated_range_bg_probe",
+          "regime": "regime_short",
+          "eval_ms": 0.003,
+          "regret_pct": 0.093
+        },
+        {
+          "step": 5,
+          "shape": "B4_S4096",
+          "action": "STAY_AND_BG_COMPILE",
+          "reason": "outside_calibrated_range_bg_probe",
+          "regime": "regime_long",
+          "eval_ms": 0.0029,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 6,
+          "shape": "B4_S3072",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_long",
+          "eval_ms": 0.026,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 7,
+          "shape": "B4_S6144",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_long",
+          "eval_ms": 0.0255,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 8,
+          "shape": "B4_S8192",
+          "action": "STAY_AND_BG_COMPILE",
+          "reason": "outside_calibrated_range_bg_probe",
+          "regime": "regime_long",
+          "eval_ms": 0.0246,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 9,
+          "shape": "B4_S2048",
+          "action": "STAY",
+          "reason": "within_active_regime",
+          "regime": "regime_long",
+          "eval_ms": 0.0246,
+          "regret_pct": 3.332
+        },
+        {
+          "step": 10,
+          "shape": "B4_S1280",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_2.65%",
+          "regime": "regime_short",
+          "eval_ms": 0.0251,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 11,
+          "shape": "B4_S4608",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_11.43%",
+          "regime": "regime_long",
+          "eval_ms": 0.0246,
+          "regret_pct": 0.0
+        },
+        {
+          "step": 12,
+          "shape": "B4_S512",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_18.97%",
+          "regime": "regime_short",
+          "eval_ms": 0.0247,
+          "regret_pct": 4.534
+        },
+        {
+          "step": 13,
+          "shape": "B4_S3584",
+          "action": "SWITCH_CACHED",
+          "reason": "cached_faster_by_4.68%",
+          "regime": "regime_long",
+          "eval_ms": 0.0238,
+          "regret_pct": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -23,6 +23,52 @@
 
 ## 按时间线研究记录
 
+### 2026-12-16｜主线收束为“分段符号化多域自动并行”与本地 0 云成本可行性验证
+
+- **背景与决策**：审视前期工作与 PyTorch 官方 `Reducing Compile Time`（`dynamic=True`、Regional / Hierarchical Compilation）文档边界后，明确不再将“单图内层间折叠 / FX 编译提速补丁”作为核心创新，而是将 PyTorch 的 `dynamic=True` 与区域编译作为单个挡位内部的执行底座，把整篇论文与系统统一收束为**分段符号化多域自动并行（Piecewise-Symbolic Multi-Regime Auto-Parallelism）**三大闭环模块：① 毫秒级符号代价与可行域判定；② 挡位归并 + 迁移感知三档在线决策（`Stay` / `Switch-Cached` / `Compile-New`）；③ 多挡位热切换与后台解耦运行时。
+- **验证 1：小步长 `(Batch, SeqLen)` 策略域分布与交叉代价矩阵（[exp_regime_sweep.py](file:///e:/Auto%20Parallel%20Gemini/loki/exp_regime_sweep.py)，[exp_regime_sweep.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/exp_regime_sweep.json)）**：
+  - **测试口径**：本地 8 线程 CPU（`FakeStore` 模拟 `2×2` 网格，`rtx3090_calibrated` 代价表），`Qwen3-0.6B`（`selective AC + 8 chunks`，`mem_high=0.25`，`even_shard_guard=True`），关闭热启动与迁移惩罚（`old_assign=None, amortize_steps=0`），细粒度扫 `Batch=4`（`512..4096` 步长 `256`，再至 `8192` 共 20 点）及 `Batch=2`（`512..4096` 共 11 点），共 31 个点并计算 `14×31` 交叉代换矩阵。
+  - **核心实测结果**：
+    - `Batch=4` 跨 16 倍序列长度仅聚出 **2 个主力大挡位**（`B4_S1024` 覆盖 `768..2048` 步长代价差距 `-1.97%～+0.09%`；`B4_S2304` 以 **`0.00%`** 差距全覆盖 `2304..8192` 共 13 个点）及 `B4_S512` 极短边界点；
+    - 全部 **31 个点（`Batch=4` + `Batch=2`）**：仅用 **3 个挡位**（`B2_S1280`, `B4_S2304`, `B2_S512`）即可全覆盖（最大单步代价差距 `4.238%`，平均 `0.272%`）；用 **4 个挡位**（加 `B2_S1024`）可将最大差距压至 **`0.466%`**（平均 `-0.035%`）；
+    - **反证单挡位（`dynamic=True` 不换挡）不可行**：锁死 `B4_S1024` 硬跑 `4096/8192` 单步代价恶化 `+18.35% / +32.53%`，锁死 `B4_S2304` 跑回 `1024/512` 恶化 `+29.17% / +63.13%`，所有 `Batch=4` 方案在 `Batch=2` 全部 **`INFEASIBLE`**；同时 `B2_S1280` 可向下兼容 `B4_S768..B4_S2048`（差距 `-1.94%～+0.47%`）。
+- **验证 2：单挡位内 `dynamic=True` 0 编译跨形状复用与 28 层 `2×2` 符号降图（[exp_dynamic_regime_reuse.py](file:///e:/Auto%20Parallel%20Gemini/loki/exp_dynamic_regime_reuse.py)）**：
+  - **Part A（本地 `RTX 3060 6 GiB` 真 GPU，2 层 `Qwen3`，`Mesh=(1,)`）**：在 `(4, 512)` 构建 1 次动态并行图（`23.90 s`），不重编译直接喂 `(4, 384)`、`(4, 512)`、`(4, 768)`、`(4, 1024)`、`(2, 512)` 跑前反向，**全部 0 编译通过**，Loss 均 `12.125000`（相对各形状独立静态编译误差 **`0.00e+00`**，梯度范数相对差 `4.80e-04～1.59e-02`）。接上 `torch.compile(backend="eager", dynamic=True)`（注：Windows 无 Triton，测前端 Dynamo 重编译；Inductor 后端待 Linux 4×3090 补测），首步 `(4, 384)` 编译 1 个 frame 后，连续切换至其余 4 个形状新增 frame 均为 **`0`**。
+  - **Part B（`FakeStore 2×2` 网格，完整 28 层 `Qwen3-0.6B`，`Batch=4, S=4096`）**：定位并绕过上游 `AutoParallel(dynamic=True)` 3 处导致序列长度退化为常数的缺陷（`_match_forward_linear` `numel()==0`、`_dynamo_graph_capture_for_export` 缺失 `dynamic_shapes`、`_localize_shape_arg` 覆盖 `-1` 且未按网格尺寸缩放展平符号），最终成功降出 28 层多卡并行图（`opt=85.75 s, apply=39.08 s`）：`parallel_gm_has_literal_4096 = false`、`parallel_gm_has_sym_size = true`，输入占位符局部形状保持为 `["2", "s40"]`。
+
+---
+
+### 2026-12-14｜Loki Unified 收编集成、`Batch=2 < 4` 均匀分片守卫、`S=4096/8192` 长序列跑通与同条件强基线真机对比（算家云 4 × RTX 3090）
+
+- **实验背景与公平对比口径**：
+  - **硬件与实例**：算家云 `iyhnfl4t`（`4 × NVIDIA RTX 3090 24 GiB`，按量计费），通过算家云 Web 控制台监控上线并启动实验；全部实验完成后已通过控制台强制刷新关机确认 **`已关机 / 已暂停计费`（`运行中: 0`）**，总计费时长约 `2h 28m`（`02:23:53` → `04:52:04`）。
+  - **软件与基准模型**：Python `3.13.5`，PyTorch `2.14.1+cu126`（远端 `/root/sj-tmp/ap-length/env126/bin/python`），upstream AutoParallel pin `d10ad59`，模型为 `Qwen3-0.6B`（28 层，`bfloat16` 参数 + `float32` 归约 + `AdamW(lr=1e-4, foreach=True)`，`mem_high=0.25`）。
+  - **严格公平控制**：`Loki Unified` 与 `Async Full Recompile` 共用相同的 CPU 隔离 4 核 Sidecar 架构（`os.nice(10)` + `sched_setaffinity`）、相同的固定 `mem_high=0.25`（`--pin-mem-high`）、相同的均匀分片守卫（`even_shard_guard=True`）及相同的 `TrainingLossMemorySafe`（`selective` 激活检查点 + `8` 分块交叉熵）；`1D FSDP2`（`Mesh=(4,)`）同样使用完全相同的 `TrainingLossMemorySafe` 与 `AdamW`。**注**：`codex_run`（`gpt-6.3-astra` 与 `gpt-5.3-codex`）在当前 ChatGPT 账号下返回 `not supported when using Codex with a ChatGPT account`，未调用 Codex。
+- **Phase 1：统一可运行 `loki/` 模块化包与冷热全链路验证**：
+  - 构建统一包 [loki/](file:///e:/Auto%20Parallel%20Gemini/loki/__init__.py)（`trace.py`、`plan.py`、`apply_utils.py`、`reconfig_graph.py`、`unified_graph.py`、`handoff.py`、`migrate.py`、`sidecar.py`、`models.py`、`small_batch_guard.py`、`exp_unified_gpu_e2e.py`、`exp_fsdp1d_baseline.py`）。修复 `loki/unified_graph.py` 中 `_VIEW_OPS` 在 `d10ad59` `dynamic=True` 下走 `_localize_shape_arg`，并在 `topo_key` / `fkey` 纳入 `_memory_constraint` 与 `_even_shard_guard` 及 LRU 缓存上限。
+  - 标准模型 `Batch=4`、`1024 → 2048 → 1024`（[unified_gpu_e2e.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/unified_gpu_e2e.json)）：
+    - `Loki Unified`：冷启动 `81.75 s`，`1024 → 2048` 后台 `32.54 s`（`trace 1.77 + plan 18.07 + apply 12.59`）、提交停顿 `0.622 s`、前台拖慢 `-0.049%`、吞吐 `5,408.8 tokens/s`、峰值显存 `12.72 GiB`；`2048 → 1024` 后台 `47.76 s`（未锁 `--pin-mem-high` 导致预算切至 `1.0`）、提交 `1.092 s`、拖慢 `+0.036%`、吞吐 `4,527.5 tokens/s`、`9.02 GiB`。
+    - 同条件 `Async Full Recompile`（[phase3_std_async_full.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_std_async_full.json)）：冷启动 `126.01 s`，`1024 → 2048` 后台 **`116.83 s`**（`trace 32.14 + plan 41.03 + apply 43.65`）、吞吐 `5,410.7 tokens/s`；`2048 → 1024` 后台 **`118.78 s`**、吞吐 `2,896.3 tokens/s`。`Loki Unified` 后台重编译提速 **`2.49×–3.59×`**，缩容后吞吐高 **`+56.3%`**。
+- **Phase 2A：`Batch=2 < world_size=4` 根因定位与均匀分片守卫解决**：
+  - **根因实证**：`Batch=2, S=1024` 下 `B*(S-1) = 2046` 不能被 `4` 整除；复现时 Rank 1/3 报 `2046 vs 2044` 尺寸不匹配崩溃。FakeStore 检查 `fw_code`（`6,345` 行）确认末段产生 `reshape([2046, 151936])` 与 `aten.slice(wait_tensor, 0, 0, 2046)`：4 路非均匀切分使 Rank 0 局部长 `512`（`all_gather` 填充至 `2048` 再切片 `2046`），而 Rank 1/3 局部长 `511`（`all_gather` 仅得 `2044`），同样解释了早期 `diag_batch_lt_ws.json` 的 `-Infinity` 异常。
+  - **解决方案（[small_batch_guard.py](file:///e:/Auto%20Parallel%20Gemini/loki/small_batch_guard.py)）**：在 `_topology_direct()` 分组前对节点策略过滤任何切分维度不能被网格对应轴整除的 `Shard`/`_StridedShard` 放置（对称接入 `UnifiedLokiSolver` 与 `Async Full Recompile`）。
+  - **真机实测（`Batch=2, 1024 → 2048 → 1024`，全部 `all_finite=True`，loss `12.0–12.125`）**：
+    - `Loki Unified` + `standard`（原崩溃模型，[phase2_batch2_standard.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase2_batch2_standard.json)）：`1024 → 2048` 后台 `31.74 s`、提交 `0.822 s`、吞吐 `3,613.9 tokens/s`、`7.35 GiB`；`2048 → 1024` 后台 `27.08 s`（块缓存 `52/52` 全命中）、提交 `0.791 s`、吞吐 `2,224.1 tokens/s`、`6.20 GiB`。
+    - `Loki Unified` + `memory_safe`（[phase2_batch2_unified.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase2_batch2_unified.json)）：后台 `38.32 s / 33.53 s`（拖慢 `+0.022% / +0.231%`），相比 `Async Full Recompile`（[phase3_batch2_async_full.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_batch2_async_full.json)，`126.04 s / 127.59 s`）后台重配置快 **`3.29×–3.81×`**；而 `1D FSDP2`（[phase3_batch2_fsdp1d.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_batch2_fsdp1d.json)）直接判定 **`INFEASIBLE`（`global batch=2 < dp_world_size=4`）**。
+- **Phase 2B 与 Phase 3：`S=4096` 与 `S=8192` 长序列真机三方同条件对比（`Batch=4`, `TrainingLossMemorySafe` selective AC + 8 chunks）**：
+  - **Loss 量纲工程缺陷发现与修复**：首轮 `phase2_s4096_memory_safe.json` 因 `reduction="sum"` 再除以 `h.shape[0]` 在 `dynamic=True` 下被局部化为分片 `local_batch`，导致 loss 虚高 `2×/4×`（`24.25/48.25`）。已改用 `reduction="mean"` 按 `(end-start)/seq_m1` 加权（[models.py](file:///e:/Auto%20Parallel%20Gemini/loki/models.py)），复测全程稳定在 `12.0–12.125`。
+  - **上游 `d10ad59` `apply_sharding.py` 工程边界**：在静态模式下对 `aten.view` 传入非连续 `%permute_304` 局部张量会触发 `ValueError`；已通过不改 `third_party/` 的局部包装 `_fix_upstream_view_contiguous()`（[sidecar.py](file:///e:/Auto%20Parallel%20Gemini/loki/sidecar.py)）让 `Async Full Recompile` 公平跑通全部轨迹。
+  - **长轨迹 `1024 → 2048 → 4096 → 2048` 对比**：
+    - `Loki Unified`（[phase3_s4096_unified.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_s4096_unified.json)）：后台重配 `45.41 s / 39.71 s / 36.77 s`（`T_trace` 仅 `1.63–2.08 s`），拖慢 `+0.038%～+0.208%`，`S=4096` 达到 **`11,636.6 tokens/s`**（`12.80 GiB`）。**如实记录退化现象**：`4096 → 2048` 回切后稳态吞吐降为 `2,006.5 tokens/s`（`4.083 s/step`，估计代价仅 `1.012 s`），主要因迁移摊销（`amortize_steps=30`）保留了部分 4K 分片布局并触发 DTensor 两段连续 `all_gather` 警告。
+    - `Async Full Recompile`（[phase3_s4096_async_full.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_s4096_async_full.json)）：后台重配 `127.99 s / 123.21 s / 132.91 s`（慢于 Loki `2.82×–3.61×`），`S=2048/4096/2048` 稳态吞吐 `2,252.0 / 2,874.9 / 2,252.2 tokens/s`（`S=4096` 仅为 Loki 的 `1/4`；仅在 `4096 → 2048` 回切段略高于 Loki 的 `2,006.5`）。
+    - `1D FSDP2`（[phase3_s4096_fsdp1d.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_s4096_fsdp1d.json)）：无需图重编，显存更省（`3.04 / 4.03 / 6.31 / 4.03 GiB`），`S=2048` 吞吐占优（`6,293.1 / 6,315.9 tokens/s`），但 `S=1024`（`3,446.3 vs 3,878.6`）与 `S=4096`（`10,681.9 vs 11,636.6`）慢于 `Loki Unified`，且 `Batch < 4` 完全不可行。
+  - **极限序列 `1024 → 4096 → 8192` 对比（全部 `selective AC` 一次通过，无需 `full AC` 兜底）**：
+    - `Loki Unified`（[phase2_s8192_selective.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase2_s8192_selective.json)）：`1024 → 4096` 后台 `40.37 s`、吞吐 `11,684.8 tokens/s`（`12.21 GiB`）；`4096 → 8192` 后台 `36.83 s`、提交 `0.595 s`、拖慢 `+0.253%`、稳态 **`15,013.2 tokens/s`**、峰值显存 **`21.06 GiB`**。
+    - `Async Full Recompile`（[phase3_s8192_async_full.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_s8192_async_full.json)）：后台 `122.56 s / 122.90 s`，`S=4096` `2,881.3 tokens/s`、`S=8192` `12,391.3 tokens/s`（`12.44 GiB`）。
+    - `1D FSDP2`（[phase3_s8192_fsdp1d.json](file:///e:/Auto%20Parallel%20Gemini/experiment_results/overnight_20261214/results/phase3_s8192_fsdp1d.json)）：`S=1024/4096/8192` 分别 `3,452.0 / 10,683.0 / 14,774.1 tokens/s`（`11.44 GiB`）。
+
+---
+
 ### 2026-12-04｜规范升级、项目更名 Loki 与异步/迁移实验派活
 - **工程规范更新（[AGENTS.md](file:///e:/Auto%20Parallel%20Gemini/AGENTS.md)）**：
   - 新增**算家云 SSH 跳板网关连接规范**（使用 `paramiko` `invoke_shell` 固定握手时序，规避 `exec` 禁用与二级回车延迟）；

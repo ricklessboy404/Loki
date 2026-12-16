@@ -1,0 +1,76 @@
+{
+  "gpu_1rank": {
+    "fw_code_lines": 615,
+    "bw_code_lines": 908,
+    "fw_globals": [
+      "NoneType",
+      "fx_pytree",
+      "pytree"
+    ],
+    "bw_globals": [
+      "NoneType",
+      "fx_pytree",
+      "pytree"
+    ],
+    "fw_has_512": false,
+    "bw_has_512": false,
+    "runs": [
+      {
+        "batch": 4,
+        "seq_len": 384,
+        "loss": 12.125,
+        "grad_norm": 3.7386273286107627,
+        "step_s": 2.7011
+      },
+      {
+        "batch": 4,
+        "seq_len": 512,
+        "loss": 12.125,
+        "grad_norm": 3.2727260873903714,
+        "step_s": 1.9778
+      },
+      {
+        "batch": 4,
+        "seq_len": 768,
+        "loss": 12.125,
+        "grad_norm": 2.6709918073845915,
+        "step_s": 5.0174
+      },
+      {
+        "batch": 4,
+        "seq_len": 1024,
+        "loss": 12.125,
+        "grad_norm": 2.275199865724278,
+        "step_s": 2.6115
+      },
+      {
+        "batch": 2,
+        "seq_len": 512,
+        "loss": 12.125,
+        "grad_norm": 4.459815832955052,
+        "step_s": 1.0199
+      }
+    ]
+  },
+  "mesh_2x2": {
+    "pack_total_s": 131.313,
+    "bind_s": 0.227,
+    "fw_code_lines": 4706,
+    "bw_code_lines": 9972,
+    "fw_globals": [
+      "NoneType",
+      "fx_pytree",
+      "pytree"
+    ],
+    "bw_globals": [
+      "NoneType",
+      "fx_pytree",
+      "pytree"
+    ],
+    "fw_has_4096": false,
+    "bw_has_4096": false,
+    "fw_has_select_shard": true,
+    "bw_has_select_shard": true,
+    "num_bound_params": 310
+  }
+}

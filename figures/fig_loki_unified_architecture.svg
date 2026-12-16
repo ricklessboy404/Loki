@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <!-- Subtle academic paper dot grid -->
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#E8E2D5"/>
+    </pattern>
+
+    <!-- Soft shadows -->
+    <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.06"/>
+    </filter>
+    <filter id="hero-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#1E293B" flood-opacity="0.10"/>
+    </filter>
+
+    <!-- Clean arrowheads -->
+    <marker id="arrow-slate" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#52657A"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#5A95C9"/>
+    </marker>
+    <marker id="arrow-lavender" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#8C72BD"/>
+    </marker>
+    <marker id="arrow-peach" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#DC8C4E"/>
+    </marker>
+    <marker id="arrow-mint" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#4DA37E"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+    .band-hdr { font-size: 16px; font-weight: 750; fill: #243447; }
+    .badge-txt { font-size: 13px; font-weight: 600; fill: #52657A; }
+    .stage-hdr { font-size: 23px; font-weight: 750; fill: #243447; }
+    .mini-lbl { font-size: 13px; font-weight: 700; fill: #243447; }
+    .mini-sub { font-size: 11.5px; font-weight: 650; fill: #52657A; }
+    .stage-cap { font-size: 14px; font-weight: 650; fill: #374B61; }
+    .cache-hdr { font-size: 15px; font-weight: 750; fill: #FFFFFF; }
+    .cabinet-hdr { font-size: 16.5px; font-weight: 750; fill: #243447; }
+    .cabinet-sub { font-size: 13px; font-weight: 600; fill: #52657A; }
+    .track-hdr { font-size: 15px; font-weight: 750; fill: #243447; }
+    .track-sub { font-size: 12px; font-weight: 600; fill: #52657A; }
+    .step-txt { font-size: 13.5px; font-weight: 700; fill: #243447; }
+    .step-sub { font-size: 11.5px; font-weight: 600; fill: #52657A; }
+    .pill-txt { font-size: 12.5px; font-weight: 700; }
+  </style>
+
+  <!-- Warm Ivory Background + Subtle Dot Grid -->
+  <rect width="1600" height="900" fill="#FCFBF8"/>
+  <rect width="1600" height="900" fill="url(#paper-dots)"/>
+
+  <!-- ==================== BAND 1: CONTROL PLANE (3 VISUAL STAGE BOXES) ==================== -->
+  <rect x="40" y="24" width="1520" height="388" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="72" y="56" class="sans band-hdr">Control Plane · CPU Sidecar</text>
+  <rect x="1282" y="36" width="246" height="28" rx="14" fill="#F4F7FA" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="1405" y="55" text-anchor="middle" class="sans badge-txt">Async Background · Isolated Core</text>
+
+  <!-- ===== STAGE 1: TRACE (SKY BLUE) ===== -->
+  <rect x="72" y="76" width="456" height="314" rx="20" fill="#EAF4FD" stroke="#5A95C9" stroke-width="2.4" filter="url(#soft-shadow)"/>
+  <text x="300" y="110" text-anchor="middle" class="sans stage-hdr">1. Trace</text>
+
+  <!-- Stage 1 Inner Visual Canvas -->
+  <rect x="94" y="124" width="412" height="214" rx="14" fill="#FFFFFF" stroke="#B9D9F4" stroke-width="1.5"/>
+
+  <!-- Left Visual: Fold N Layers -> Run 1, Copy N -->
+  <text x="192" y="146" text-anchor="middle" class="sans mini-sub">Fold N Layers</text>
+  <!-- Layer 1 (Active) -->
+  <rect x="112" y="160" width="110" height="38" rx="9" fill="#C8E2FA" stroke="#5A95C9" stroke-width="2"/>
+  <text x="152" y="184" text-anchor="middle" class="sans mini-lbl">Layer 1</text>
+  <rect x="190" y="168" width="24" height="21" rx="5" fill="#5A95C9"/>
+  <text x="202" y="182" text-anchor="middle" class="sans" font-size="11" font-weight="750" fill="#FFFFFF">S'</text>
+  <!-- Layer 2 (Copied) -->
+  <rect x="112" y="216" width="110" height="34" rx="9" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="167" y="238" text-anchor="middle" class="sans mini-sub">Layer 2</text>
+  <!-- Dots + Layer N (Copied) -->
+  <circle cx="167" cy="262" r="1.8" fill="#5A95C9"/>
+  <circle cx="167" cy="270" r="1.8" fill="#5A95C9"/>
+  <rect x="112" y="280" width="110" height="34" rx="9" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="167" y="302" text-anchor="middle" class="sans mini-sub">Layer N</text>
+  <!-- Copy Arrows from Layer 1 to Layer 2 & Layer N -->
+  <path d="M 226 179 Q 254 179 254 206 Q 254 233 228 233" fill="none" stroke="#5A95C9" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 226 179 Q 272 179 272 240 Q 272 297 228 297" fill="none" stroke="#5A95C9" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="253" y="253" width="36" height="17" rx="6" fill="#FFFFFF"/>
+  <text x="271" y="265" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#3B6E9C">copy</text>
+
+  <!-- Vertical Dashed Divider -->
+  <line x1="298" y1="140" x2="298" y2="322" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Right Visual: In-Place Meta Swap on Fixed Graph -->
+  <text x="402" y="146" text-anchor="middle" class="sans mini-sub">Swap In-Place</text>
+  <!-- Fixed Graph Skeleton -->
+  <line x1="342" y1="192" x2="402" y2="192" stroke="#94A3B8" stroke-width="2.2"/>
+  <line x1="402" y1="192" x2="458" y2="192" stroke="#94A3B8" stroke-width="2.2"/>
+  <line x1="402" y1="192" x2="368" y2="254" stroke="#94A3B8" stroke-width="2.2"/>
+  <line x1="402" y1="192" x2="438" y2="254" stroke="#94A3B8" stroke-width="2.2"/>
+  <circle cx="342" cy="192" r="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+  <circle cx="458" cy="192" r="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+  <circle cx="368" cy="254" r="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+  <circle cx="438" cy="254" r="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+  <!-- Highlighted Target Node -->
+  <circle cx="402" cy="192" r="14" fill="#C8E2FA" stroke="#5A95C9" stroke-width="2.2"/>
+  <!-- Swap Badges Underneath -->
+  <rect x="330" y="282" width="44" height="26" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <text x="352" y="299" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#64748B">S</text>
+  <line x1="340" y1="302" x2="364" y2="288" stroke="#64748B" stroke-width="1.6"/>
+  <path d="M 380 295 L 420 295" fill="none" stroke="#5A95C9" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="428" y="282" width="46" height="26" rx="7" fill="#5A95C9"/>
+  <text x="451" y="299" text-anchor="middle" class="sans" font-size="12" font-weight="750" fill="#FFFFFF">S'</text>
+  <path d="M 402 210 L 402 276" fill="none" stroke="#5A95C9" stroke-width="1.6" stroke-dasharray="3,3"/>
+
+  <text x="300" y="368" text-anchor="middle" class="sans stage-cap">Run 1 Layer, Copy N   ·   Swap Shape In-Place</text>
+
+  <!-- Arrow Stage 1 -> Stage 2 -->
+  <line x1="534" y1="233" x2="564" y2="233" stroke="#52657A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-slate)"/>
+
+  <!-- ===== STAGE 2: PLAN (LAVENDER) ===== -->
+  <rect x="572" y="76" width="456" height="314" rx="20" fill="#F2EDFC" stroke="#8C72BD" stroke-width="2.4" filter="url(#soft-shadow)"/>
+  <text x="800" y="110" text-anchor="middle" class="sans stage-hdr">2. Plan</text>
+
+  <!-- Stage 2 Inner Visual Canvas -->
+  <rect x="594" y="124" width="412" height="214" rx="14" fill="#FFFFFF" stroke="#CBBCEB" stroke-width="1.5"/>
+
+  <!-- Left Mini Graph: 6 Ops Grouped into 2 Clusters -->
+  <text x="658" y="146" text-anchor="middle" class="sans mini-sub">Op Graph</text>
+  <ellipse cx="658" cy="184" rx="44" ry="26" fill="#F2EDFC" stroke="#8C72BD" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <ellipse cx="658" cy="256" rx="44" ry="26" fill="#F2EDFC" stroke="#8C72BD" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="636" y1="184" x2="680" y2="184" stroke="#8C72BD" stroke-width="1.8"/>
+  <line x1="658" y1="184" x2="658" y2="256" stroke="#8C72BD" stroke-width="1.8"/>
+  <line x1="636" y1="256" x2="680" y2="256" stroke="#8C72BD" stroke-width="1.8"/>
+  <circle cx="634" cy="184" r="7.5" fill="#8C72BD"/>
+  <circle cx="660" cy="176" r="6" fill="#DDD0F8" stroke="#8C72BD" stroke-width="1.5"/>
+  <circle cx="682" cy="188" r="6" fill="#DDD0F8" stroke="#8C72BD" stroke-width="1.5"/>
+  <circle cx="634" cy="256" r="7.5" fill="#8C72BD"/>
+  <circle cx="660" cy="248" r="6" fill="#DDD0F8" stroke="#8C72BD" stroke-width="1.5"/>
+  <circle cx="682" cy="260" r="6" fill="#DDD0F8" stroke="#8C72BD" stroke-width="1.5"/>
+
+  <!-- Arrow: Merge -->
+  <line x1="708" y1="220" x2="740" y2="220" stroke="#8C72BD" stroke-width="2.2" marker-end="url(#arrow-lavender)"/>
+  <text x="724" y="208" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#6B519E">merge</text>
+
+  <!-- Center Coarse Graph: 2 Super-Nodes -->
+  <text x="800" y="146" text-anchor="middle" class="sans mini-sub">Fast Solve</text>
+  <line x1="800" y1="180" x2="800" y2="246" stroke="#8C72BD" stroke-width="3.2"/>
+  <circle cx="800" cy="176" r="19" fill="#DDD0F8" stroke="#8C72BD" stroke-width="2.4"/>
+  <text x="800" y="181" text-anchor="middle" class="sans mini-lbl">G1</text>
+  <circle cx="800" cy="250" r="19" fill="#DDD0F8" stroke="#8C72BD" stroke-width="2.4"/>
+  <text x="800" y="255" text-anchor="middle" class="sans mini-lbl">G2</text>
+  <!-- Old Plan Hint -->
+  <path d="M 800 306 L 800 276" fill="none" stroke="#5A95C9" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrow-blue)"/>
+  <rect x="756" y="302" width="88" height="20" rx="10" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.2"/>
+  <text x="800" y="316" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#3B6E9C">Old Plan Hint</text>
+
+  <!-- Arrow: Unfold -->
+  <line x1="858" y1="220" x2="890" y2="220" stroke="#8C72BD" stroke-width="2.2" marker-end="url(#arrow-lavender)"/>
+  <text x="874" y="208" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#6B519E">unfold</text>
+
+  <!-- Right Refined Graph: Full-Detail Solved Nodes -->
+  <text x="942" y="146" text-anchor="middle" class="sans mini-sub">Refined</text>
+  <line x1="918" y1="184" x2="966" y2="184" stroke="#5A95C9" stroke-width="2.2"/>
+  <line x1="942" y1="184" x2="942" y2="256" stroke="#DC8C4E" stroke-width="2.4"/>
+  <line x1="918" y1="256" x2="966" y2="256" stroke="#4DA37E" stroke-width="2.2"/>
+  <circle cx="918" cy="184" r="7.5" fill="#5A95C9"/>
+  <circle cx="944" cy="176" r="6.5" fill="#5A95C9"/>
+  <circle cx="966" cy="188" r="6.5" fill="#8C72BD"/>
+  <circle cx="918" cy="256" r="7.5" fill="#4DA37E"/>
+  <circle cx="944" cy="248" r="6.5" fill="#4DA37E"/>
+  <circle cx="966" cy="260" r="6.5" fill="#DC8C4E"/>
+
+  <text x="800" y="368" text-anchor="middle" class="sans stage-cap">Merge Ops (Fast)   →   Unfold &amp; Refine</text>
+
+  <!-- Arrow Stage 2 -> Stage 3 -->
+  <line x1="1034" y1="233" x2="1064" y2="233" stroke="#52657A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-slate)"/>
+
+  <!-- ===== STAGE 3: APPLY (WARM PEACH) ===== -->
+  <rect x="1072" y="76" width="456" height="314" rx="20" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="2.4" filter="url(#soft-shadow)"/>
+  <text x="1300" y="110" text-anchor="middle" class="sans stage-hdr">3. Apply</text>
+
+  <!-- Stage 3 Inner Visual Canvas -->
+  <rect x="1094" y="124" width="412" height="214" rx="14" fill="#FFFFFF" stroke="#F0C09B" stroke-width="1.5"/>
+
+  <!-- Left Visual: 1 Block Template -> Tile into N Slots -->
+  <text x="1210" y="146" text-anchor="middle" class="sans mini-sub">Tile 1 Block × N</text>
+  <!-- Single Lowered Block -->
+  <rect x="1142" y="158" width="136" height="44" rx="10" fill="#FFDEC2" stroke="#DC8C4E" stroke-width="2.2"/>
+  <rect x="1154" y="170" width="28" height="20" rx="4" fill="#FFFFFF" stroke="#DC8C4E" stroke-width="1.3"/>
+  <rect x="1190" y="170" width="38" height="20" rx="4" fill="#FFFFFF" stroke="#DC8C4E" stroke-width="1.3"/>
+  <rect x="1236" y="170" width="28" height="20" rx="4" fill="#FFFFFF" stroke="#DC8C4E" stroke-width="1.3"/>
+  <!-- Tiling Fan Arrows -->
+  <path d="M 1184 202 L 1142 244" fill="none" stroke="#DC8C4E" stroke-width="2" marker-end="url(#arrow-peach)"/>
+  <path d="M 1210 202 L 1210 244" fill="none" stroke="#DC8C4E" stroke-width="2" marker-end="url(#arrow-peach)"/>
+  <path d="M 1236 202 L 1278 244" fill="none" stroke="#DC8C4E" stroke-width="2" marker-end="url(#arrow-peach)"/>
+  <!-- Tiled Slots -->
+  <rect x="1112" y="252" width="58" height="46" rx="8" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="1.8"/>
+  <text x="1141" y="280" text-anchor="middle" class="sans mini-lbl">L1</text>
+  <rect x="1181" y="252" width="58" height="46" rx="8" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="1.8"/>
+  <text x="1210" y="280" text-anchor="middle" class="sans mini-lbl">L2</text>
+  <rect x="1250" y="252" width="58" height="46" rx="8" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="1.8"/>
+  <text x="1279" y="280" text-anchor="middle" class="sans mini-lbl">LN</text>
+
+  <!-- Arrow to Code Artifact -->
+  <line x1="1320" y1="230" x2="1352" y2="230" stroke="#DC8C4E" stroke-width="2.4" marker-end="url(#arrow-peach)"/>
+
+  <!-- Right Visual: Portable Rank-Free Code -->
+  <text x="1426" y="146" text-anchor="middle" class="sans mini-sub">Emit Code</text>
+  <rect x="1370" y="166" width="112" height="100" rx="12" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="2.2"/>
+  <line x1="1386" y1="188" x2="1442" y2="188" stroke="#DC8C4E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="1386" y1="204" x2="1464" y2="204" stroke="#F0C09B" stroke-width="3" stroke-linecap="round"/>
+  <line x1="1386" y1="220" x2="1450" y2="220" stroke="#DC8C4E" stroke-width="3" stroke-linecap="round"/>
+  <text x="1426" y="250" text-anchor="middle" class="sans mini-lbl">~2 MB</text>
+  <rect x="1374" y="280" width="104" height="28" rx="14" fill="#DC8C4E"/>
+  <text x="1426" y="299" text-anchor="middle" class="sans" font-size="12.5" font-weight="750" fill="#FFFFFF">Rank-Free</text>
+
+  <text x="1300" y="368" text-anchor="middle" class="sans stage-cap">Tile 1 Block × N   ·   Rank-Free Code</text>
+
+  <!-- ==================== BIDIRECTIONAL CACHE ARROWS ==================== -->
+  <line x1="300" y1="402" x2="300" y2="444" stroke="#5A95C9" stroke-width="2.8" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <line x1="800" y1="402" x2="800" y2="444" stroke="#8C72BD" stroke-width="2.8" marker-start="url(#arrow-lavender)" marker-end="url(#arrow-lavender)"/>
+  <line x1="1300" y1="402" x2="1300" y2="444" stroke="#DC8C4E" stroke-width="2.8" marker-start="url(#arrow-peach)" marker-end="url(#arrow-peach)"/>
+
+  <!-- ==================== BAND 2: PROMINENT PERSISTENT CACHE BACKBONE ==================== -->
+  <rect x="40" y="446" width="1520" height="148" rx="22" fill="#FFFFFF" stroke="#243447" stroke-width="2.6" filter="url(#hero-shadow)"/>
+
+  <!-- Prominent Dark-Slate Header Pill -->
+  <rect x="72" y="460" width="356" height="32" rx="16" fill="#243447"/>
+  <!-- Key Icon in White -->
+  <g transform="translate(88, 467)">
+    <circle cx="6.5" cy="9" r="4.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="11" y1="9" x2="21" y2="9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="17" y1="9" x2="17" y2="13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="20.5" y1="9" x2="20.5" y2="12.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="262" y="481" text-anchor="middle" class="sans cache-hdr">Persistent Cache &amp; Parameterized IR</text>
+
+  <rect x="1304" y="460" width="224" height="32" rx="16" fill="#F4F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="1416" y="481" text-anchor="middle" class="sans badge-txt">Key: (Shape, Mesh, Budget)</text>
+
+  <!-- 3 Aligned Cache Cabinets -->
+  <!-- Cabinet 1: Graph & Meta Skeleton (Sky Blue) -->
+  <rect x="72" y="504" width="456" height="74" rx="15" fill="#EAF4FD" stroke="#5A95C9" stroke-width="2"/>
+  <rect x="92" y="518" width="46" height="46" rx="11" fill="#FFFFFF" stroke="#5A95C9" stroke-width="1.6"/>
+  <g transform="translate(103, 529)">
+    <circle cx="6" cy="12" r="3.5" fill="#5A95C9"/>
+    <circle cx="18" cy="6" r="3.5" fill="#5A95C9"/>
+    <circle cx="18" cy="18" r="3.5" fill="#5A95C9"/>
+    <line x1="9" y1="10.5" x2="15" y2="7.5" stroke="#5A95C9" stroke-width="1.8"/>
+    <line x1="9" y1="13.5" x2="15" y2="16.5" stroke="#5A95C9" stroke-width="1.8"/>
+  </g>
+  <text x="156" y="535" class="sans cabinet-hdr">Graph &amp; Meta Skeleton</text>
+  <text x="156" y="559" class="sans cabinet-sub">Build once, reuse across shapes</text>
+
+  <!-- Cabinet 2: Edge & Factor Tables (Lavender) -->
+  <rect x="572" y="504" width="456" height="74" rx="15" fill="#F2EDFC" stroke="#8C72BD" stroke-width="2"/>
+  <rect x="592" y="518" width="46" height="46" rx="11" fill="#FFFFFF" stroke="#8C72BD" stroke-width="1.6"/>
+  <g transform="translate(603, 529)">
+    <rect x="2" y="2" width="20" height="20" rx="3" fill="#E4DAFA" stroke="#8C72BD" stroke-width="1.7"/>
+    <line x1="2" y1="9" x2="22" y2="9" stroke="#8C72BD" stroke-width="1.5"/>
+    <line x1="2" y1="15.5" x2="22" y2="15.5" stroke="#8C72BD" stroke-width="1.5"/>
+    <line x1="9" y1="2" x2="9" y2="22" stroke="#8C72BD" stroke-width="1.5"/>
+    <line x1="15.5" y1="2" x2="15.5" y2="22" stroke="#8C72BD" stroke-width="1.5"/>
+  </g>
+  <text x="656" y="535" class="sans cabinet-hdr">Edge &amp; Factor Tables</text>
+  <text x="656" y="559" class="sans cabinet-sub">Cache hit skips cost rebuild</text>
+
+  <!-- Cabinet 3: Block Micro-Templates (Warm Peach) -->
+  <rect x="1072" y="504" width="456" height="74" rx="15" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="2"/>
+  <rect x="1092" y="518" width="46" height="46" rx="11" fill="#FFFFFF" stroke="#DC8C4E" stroke-width="1.6"/>
+  <g transform="translate(1103, 529)">
+    <rect x="2" y="2" width="12" height="10" rx="2.5" fill="#FFDEC2" stroke="#DC8C4E" stroke-width="1.6"/>
+    <rect x="10" y="12" width="12" height="10" rx="2.5" fill="#DC8C4E" stroke="#DC8C4E" stroke-width="1.6"/>
+    <rect x="16" y="3" width="6" height="6" rx="1.5" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="1.4"/>
+  </g>
+  <text x="1156" y="535" class="sans cabinet-hdr">Block Micro-Templates</text>
+  <text x="1156" y="559" class="sans cabinet-sub">Cache hit skips op lowering</text>
+
+  <!-- ==================== BAND 3: DATA PLANE (DUAL-TRACK OVERLAP TIMELINE) ==================== -->
+  <rect x="40" y="616" width="1520" height="260" rx="22" fill="#E8F7F0" stroke="#4DA37E" stroke-width="2.2" filter="url(#soft-shadow)"/>
+  <text x="72" y="647" class="sans band-hdr">Data Plane · Dual-Track Overlap Timeline</text>
+
+  <!-- Time Axis Header -->
+  <text x="1420" y="646" class="sans badge-txt" fill="#2D6A4F">Time</text>
+  <line x1="1460" y1="642" x2="1522" y2="642" stroke="#4DA37E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-mint)"/>
+
+  <!-- Inner Timeline Container -->
+  <rect x="72" y="664" width="1456" height="194" rx="16" fill="#FFFFFF" stroke="#A6D9C2" stroke-width="1.6"/>
+
+  <!-- Left Track Titles -->
+  <text x="92" y="708" class="sans track-hdr">CPU Sidecar</text>
+  <text x="92" y="727" class="sans track-sub">(Control Plane)</text>
+
+  <text x="92" y="798" class="sans track-hdr">GPU Workers</text>
+  <text x="92" y="817" class="sans track-sub">(Data Plane)</text>
+
+  <!-- Horizontal Guide Rails -->
+  <line x1="232" y1="712" x2="1508" y2="712" stroke="#E2E8F0" stroke-width="1.6"/>
+  <line x1="232" y1="806" x2="1508" y2="806" stroke="#E2E8F0" stroke-width="1.6"/>
+
+  <!-- Pre-Trigger Phase -->
+  <rect x="234" y="690" width="82" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="275" y="717" text-anchor="middle" class="sans track-sub">Idle</text>
+
+  <rect x="234" y="784" width="82" height="44" rx="10" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.8"/>
+  <text x="275" y="811" text-anchor="middle" class="sans step-txt">Step t-1</text>
+
+  <!-- Trigger Event Vertical Marker -->
+  <line x1="346" y1="782" x2="346" y2="736" stroke="#5A95C9" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="314" y="747" width="64" height="24" rx="12" fill="#FFFFFF" stroke="#5A95C9" stroke-width="1.6"/>
+  <text x="346" y="763" text-anchor="middle" class="sans pill-txt" fill="#3B6E9C">Trigger</text>
+
+  <!-- ★ OVERLAP WINDOW HIGHLIGHT ★ -->
+  <rect x="386" y="676" width="644" height="170" rx="14" fill="#E8F7F0" fill-opacity="0.55" stroke="#4DA37E" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+  <!-- Upper Track: CPU Sidecar Stages Running Concurrently -->
+  <rect x="398" y="690" width="154" height="44" rx="10" fill="#EAF4FD" stroke="#5A95C9" stroke-width="2"/>
+  <text x="475" y="717" text-anchor="middle" class="sans step-txt">1. Trace</text>
+
+  <rect x="560" y="690" width="232" height="44" rx="10" fill="#F2EDFC" stroke="#8C72BD" stroke-width="2"/>
+  <text x="676" y="717" text-anchor="middle" class="sans step-txt">2. Plan</text>
+
+  <rect x="800" y="690" width="218" height="44" rx="10" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="2"/>
+  <text x="909" y="717" text-anchor="middle" class="sans step-txt">3. Apply</text>
+
+  <!-- Middle Overlap Bracket -->
+  <line x1="406" y1="759" x2="1010" y2="759" stroke="#4DA37E" stroke-width="2.2" marker-start="url(#arrow-mint)" marker-end="url(#arrow-mint)"/>
+  <rect x="579" y="746" width="258" height="26" rx="13" fill="#FFFFFF" stroke="#4DA37E" stroke-width="1.6"/>
+  <text x="708" y="763.5" text-anchor="middle" class="sans pill-txt" fill="#2D6A4F">Concurrent Overlap (Zero Stall)</text>
+
+  <!-- Lower Track: GPU Workers Running Old Plan Simultaneously -->
+  <rect x="398" y="784" width="112" height="44" rx="10" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.8"/>
+  <text x="454" y="811" text-anchor="middle" class="sans step-txt">Step t</text>
+
+  <rect x="518" y="784" width="112" height="44" rx="10" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.8"/>
+  <text x="574" y="811" text-anchor="middle" class="sans step-txt">Step t+1</text>
+
+  <rect x="638" y="784" width="112" height="44" rx="10" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.8"/>
+  <text x="694" y="811" text-anchor="middle" class="sans step-txt">Step t+2</text>
+
+  <circle cx="767" cy="806" r="2.2" fill="#5A95C9"/>
+  <circle cx="780" cy="806" r="2.2" fill="#5A95C9"/>
+  <circle cx="793" cy="806" r="2.2" fill="#5A95C9"/>
+
+  <rect x="810" y="784" width="208" height="44" rx="10" fill="#EAF4FD" stroke="#5A95C9" stroke-width="1.8"/>
+  <text x="914" y="805" text-anchor="middle" class="sans step-txt">Step t+k</text>
+  <text x="914" y="821" text-anchor="middle" class="sans step-sub">Old Plan</text>
+
+  <!-- Async Code Handoff Arrow (3. Apply -> Atomic Commit) -->
+  <path d="M 1018 712 L 1112 712 Q 1124 712 1124 724 L 1124 778" fill="none" stroke="#DC8C4E" stroke-width="2.4" marker-end="url(#arrow-peach)"/>
+  <rect x="1044" y="695" width="160" height="28" rx="14" fill="#FFFFFF" stroke="#DC8C4E" stroke-width="1.6"/>
+  <!-- Cute Paper Airplane -->
+  <g transform="translate(1056, 702)">
+    <polygon points="0,7 15,1 11,13 6.5,9" fill="#FFDEC2" stroke="#DC8C4E" stroke-width="1.4" stroke-linejoin="round"/>
+    <line x1="15" y1="1" x2="6.5" y2="9" stroke="#DC8C4E" stroke-width="1.3"/>
+  </g>
+  <text x="1136" y="713.5" text-anchor="middle" class="sans pill-txt" fill="#B5682E">Code ~2 MB</text>
+
+  <!-- Atomic Commit Block on GPU Track -->
+  <rect x="1054" y="784" width="140" height="44" rx="10" fill="#FFF2E6" stroke="#DC8C4E" stroke-width="2.2"/>
+  <text x="1124" y="805" text-anchor="middle" class="sans step-txt">Commit</text>
+  <text x="1124" y="821" text-anchor="middle" class="sans step-sub">Bind + ΔMigrate</text>
+
+  <!-- Resumed New Plan GPU Steps -->
+  <rect x="1208" y="784" width="142" height="44" rx="10" fill="#C7EBD9" stroke="#4DA37E" stroke-width="2"/>
+  <text x="1279" y="811" text-anchor="middle" class="sans step-txt">Step t+k+1</text>
+
+  <rect x="1362" y="784" width="142" height="44" rx="10" fill="#C7EBD9" stroke="#4DA37E" stroke-width="2"/>
+  <text x="1433" y="811" text-anchor="middle" class="sans step-txt">Step t+k+2</text>
+
+  <!-- New Plan Label Pill Above Resumed Steps -->
+  <rect x="1250" y="695" width="212" height="28" rx="14" fill="#E8F7F0" stroke="#4DA37E" stroke-width="1.5"/>
+  <text x="1356" y="713.5" text-anchor="middle" class="sans pill-txt" fill="#2D6A4F">New Plan (Eager / Compile)</text>
+
+</svg>

@@ -1,0 +1,18 @@
+{
+  "mode": "fsdp2_1d",
+  "mesh": [
+    4
+  ],
+  "model_variant": "memory_safe",
+  "ac_mode": "selective",
+  "num_loss_chunks": 8,
+  "batch": 2,
+  "seq_trajectory": [
+    1024,
+    2048,
+    1024
+  ],
+  "status": "INFEASIBLE",
+  "error": "INFEASIBLE: global batch=2 < 1D FSDP dp_world_size=4",
+  "phases": []
+}

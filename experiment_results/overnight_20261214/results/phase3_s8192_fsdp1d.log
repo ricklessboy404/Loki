@@ -1,0 +1,4 @@
+[fsdp2_1d] S=1024 step0=4.932s tok/s=3452.0 mem=3.04GiB loss=12.14860725402832 finite=True
+[fsdp2_1d] S=4096 step0=1.541s tok/s=10683.0 mem=6.31GiB loss=11.91456413269043 finite=True
+[fsdp2_1d] S=8192 step0=2.211s tok/s=14774.1 mem=11.44GiB loss=11.831074714660645 finite=True
+SAVED_JSON: results/phase3_s8192_fsdp1d.json

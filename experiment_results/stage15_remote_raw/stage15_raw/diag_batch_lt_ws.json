@@ -1,0 +1,494 @@
+{
+  "case": "batch_lt_ws",
+  "tests": [
+    {
+      "system": "fsdp2_1d",
+      "mesh": [
+        4
+      ],
+      "batch": 2,
+      "seq_len": 1024,
+      "status": "INFEASIBLE",
+      "error": "ValueError: global_batch=2 < dp_world_size=4 yields local_batch=0 (cannot evenly shard dim-0 across 4 DP ranks without padding/grad-accum)."
+    },
+    {
+      "system": "fsdp2_1d",
+      "mesh": [
+        4
+      ],
+      "batch": 2,
+      "seq_len": 2048,
+      "status": "INFEASIBLE",
+      "error": "ValueError: global_batch=2 < dp_world_size=4 yields local_batch=0 (cannot evenly shard dim-0 across 4 DP ranks without padding/grad-accum)."
+    },
+    {
+      "system": "fsdp2_1d",
+      "mesh": [
+        4
+      ],
+      "batch": 1,
+      "seq_len": 1024,
+      "status": "INFEASIBLE",
+      "error": "ValueError: global_batch=1 < dp_world_size=4 yields local_batch=0 (cannot evenly shard dim-0 across 4 DP ranks without padding/grad-accum)."
+    },
+    {
+      "system": "autoparallel_1d",
+      "mesh": [
+        4
+      ],
+      "batch": 2,
+      "seq_len": 1024,
+      "in_constraint": "[(Shard(dim=0),)]",
+      "status": "FAIL",
+      "error": "RuntimeError: Couldn't find appropriate constraint primals_312 input_constraint (Shard(dim=0),)"
+    },
+    {
+      "system": "autoparallel_1d",
+      "mesh": [
+        4
+      ],
+      "batch": 2,
+      "seq_len": 2048,
+      "in_constraint": "[(Shard(dim=0),)]",
+      "status": "FAIL",
+      "error": "RuntimeError: Couldn't find appropriate constraint primals_312 input_constraint (Shard(dim=0),)"
+    },
+    {
+      "system": "autoparallel_1d",
+      "mesh": [
+        4
+      ],
+      "batch": 1,
+      "seq_len": 1024,
+      "in_constraint": "[(Shard(dim=0),)]",
+      "status": "FAIL",
+      "error": "RuntimeError: Couldn't find appropriate constraint primals_312 input_constraint (Shard(dim=0),)"
+    },
+    {
+      "system": "autoparallel_1d",
+      "mesh": [
+        4
+      ],
+      "batch": 1,
+      "seq_len": 1024,
+      "in_constraint": "[(Replicate(),)]",
+      "status": "PASS",
+      "objective_us": 216344.76734840605,
+      "median_step_s": 1.680126667022705,
+      "mean_step_s": 1.6848233129296983,
+      "peak_mem_gb": 2.3218789100646973,
+      "losses": [
+        12.1875,
+        12.125,
+        12.125,
+        12.1875,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.1875,
+        12.1875
+      ]
+    },
+    {
+      "label": "2d_b2_1024_h025",
+      "system": "autoparallel_2d",
+      "mesh": [
+        2,
+        2
+      ],
+      "batch": 2,
+      "seq_len": 1024,
+      "high": 0.25,
+      "in_constraint": "[(Shard(dim=0), Replicate())]",
+      "status": "PASS",
+      "objective_us": 479651.9498664519,
+      "param_placement_hist": {
+        "(Shard(dim=0), Shard(dim=0))": 254,
+        "(Shard(dim=0), Shard(dim=1))": 28,
+        "(Shard(dim=1), Shard(dim=1))": 28
+      },
+      "median_step_s": 2.1866026744246483,
+      "mean_step_s": 2.192128723221166,
+      "peak_mem_gb": 6.0341081619262695,
+      "losses": [
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125
+      ],
+      "nonfinite_details": []
+    },
+    {
+      "label": "2d_b2_2048_S3_C3_unconstrained",
+      "system": "autoparallel_2d",
+      "mesh": [
+        2,
+        2
+      ],
+      "batch": 2,
+      "seq_len": 2048,
+      "high": null,
+      "in_constraint": "[(Shard(dim=0), Replicate())]",
+      "status": "NON_FINITE",
+      "objective_us": 619722.5629852552,
+      "param_placement_hist": {
+        "(Replicate(), Replicate())": 114,
+        "(Replicate(), Shard(dim=0))": 140,
+        "(Replicate(), Shard(dim=1))": 56
+      },
+      "median_step_s": 2.480634592473507,
+      "mean_step_s": 2.4821091102702275,
+      "peak_mem_gb": 12.863766193389893,
+      "losses": [
+        -Infinity,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      "nonfinite_details": [
+        {
+          "step": 0,
+          "where": "forward_loss",
+          "loss": -Infinity
+        },
+        {
+          "step": 0,
+          "where": "backward_grad",
+          "sample_bad_grads": [
+            [
+              "model.model.embed_tokens.weight",
+              "(Replicate(), Replicate())"
+            ],
+            [
+              "model.model.layers.0.self_attn.q_proj.weight",
+              "(Replicate(), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.k_proj.weight",
+              "(Replicate(), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.v_proj.weight",
+              "(Replicate(), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.o_proj.weight",
+              "(Replicate(), Shard(dim=1))"
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "where": "backward_grad",
+          "sample_bad_grads": [
+            [
+              "model.model.embed_tokens.weight",
+              "(Replicate(), Replicate())"
+            ],
+            [
+              "model.model.layers.0.self_attn.q_proj.weight",
+              "(Replicate(), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.k_proj.weight",
+              "(Replicate(), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.v_proj.weight",
+              "(Replicate(), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.o_proj.weight",
+              "(Replicate(), Shard(dim=1))"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2d_b2_2048_S3_C4_h050",
+      "system": "autoparallel_2d",
+      "mesh": [
+        2,
+        2
+      ],
+      "batch": 2,
+      "seq_len": 2048,
+      "high": 0.5,
+      "in_constraint": "[(Shard(dim=0), Replicate())]",
+      "status": "NON_FINITE",
+      "objective_us": 1209970.1096566184,
+      "param_placement_hist": {
+        "(Shard(dim=0), Replicate())": 30,
+        "(Shard(dim=0), Shard(dim=0))": 140,
+        "(Shard(dim=1), Shard(dim=0))": 28,
+        "(Replicate(), Replicate())": 84,
+        "(Replicate(), Shard(dim=1))": 28
+      },
+      "median_step_s": 8.302936032414436,
+      "mean_step_s": 8.265424219625336,
+      "peak_mem_gb": 10.06635046005249,
+      "losses": [
+        -Infinity,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      "nonfinite_details": [
+        {
+          "step": 0,
+          "where": "forward_loss",
+          "loss": -Infinity
+        },
+        {
+          "step": 0,
+          "where": "backward_grad",
+          "sample_bad_grads": [
+            [
+              "model.model.embed_tokens.weight",
+              "(Shard(dim=0), Replicate())"
+            ],
+            [
+              "model.model.layers.0.self_attn.q_proj.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.k_proj.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.v_proj.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.o_proj.weight",
+              "(Shard(dim=1), Shard(dim=0))"
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "where": "backward_grad",
+          "sample_bad_grads": [
+            [
+              "model.model.embed_tokens.weight",
+              "(Shard(dim=0), Replicate())"
+            ],
+            [
+              "model.model.layers.0.self_attn.q_proj.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.k_proj.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.v_proj.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.o_proj.weight",
+              "(Shard(dim=1), Shard(dim=0))"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2d_b2_2048_S3_C5_h030",
+      "system": "autoparallel_2d",
+      "mesh": [
+        2,
+        2
+      ],
+      "batch": 2,
+      "seq_len": 2048,
+      "high": 0.3,
+      "in_constraint": "[(Shard(dim=0), Replicate())]",
+      "status": "PASS",
+      "objective_us": 954998.1005557062,
+      "param_placement_hist": {
+        "(Shard(dim=0), Replicate())": 30,
+        "(Shard(dim=0), Shard(dim=0))": 224,
+        "(Shard(dim=1), Shard(dim=0))": 28,
+        "(Shard(dim=1), Replicate())": 28
+      },
+      "median_step_s": 3.466700553894043,
+      "mean_step_s": 3.4662123631153787,
+      "peak_mem_gb": 10.014076232910156,
+      "losses": [
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.1875
+      ],
+      "nonfinite_details": []
+    },
+    {
+      "label": "2d_b2_2048_S3_C6_h025",
+      "system": "autoparallel_2d",
+      "mesh": [
+        2,
+        2
+      ],
+      "batch": 2,
+      "seq_len": 2048,
+      "high": 0.25,
+      "in_constraint": "[(Shard(dim=0), Replicate())]",
+      "status": "NON_FINITE",
+      "objective_us": 670082.5035474867,
+      "param_placement_hist": {
+        "(Shard(dim=0), Shard(dim=0))": 254,
+        "(Shard(dim=0), Shard(dim=1))": 56
+      },
+      "median_step_s": 2.141568101942539,
+      "mean_step_s": 2.138518290860312,
+      "peak_mem_gb": 13.6952223777771,
+      "losses": [
+        -Infinity,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      "nonfinite_details": [
+        {
+          "step": 0,
+          "where": "forward_loss",
+          "loss": -Infinity
+        },
+        {
+          "step": 0,
+          "where": "backward_grad",
+          "sample_bad_grads": [
+            [
+              "model.model.embed_tokens.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.q_proj.weight",
+              "(_StridedShard(dim=0, sf=2), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.k_proj.weight",
+              "(_StridedShard(dim=0, sf=2), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.v_proj.weight",
+              "(_StridedShard(dim=0, sf=2), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.o_proj.weight",
+              "(Shard(dim=0), Shard(dim=1))"
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "where": "backward_grad",
+          "sample_bad_grads": [
+            [
+              "model.model.embed_tokens.weight",
+              "(Shard(dim=0), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.q_proj.weight",
+              "(_StridedShard(dim=0, sf=2), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.k_proj.weight",
+              "(_StridedShard(dim=0, sf=2), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.v_proj.weight",
+              "(_StridedShard(dim=0, sf=2), Shard(dim=0))"
+            ],
+            [
+              "model.model.layers.0.self_attn.o_proj.weight",
+              "(Shard(dim=0), Shard(dim=1))"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2d_b1_1024_shard0_invalid",
+      "system": "autoparallel_2d",
+      "mesh": [
+        2,
+        2
+      ],
+      "batch": 1,
+      "seq_len": 1024,
+      "high": 0.25,
+      "in_constraint": "[(Shard(dim=0), Replicate())]",
+      "status": "FAIL",
+      "error": "RuntimeError: Couldn't find appropriate constraint primals_312 input_constraint (Shard(dim=0), Replicate())"
+    },
+    {
+      "label": "2d_b1_1024_replicate_in",
+      "system": "autoparallel_2d",
+      "mesh": [
+        2,
+        2
+      ],
+      "batch": 1,
+      "seq_len": 1024,
+      "high": 0.25,
+      "in_constraint": "[(Replicate(), Replicate())]",
+      "status": "PASS",
+      "objective_us": 310892.28634495434,
+      "param_placement_hist": {
+        "(Shard(dim=0), Shard(dim=0))": 254,
+        "(Shard(dim=0), Shard(dim=1))": 28,
+        "(Shard(dim=1), Shard(dim=1))": 28
+      },
+      "median_step_s": 2.585051864385605,
+      "mean_step_s": 2.587639161518642,
+      "peak_mem_gb": 8.368158340454102,
+      "losses": [
+        12.1875,
+        12.125,
+        12.125,
+        12.1875,
+        12.125,
+        12.125,
+        12.125,
+        12.125,
+        12.1875,
+        12.1875
+      ],
+      "nonfinite_details": []
+    }
+  ]
+}

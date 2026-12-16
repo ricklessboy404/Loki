@@ -1,0 +1,100 @@
+{
+  "results": [
+    {
+      "scenario": "Qwen3-0.6B_ac_none",
+      "seq_len": 1024,
+      "fsdp1d_us": 648246.5,
+      "auto2d_us": 702821.3,
+      "auto2d_vs_1d_pct": -8.42,
+      "elapsed_s": 62.4
+    },
+    {
+      "scenario": "Qwen3-0.6B_ac_none",
+      "seq_len": 2048,
+      "fsdp1d_us": 873761.1,
+      "auto2d_us": 1092809.7,
+      "auto2d_vs_1d_pct": -25.07,
+      "elapsed_s": 59.8
+    },
+    {
+      "scenario": "Qwen3-0.6B_ac_none",
+      "seq_len": 4096,
+      "fsdp1d_us": 1376775.8,
+      "auto2d_us": 1625258.9,
+      "auto2d_vs_1d_pct": -18.05,
+      "elapsed_s": 60.5
+    },
+    {
+      "scenario": "Qwen3-0.6B_ac_none",
+      "seq_len": 8192,
+      "fsdp1d_us": 2613723.9,
+      "auto2d_us": 2862073.4,
+      "auto2d_vs_1d_pct": -9.5,
+      "elapsed_s": 59.8
+    },
+    {
+      "scenario": "Qwen3-0.6B_ac_sel",
+      "seq_len": 1024,
+      "fsdp1d_us": 648246.5,
+      "auto2d_us": 702821.3,
+      "auto2d_vs_1d_pct": -8.42,
+      "elapsed_s": 72.3
+    },
+    {
+      "scenario": "Qwen3-0.6B_ac_sel",
+      "seq_len": 2048,
+      "fsdp1d_us": 873761.1,
+      "auto2d_us": 1092809.7,
+      "auto2d_vs_1d_pct": -25.07,
+      "elapsed_s": 71.5
+    },
+    {
+      "scenario": "Qwen3-0.6B_ac_sel",
+      "seq_len": 4096,
+      "fsdp1d_us": 1376775.8,
+      "auto2d_us": 1625258.9,
+      "auto2d_vs_1d_pct": -18.05,
+      "elapsed_s": 71.1
+    },
+    {
+      "scenario": "Qwen3-0.6B_ac_sel",
+      "seq_len": 8192,
+      "fsdp1d_us": 2613723.9,
+      "auto2d_us": 2862073.4,
+      "auto2d_vs_1d_pct": -9.5,
+      "elapsed_s": 71.7
+    },
+    {
+      "scenario": "Qwen3-1.7B_ac_sel",
+      "seq_len": 1024,
+      "fsdp1d_us": 1230792.3,
+      "auto2d_us": 1448729.9,
+      "auto2d_vs_1d_pct": -17.71,
+      "elapsed_s": 72.1
+    },
+    {
+      "scenario": "Qwen3-1.7B_ac_sel",
+      "seq_len": 2048,
+      "fsdp1d_us": 1954730.3,
+      "auto2d_us": 2205016.9,
+      "auto2d_vs_1d_pct": -12.8,
+      "elapsed_s": 76.0
+    },
+    {
+      "scenario": "Qwen3-1.7B_ac_sel",
+      "seq_len": 4096,
+      "fsdp1d_us": 2737961.8,
+      "auto2d_us": 3350372.7,
+      "auto2d_vs_1d_pct": -22.37,
+      "elapsed_s": 72.5
+    },
+    {
+      "scenario": "Qwen3-1.7B_ac_sel",
+      "seq_len": 8192,
+      "fsdp1d_us": 4488970.6,
+      "auto2d_us": 5203108.2,
+      "auto2d_vs_1d_pct": -15.91,
+      "elapsed_s": 73.8
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+[fsdp2_1d] INFEASIBLE: global batch=2 < 1D FSDP dp_world_size=4; SAVED_JSON: results/phase3_batch2_fsdp1d.json

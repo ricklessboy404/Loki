@@ -1,0 +1,2322 @@
+{
+  "cold_build_s": 81.04214750000392,
+  "init_1024": {
+    "s2": {
+      "T_plan_s": 14.823497799981851,
+      "T_plan_build_s": 12.957860199996503,
+      "T_plan_solve_s": 1.6175158999976702,
+      "stage1_build_s": 11.319447799993213,
+      "stage1_unary_build_s": 3.5806575999886263,
+      "stage1_edge_build_s": 4.255034900008468,
+      "stage1_solve_s": 1.020068599988008,
+      "stage2_build_s": 1.6384124000032898,
+      "stage2_solve_s": 0.5974473000096623,
+      "tight_stage1": true,
+      "tight_stage2": true,
+      "bp_iters_stage1": 74,
+      "bp_iters_stage2": 0,
+      "bp_active_updates": 31840,
+      "bp_possible_updates": 38184,
+      "bp_changed_groups": 259,
+      "bp_cache_hit": "cold",
+      "stage1_lam": null,
+      "plan_gate": {
+        "migration_mode": "plan_gate",
+        "keep_old_plan": false,
+        "obj_opt_us": null,
+        "obj_old_us": null,
+        "T_mig_us": 0.0,
+        "changed_params_opt": 0,
+        "alltoall_edges_opt": null,
+        "alltoall_edges_old": null,
+        "old_feasible": false
+      },
+      "even_guard_s": 0.3242690000042785,
+      "even_solution_violations": 0,
+      "even_solution_violation_samples": [],
+      "edge_dedup_cache_size": 14609,
+      "edge_tmpl_cache_size": 1261,
+      "compute_dedup_cache_size": 3209,
+      "objective_us": 692207.5009892817
+    },
+    "prof_plan": {
+      "timings": {
+        "plan._compute_flops": {
+          "calls": 513,
+          "total_s": 2.9560229995986447
+        },
+        "plan._edge_matrix_lazy": {
+          "calls": 2522,
+          "total_s": 4.201099800149677
+        },
+        "plan._self_cost_vec_lazy": {
+          "calls": 2654,
+          "total_s": 3.56591109893634
+        },
+        "plan._spec_geom_sig": {
+          "calls": 30268,
+          "total_s": 0.3337574013858102
+        },
+        "plan.collective_comm_cost": {
+          "calls": 16843,
+          "total_s": 0.1305842993024271
+        },
+        "plan.estimate_strategy_comms_cost": {
+          "calls": 14609,
+          "total_s": 0.7907548995281104
+        },
+        "plan.fast_estimate_runtime_cost": {
+          "calls": 3971,
+          "total_s": 3.217360100330552
+        },
+        "plan.miss._build_groups": {
+          "calls": 2,
+          "total_s": 3.637585999967996
+        },
+        "plan.miss._build_memory_info": {
+          "calls": 2,
+          "total_s": 0.03578120001475327
+        },
+        "plan.miss._topology_direct": {
+          "calls": 2,
+          "total_s": 0.08029280000482686
+        },
+        "plan.s1._build_factors": {
+          "calls": 1,
+          "total_s": 7.835728900012327
+        },
+        "plan.s1._build_problem": {
+          "calls": 1,
+          "total_s": 3.483697299991036
+        },
+        "plan.s2._build_factors": {
+          "calls": 1,
+          "total_s": 0.04926469997735694
+        },
+        "plan.s2._build_problem": {
+          "calls": 1,
+          "total_s": 1.589124999998603
+        },
+        "plan.solver._belief_propagation": {
+          "calls": 1,
+          "total_s": 0.6958763000147883
+        },
+        "plan.solver._coordinate_descent": {
+          "calls": 2,
+          "total_s": 0.03852780000306666
+        },
+        "plan.solver._memory_repair": {
+          "calls": 2,
+          "total_s": 6.399990525096655e-06
+        },
+        "plan.solver._post_solve_plan_gate": {
+          "calls": 1,
+          "total_s": 3.1999952625483274e-06
+        },
+        "plan.solver._star_block_search": {
+          "calls": 2,
+          "total_s": 0.8717611999891233
+        },
+        "plan.solver._write_back": {
+          "calls": 1,
+          "total_s": 0.01558350000414066
+        },
+        "plan.upstream_estimate_runtime_cost": {
+          "calls": 513,
+          "total_s": 3.154221799428342
+        }
+      },
+      "counters": {
+        "plan.edge_R_local_hit": 1261,
+        "plan.edge_R_pstate_checked": 1261,
+        "plan.edge_tmpl_hit": 1261,
+        "plan.edge_tmpl_miss": 1261,
+        "plan.s1.topo_cache_hit": 0,
+        "plan.s2.topo_cache_hit": 0
+      },
+      "events": {}
+    }
+  },
+  "cases": [
+    {
+      "seq_len": 2048,
+      "batch_size": 4,
+      "amortize_steps": 30,
+      "reset_bp": false,
+      "T_trace_s": 1.5232869000174105,
+      "s2": {
+        "T_plan_s": 5.39716849999968,
+        "T_plan_build_s": 3.9346876999770757,
+        "T_plan_solve_s": 1.2359964000061154,
+        "stage1_build_s": 3.8728086999908555,
+        "stage1_unary_build_s": 2.037203000014415,
+        "stage1_edge_build_s": 1.5623431999993045,
+        "stage1_solve_s": 0.6459066999959759,
+        "stage2_build_s": 0.06187899998622015,
+        "stage2_solve_s": 0.5900897000101395,
+        "tight_stage1": true,
+        "tight_stage2": true,
+        "bp_iters_stage1": 36,
+        "bp_iters_stage2": 0,
+        "bp_active_updates": 15551,
+        "bp_possible_updates": 18576,
+        "bp_changed_groups": 175,
+        "bp_cache_hit": "cross_shape",
+        "stage1_lam": null,
+        "plan_gate": {
+          "migration_mode": "plan_gate",
+          "keep_old_plan": false,
+          "obj_opt_us": 1076743.4972408337,
+          "obj_old_us": null,
+          "T_mig_us": 0.0,
+          "changed_params_opt": 0,
+          "alltoall_edges_opt": 3,
+          "alltoall_edges_old": null,
+          "old_feasible": false
+        },
+        "even_guard_s": 4.029998672194779e-05,
+        "even_solution_violations": 0,
+        "even_solution_violation_samples": [],
+        "edge_dedup_cache_size": 21619,
+        "edge_tmpl_cache_size": 1261,
+        "compute_dedup_cache_size": 6190,
+        "objective_us": 1076743.4972408337
+      },
+      "s3": {
+        "prep_s": 0.8474161000049207,
+        "block_lower_s": 2.61277649999829,
+        "cse_s": 0.5565397999889683,
+        "desc_rename_no_recompile_s": 0.5570605999964755,
+        "shard_params_s": 0.14845680000144057,
+        "post_update_s": 0.043789399991510436,
+        "T_apply_common_s": 4.768957199994475,
+        "T_apply_aot_s": 6.574411700014025,
+        "T_apply_total_s": 11.3433689000085,
+        "block_cache_size": 61,
+        "block_hits": 104,
+        "block_misses": 5,
+        "trunk_hits": 0,
+        "trunk_misses": 56
+      },
+      "obj_us": 1076743.4972408337,
+      "prof_plan": {
+        "timings": {
+          "plan._compute_flops": {
+            "calls": 513,
+            "total_s": 1.5365280997066293
+          },
+          "plan._edge_matrix_lazy": {
+            "calls": 2522,
+            "total_s": 1.5313002993061673
+          },
+          "plan._self_cost_vec_lazy": {
+            "calls": 2654,
+            "total_s": 2.0522970996098593
+          },
+          "plan._spec_geom_sig": {
+            "calls": 30268,
+            "total_s": 0.27389129836228676
+          },
+          "plan.collective_comm_cost": {
+            "calls": 8635,
+            "total_s": 0.06375729854335077
+          },
+          "plan.estimate_strategy_comms_cost": {
+            "calls": 7010,
+            "total_s": 0.3870444020139985
+          },
+          "plan.fast_estimate_runtime_cost": {
+            "calls": 3743,
+            "total_s": 1.7727148003759794
+          },
+          "plan.s1._build_factors": {
+            "calls": 1,
+            "total_s": 3.599675400007982
+          },
+          "plan.s1._build_problem": {
+            "calls": 1,
+            "total_s": 0.2731146999867633
+          },
+          "plan.s2._build_factors": {
+            "calls": 1,
+            "total_s": 0.059882600005948916
+          },
+          "plan.s2._build_problem": {
+            "calls": 1,
+            "total_s": 0.0019700999837368727
+          },
+          "plan.solver._belief_propagation": {
+            "calls": 1,
+            "total_s": 0.3175307000055909
+          },
+          "plan.solver._coordinate_descent": {
+            "calls": 2,
+            "total_s": 0.044326000002911314
+          },
+          "plan.solver._memory_repair": {
+            "calls": 2,
+            "total_s": 1.0899995686486363e-05
+          },
+          "plan.solver._post_solve_plan_gate": {
+            "calls": 1,
+            "total_s": 0.006858899985672906
+          },
+          "plan.solver._star_block_search": {
+            "calls": 2,
+            "total_s": 0.8551198999921326
+          },
+          "plan.solver._write_back": {
+            "calls": 1,
+            "total_s": 0.004880799999227747
+          },
+          "plan.upstream_estimate_runtime_cost": {
+            "calls": 513,
+            "total_s": 1.7167767000792082
+          }
+        },
+        "counters": {
+          "plan.edge_R_local_hit": 1261,
+          "plan.edge_R_pstate_checked": 1261,
+          "plan.edge_tmpl_hit": 2522,
+          "plan.s1.topo_cache_hit": 1,
+          "plan.s2.topo_cache_hit": 1
+        },
+        "events": {}
+      },
+      "prof_apply": {
+        "timings": {
+          "aot._extract_graph_with_inputs_outputs": {
+            "calls": 4,
+            "total_s": 2.016780199977802
+          },
+          "aot.aot_stage2_compile": {
+            "calls": 1,
+            "total_s": 6.573903199983761
+          },
+          "aot.default_partition": {
+            "calls": 1,
+            "total_s": 3.835162000003038
+          },
+          "aot.partition_fn_outer": {
+            "calls": 1,
+            "total_s": 3.8351689999981318
+          },
+          "apply._compute_block_sig_fast": {
+            "calls": 165,
+            "total_s": 0.09020540013443679
+          },
+          "apply._fast_make_local_args": {
+            "calls": 1,
+            "total_s": 0.8165316999948118
+          },
+          "apply._lower_segment_miss": {
+            "calls": 61,
+            "total_s": 2.2721232001204044
+          },
+          "apply._splice_block": {
+            "calls": 165,
+            "total_s": 0.20632729993667454
+          },
+          "apply.fx_graph_cse": {
+            "calls": 1,
+            "total_s": 0.45941309997579083
+          },
+          "diag.bw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.05738539999583736
+          },
+          "diag.fw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.029609000019263476
+          },
+          "fx.Graph.python_code": {
+            "calls": 119,
+            "total_s": 3.101680799969472
+          },
+          "fx.GraphModule.recompile": {
+            "calls": 114,
+            "total_s": 3.0512271002226043
+          },
+          "handoff.bw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.6487466999969911
+          },
+          "handoff.bw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00031960001797415316
+          },
+          "handoff.bw.gm_code": {
+            "calls": 1,
+            "total_s": 4.8999791033566e-06
+          },
+          "handoff.bw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.2500025806948543e-05
+          },
+          "handoff.bw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.3984704999893438
+          },
+          "handoff.bw.python_code": {
+            "calls": 1,
+            "total_s": 0.19251890000305139
+          },
+          "handoff.fw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.3085101000033319
+          },
+          "handoff.fw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00016449997201561928
+          },
+          "handoff.fw.gm_code": {
+            "calls": 1,
+            "total_s": 4.7000066842883825e-06
+          },
+          "handoff.fw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.6399997295811772e-05
+          },
+          "handoff.fw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.18368690001079813
+          },
+          "handoff.fw.python_code": {
+            "calls": 1,
+            "total_s": 0.09499499999219552
+          }
+        },
+        "counters": {},
+        "events": {
+          "aot_partition_fn_arg": "default_partition"
+        }
+      },
+      "name": "1K->2K"
+    },
+    {
+      "seq_len": 4096,
+      "batch_size": 4,
+      "amortize_steps": 30,
+      "reset_bp": false,
+      "T_trace_s": 1.31942899999558,
+      "s2": {
+        "T_plan_s": 6.6309153999900445,
+        "T_plan_build_s": 5.153863300016383,
+        "T_plan_solve_s": 1.2334395999787375,
+        "stage1_build_s": 5.111200200015446,
+        "stage1_unary_build_s": 2.0168763999827206,
+        "stage1_edge_build_s": 1.5061374000215437,
+        "stage1_solve_s": 0.5923231999913696,
+        "stage2_build_s": 0.04266310000093654,
+        "stage2_solve_s": 0.6411163999873679,
+        "tight_stage1": true,
+        "tight_stage2": true,
+        "bp_iters_stage1": 31,
+        "bp_iters_stage2": 0,
+        "bp_active_updates": 12181,
+        "bp_possible_updates": 15996,
+        "bp_changed_groups": 175,
+        "bp_cache_hit": "cross_shape",
+        "stage1_lam": null,
+        "plan_gate": {
+          "migration_mode": "plan_gate",
+          "keep_old_plan": false,
+          "obj_opt_us": 1625058.8834126713,
+          "obj_old_us": 1919761.8901082326,
+          "T_mig_us": 93621.74849071116,
+          "changed_params_opt": 57,
+          "alltoall_edges_opt": 2,
+          "alltoall_edges_old": 3,
+          "old_feasible": true
+        },
+        "even_guard_s": 3.309999010525644e-05,
+        "even_solution_violations": 0,
+        "even_solution_violation_samples": [],
+        "edge_dedup_cache_size": 28545,
+        "edge_tmpl_cache_size": 1261,
+        "compute_dedup_cache_size": 9171,
+        "objective_us": 1625058.8834126713
+      },
+      "s3": {
+        "prep_s": 0.3424716999870725,
+        "block_lower_s": 2.2643367999990005,
+        "cse_s": 0.4990616000141017,
+        "desc_rename_no_recompile_s": 0.468600799998967,
+        "shard_params_s": 0.08578550000675023,
+        "post_update_s": 0.04268660000525415,
+        "T_apply_common_s": 3.705427000008058,
+        "T_apply_aot_s": 6.158083599992096,
+        "T_apply_total_s": 9.863510600000154,
+        "block_cache_size": 121,
+        "block_hits": 105,
+        "block_misses": 4,
+        "trunk_hits": 0,
+        "trunk_misses": 56
+      },
+      "obj_us": 1625058.8834126713,
+      "prof_plan": {
+        "timings": {
+          "plan._compute_flops": {
+            "calls": 513,
+            "total_s": 1.5265337000018917
+          },
+          "plan._edge_matrix_lazy": {
+            "calls": 2522,
+            "total_s": 1.477863298583543
+          },
+          "plan._self_cost_vec_lazy": {
+            "calls": 2654,
+            "total_s": 2.0234789990645368
+          },
+          "plan._spec_geom_sig": {
+            "calls": 30268,
+            "total_s": 0.26212319848127663
+          },
+          "plan.collective_comm_cost": {
+            "calls": 8612,
+            "total_s": 0.06145900147384964
+          },
+          "plan.estimate_strategy_comms_cost": {
+            "calls": 6926,
+            "total_s": 0.3695017003919929
+          },
+          "plan.fast_estimate_runtime_cost": {
+            "calls": 4068,
+            "total_s": 1.762108400464058
+          },
+          "plan.s1._build_factors": {
+            "calls": 1,
+            "total_s": 3.523141999990912
+          },
+          "plan.s1._build_problem": {
+            "calls": 1,
+            "total_s": 1.5880360000010114
+          },
+          "plan.s2._build_factors": {
+            "calls": 1,
+            "total_s": 0.040754999994533136
+          },
+          "plan.s2._build_problem": {
+            "calls": 1,
+            "total_s": 0.0018851000058930367
+          },
+          "plan.solver._belief_propagation": {
+            "calls": 1,
+            "total_s": 0.265637800010154
+          },
+          "plan.solver._coordinate_descent": {
+            "calls": 2,
+            "total_s": 0.03536550002172589
+          },
+          "plan.solver._memory_repair": {
+            "calls": 2,
+            "total_s": 8.200004231184721e-06
+          },
+          "plan.solver._post_solve_plan_gate": {
+            "calls": 1,
+            "total_s": 0.026144100003875792
+          },
+          "plan.solver._star_block_search": {
+            "calls": 2,
+            "total_s": 0.9191466999764089
+          },
+          "plan.solver._write_back": {
+            "calls": 1,
+            "total_s": 0.006674899981589988
+          },
+          "plan.upstream_estimate_runtime_cost": {
+            "calls": 513,
+            "total_s": 1.7062053997942712
+          }
+        },
+        "counters": {
+          "plan.edge_R_local_hit": 1261,
+          "plan.edge_R_pstate_checked": 1261,
+          "plan.edge_tmpl_hit": 2522,
+          "plan.s1.topo_cache_hit": 1,
+          "plan.s2.topo_cache_hit": 1
+        },
+        "events": {}
+      },
+      "prof_apply": {
+        "timings": {
+          "aot._extract_graph_with_inputs_outputs": {
+            "calls": 4,
+            "total_s": 2.004353500000434
+          },
+          "aot.aot_stage2_compile": {
+            "calls": 1,
+            "total_s": 6.157635800016578
+          },
+          "aot.default_partition": {
+            "calls": 1,
+            "total_s": 3.6957995999837294
+          },
+          "aot.partition_fn_outer": {
+            "calls": 1,
+            "total_s": 3.6958060000033583
+          },
+          "apply._compute_block_sig_fast": {
+            "calls": 165,
+            "total_s": 0.09377470004255883
+          },
+          "apply._fast_make_local_args": {
+            "calls": 1,
+            "total_s": 0.31260269999620505
+          },
+          "apply._lower_segment_miss": {
+            "calls": 60,
+            "total_s": 1.9140163000847679
+          },
+          "apply._splice_block": {
+            "calls": 165,
+            "total_s": 0.20697070003370754
+          },
+          "apply.fx_graph_cse": {
+            "calls": 1,
+            "total_s": 0.41406710000592284
+          },
+          "diag.bw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.06521920001250692
+          },
+          "diag.fw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.026042600016808137
+          },
+          "fx.Graph.python_code": {
+            "calls": 92,
+            "total_s": 2.757975799991982
+          },
+          "fx.GraphModule.recompile": {
+            "calls": 87,
+            "total_s": 2.7681390000216197
+          },
+          "handoff.bw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.6162638000096194
+          },
+          "handoff.bw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00027249997947365046
+          },
+          "handoff.bw.gm_code": {
+            "calls": 1,
+            "total_s": 3.7999998312443495e-06
+          },
+          "handoff.bw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.3499975213781e-05
+          },
+          "handoff.bw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.3693130000028759
+          },
+          "handoff.bw.python_code": {
+            "calls": 1,
+            "total_s": 0.18140739999944344
+          },
+          "handoff.fw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.3065257999987807
+          },
+          "handoff.fw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00012070001685060561
+          },
+          "handoff.fw.gm_code": {
+            "calls": 1,
+            "total_s": 3.9000005926936865e-06
+          },
+          "handoff.fw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.300000051036477e-05
+          },
+          "handoff.fw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.19153849998838268
+          },
+          "handoff.fw.python_code": {
+            "calls": 1,
+            "total_s": 0.08877460000803694
+          }
+        },
+        "counters": {},
+        "events": {
+          "aot_partition_fn_arg": "default_partition"
+        }
+      },
+      "name": "2K->4K"
+    },
+    {
+      "seq_len": 3072,
+      "batch_size": 4,
+      "amortize_steps": 30,
+      "reset_bp": false,
+      "T_trace_s": 1.2967659999849275,
+      "s2": {
+        "T_plan_s": 5.476811600005021,
+        "T_plan_build_s": 4.108109099994181,
+        "T_plan_solve_s": 1.1436781999946106,
+        "stage1_build_s": 4.069575100002112,
+        "stage1_unary_build_s": 2.064682099997299,
+        "stage1_edge_build_s": 1.7453822000243235,
+        "stage1_solve_s": 0.5615061999997124,
+        "stage2_build_s": 0.03853399999206886,
+        "stage2_solve_s": 0.5821719999948982,
+        "tight_stage1": true,
+        "tight_stage2": true,
+        "bp_iters_stage1": 25,
+        "bp_iters_stage2": 0,
+        "bp_active_updates": 10135,
+        "bp_possible_updates": 12900,
+        "bp_changed_groups": 175,
+        "bp_cache_hit": "cross_shape",
+        "stage1_lam": null,
+        "plan_gate": {
+          "migration_mode": "plan_gate",
+          "keep_old_plan": false,
+          "obj_opt_us": 1356674.9893203967,
+          "obj_old_us": null,
+          "T_mig_us": 0.0,
+          "changed_params_opt": 0,
+          "alltoall_edges_opt": 2,
+          "alltoall_edges_old": null,
+          "old_feasible": false
+        },
+        "even_guard_s": 3.409999771974981e-05,
+        "even_solution_violations": 0,
+        "even_solution_violation_samples": [],
+        "edge_dedup_cache_size": 39935,
+        "edge_tmpl_cache_size": 1261,
+        "compute_dedup_cache_size": 12152,
+        "objective_us": 1356674.9893203967
+      },
+      "s3": {
+        "prep_s": 0.04598039999837056,
+        "block_lower_s": 3.5018826000159606,
+        "cse_s": 0.519078699988313,
+        "desc_rename_no_recompile_s": 0.5067904999887105,
+        "shard_params_s": 0.0914358000154607,
+        "post_update_s": 0.050809400010621175,
+        "T_apply_common_s": 4.720496599999024,
+        "T_apply_aot_s": 6.299123599979794,
+        "T_apply_total_s": 11.019620199978817,
+        "block_cache_size": 181,
+        "block_hits": 105,
+        "block_misses": 4,
+        "trunk_hits": 0,
+        "trunk_misses": 56
+      },
+      "obj_us": 1356674.9893203967,
+      "prof_plan": {
+        "timings": {
+          "plan._compute_flops": {
+            "calls": 513,
+            "total_s": 1.5801094000926241
+          },
+          "plan._edge_matrix_lazy": {
+            "calls": 2522,
+            "total_s": 1.7121844997163862
+          },
+          "plan._self_cost_vec_lazy": {
+            "calls": 2654,
+            "total_s": 2.0700254988332745
+          },
+          "plan._spec_geom_sig": {
+            "calls": 30268,
+            "total_s": 0.26034830216667615
+          },
+          "plan.collective_comm_cost": {
+            "calls": 13625,
+            "total_s": 0.09610359880025499
+          },
+          "plan.estimate_strategy_comms_cost": {
+            "calls": 11390,
+            "total_s": 0.5964396988856606
+          },
+          "plan.fast_estimate_runtime_cost": {
+            "calls": 3743,
+            "total_s": 1.8109786001732573
+          },
+          "plan.s1._build_factors": {
+            "calls": 1,
+            "total_s": 3.810205399990082
+          },
+          "plan.s1._build_problem": {
+            "calls": 1,
+            "total_s": 0.259348499996122
+          },
+          "plan.s2._build_factors": {
+            "calls": 1,
+            "total_s": 0.03703440001117997
+          },
+          "plan.s2._build_problem": {
+            "calls": 1,
+            "total_s": 0.0014733000134583563
+          },
+          "plan.solver._belief_propagation": {
+            "calls": 1,
+            "total_s": 0.2195304000051692
+          },
+          "plan.solver._coordinate_descent": {
+            "calls": 2,
+            "total_s": 0.04152520000934601
+          },
+          "plan.solver._memory_repair": {
+            "calls": 2,
+            "total_s": 1.0899995686486363e-05
+          },
+          "plan.solver._post_solve_plan_gate": {
+            "calls": 1,
+            "total_s": 0.007414199993945658
+          },
+          "plan.solver._star_block_search": {
+            "calls": 2,
+            "total_s": 0.8700365999829955
+          },
+          "plan.solver._write_back": {
+            "calls": 1,
+            "total_s": 0.006376000004820526
+          },
+          "plan.upstream_estimate_runtime_cost": {
+            "calls": 513,
+            "total_s": 1.7566915994684678
+          }
+        },
+        "counters": {
+          "plan.edge_R_local_hit": 1261,
+          "plan.edge_R_pstate_checked": 1261,
+          "plan.edge_tmpl_hit": 2522,
+          "plan.s1.topo_cache_hit": 1,
+          "plan.s2.topo_cache_hit": 1
+        },
+        "events": {}
+      },
+      "prof_apply": {
+        "timings": {
+          "aot._extract_graph_with_inputs_outputs": {
+            "calls": 4,
+            "total_s": 2.071650999947451
+          },
+          "aot.aot_stage2_compile": {
+            "calls": 1,
+            "total_s": 6.298634899983881
+          },
+          "aot.default_partition": {
+            "calls": 1,
+            "total_s": 3.7632347000180744
+          },
+          "aot.partition_fn_outer": {
+            "calls": 1,
+            "total_s": 3.7632427999924403
+          },
+          "apply._compute_block_sig_fast": {
+            "calls": 165,
+            "total_s": 0.09716910010320134
+          },
+          "apply._fast_make_local_args": {
+            "calls": 1,
+            "total_s": 0.012600499991094694
+          },
+          "apply._lower_segment_miss": {
+            "calls": 60,
+            "total_s": 3.165122100006556
+          },
+          "apply._splice_block": {
+            "calls": 165,
+            "total_s": 0.19567180005833507
+          },
+          "apply.fx_graph_cse": {
+            "calls": 1,
+            "total_s": 0.43309979999321513
+          },
+          "diag.bw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.05385470000328496
+          },
+          "diag.fw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.027660899999318644
+          },
+          "fx.Graph.python_code": {
+            "calls": 78,
+            "total_s": 2.813418100005947
+          },
+          "fx.GraphModule.recompile": {
+            "calls": 73,
+            "total_s": 2.816219200118212
+          },
+          "handoff.bw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.6192736999946646
+          },
+          "handoff.bw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00026429997524246573
+          },
+          "handoff.bw.gm_code": {
+            "calls": 1,
+            "total_s": 4.5000051613897085e-06
+          },
+          "handoff.bw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.8999987989664078e-05
+          },
+          "handoff.bw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.3935815999866463
+          },
+          "handoff.bw.python_code": {
+            "calls": 1,
+            "total_s": 0.17151419998845086
+          },
+          "handoff.fw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.29815349998534657
+          },
+          "handoff.fw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00011630001245066524
+          },
+          "handoff.fw.gm_code": {
+            "calls": 1,
+            "total_s": 4.1000021155923605e-06
+          },
+          "handoff.fw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.2099993657320738e-05
+          },
+          "handoff.fw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.18346060000476427
+          },
+          "handoff.fw.python_code": {
+            "calls": 1,
+            "total_s": 0.08686700000544079
+          }
+        },
+        "counters": {},
+        "events": {
+          "aot_partition_fn_arg": "default_partition"
+        }
+      },
+      "name": "4K->3072 (warm)"
+    },
+    {
+      "seq_len": 3072,
+      "batch_size": 4,
+      "amortize_steps": 0,
+      "reset_bp": true,
+      "T_trace_s": 0.477091599983396,
+      "s2": {
+        "T_plan_s": 1.5835686000064015,
+        "T_plan_build_s": 0.00329510000301525,
+        "T_plan_solve_s": 1.35740589996567,
+        "stage1_build_s": 0.0014096999948378652,
+        "stage1_unary_build_s": 0.0,
+        "stage1_edge_build_s": 0.0,
+        "stage1_solve_s": 0.7415954999742098,
+        "stage2_build_s": 0.0018854000081773847,
+        "stage2_solve_s": 0.6158103999914601,
+        "tight_stage1": true,
+        "tight_stage2": true,
+        "bp_iters_stage1": 46,
+        "bp_iters_stage2": 0,
+        "bp_active_updates": 19255,
+        "bp_possible_updates": 23736,
+        "bp_changed_groups": 259,
+        "bp_cache_hit": "cold",
+        "stage1_lam": null,
+        "plan_gate": {
+          "migration_mode": "plan_gate",
+          "keep_old_plan": false,
+          "obj_opt_us": null,
+          "obj_old_us": null,
+          "T_mig_us": 0.0,
+          "changed_params_opt": 0,
+          "alltoall_edges_opt": null,
+          "alltoall_edges_old": null,
+          "old_feasible": false
+        },
+        "even_guard_s": 3.409999771974981e-05,
+        "even_solution_violations": 0,
+        "even_solution_violation_samples": [],
+        "edge_dedup_cache_size": 39935,
+        "edge_tmpl_cache_size": 1261,
+        "compute_dedup_cache_size": 12152,
+        "objective_us": 1356674.9893203967
+      },
+      "s3": {
+        "prep_s": 0.03356229999917559,
+        "block_lower_s": 0.33925180000369437,
+        "cse_s": 1.959950899996329,
+        "desc_rename_no_recompile_s": 0.46309460001066327,
+        "shard_params_s": 0.08277259999886155,
+        "post_update_s": 0.04220840000198223,
+        "T_apply_common_s": 2.923404400004074,
+        "T_apply_aot_s": 5.114837900007842,
+        "T_apply_total_s": 8.038242300011916,
+        "block_cache_size": 181,
+        "block_hits": 109,
+        "block_misses": 0,
+        "trunk_hits": 56,
+        "trunk_misses": 0
+      },
+      "obj_us": 1356674.9893203967,
+      "prof_plan": {
+        "timings": {
+          "plan.fast_estimate_runtime_cost": {
+            "calls": 1327,
+            "total_s": 0.012569700280437246
+          },
+          "plan.s1._build_factors": {
+            "calls": 1,
+            "total_s": 0.00010559998918324709
+          },
+          "plan.s1._build_problem": {
+            "calls": 1,
+            "total_s": 0.0012932000099681318
+          },
+          "plan.s2._build_factors": {
+            "calls": 1,
+            "total_s": 0.00030020001577213407
+          },
+          "plan.s2._build_problem": {
+            "calls": 1,
+            "total_s": 0.0015712000022176653
+          },
+          "plan.solver._belief_propagation": {
+            "calls": 1,
+            "total_s": 0.3999515000032261
+          },
+          "plan.solver._coordinate_descent": {
+            "calls": 2,
+            "total_s": 0.04488839997793548
+          },
+          "plan.solver._memory_repair": {
+            "calls": 2,
+            "total_s": 5.900015821680427e-06
+          },
+          "plan.solver._post_solve_plan_gate": {
+            "calls": 1,
+            "total_s": 1.9000144675374031e-06
+          },
+          "plan.solver._star_block_search": {
+            "calls": 2,
+            "total_s": 0.8863356999936514
+          },
+          "plan.solver._write_back": {
+            "calls": 1,
+            "total_s": 0.006073500000638887
+          },
+          "plan.upstream_estimate_runtime_cost": {
+            "calls": 45,
+            "total_s": 0.0007343000906985253
+          }
+        },
+        "counters": {
+          "plan.s1.topo_cache_hit": 1,
+          "plan.s2.topo_cache_hit": 1
+        },
+        "events": {}
+      },
+      "prof_apply": {
+        "timings": {
+          "aot._extract_graph_with_inputs_outputs": {
+            "calls": 4,
+            "total_s": 0.9240897999843583
+          },
+          "aot.aot_stage2_compile": {
+            "calls": 1,
+            "total_s": 5.114345800015144
+          },
+          "aot.default_partition": {
+            "calls": 1,
+            "total_s": 2.6167589999968186
+          },
+          "aot.partition_fn_outer": {
+            "calls": 1,
+            "total_s": 2.616765899991151
+          },
+          "apply._compute_block_sig_fast": {
+            "calls": 165,
+            "total_s": 0.08731450024060905
+          },
+          "apply._fast_make_local_args": {
+            "calls": 1,
+            "total_s": 0.00298250000923872
+          },
+          "apply._splice_block": {
+            "calls": 165,
+            "total_s": 0.20947459992021322
+          },
+          "apply.fx_graph_cse": {
+            "calls": 1,
+            "total_s": 1.876800700003514
+          },
+          "diag.bw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.06002770000486635
+          },
+          "diag.fw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.02714609997929074
+          },
+          "fx.Graph.python_code": {
+            "calls": 14,
+            "total_s": 2.8034610000031535
+          },
+          "fx.GraphModule.recompile": {
+            "calls": 9,
+            "total_s": 2.7291845999716315
+          },
+          "handoff.bw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.599604899995029
+          },
+          "handoff.bw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00024870000197552145
+          },
+          "handoff.bw.gm_code": {
+            "calls": 1,
+            "total_s": 4.8000074457377195e-06
+          },
+          "handoff.bw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.3999979021027684e-05
+          },
+          "handoff.bw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.3571195999975316
+          },
+          "handoff.bw.python_code": {
+            "calls": 1,
+            "total_s": 0.1821563999983482
+          },
+          "handoff.fw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.292838399996981
+          },
+          "handoff.fw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00012989999959245324
+          },
+          "handoff.fw.gm_code": {
+            "calls": 1,
+            "total_s": 4.0000013541430235e-06
+          },
+          "handoff.fw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.13000166695565e-05
+          },
+          "handoff.fw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.17846819999977015
+          },
+          "handoff.fw.python_code": {
+            "calls": 1,
+            "total_s": 0.08704650000436231
+          }
+        },
+        "counters": {},
+        "events": {
+          "aot_partition_fn_arg": "default_partition"
+        }
+      },
+      "name": "3072 (cold)"
+    },
+    {
+      "seq_len": 2048,
+      "batch_size": 4,
+      "amortize_steps": 30,
+      "reset_bp": false,
+      "T_trace_s": 1.211995499994373,
+      "s2": {
+        "T_plan_s": 1.1771351999777835,
+        "T_plan_build_s": 0.0032020999933592975,
+        "T_plan_solve_s": 0.905784099973971,
+        "stage1_build_s": 0.0014123999862931669,
+        "stage1_unary_build_s": 0.0,
+        "stage1_edge_build_s": 0.0,
+        "stage1_solve_s": 0.3165978999750223,
+        "stage2_build_s": 0.0017897000070661306,
+        "stage2_solve_s": 0.5891861999989487,
+        "tight_stage1": true,
+        "tight_stage2": true,
+        "bp_iters_stage1": 0,
+        "bp_iters_stage2": 0,
+        "bp_active_updates": 0,
+        "bp_possible_updates": 0,
+        "bp_changed_groups": 0,
+        "bp_cache_hit": "exact",
+        "stage1_lam": null,
+        "plan_gate": {
+          "migration_mode": "plan_gate",
+          "keep_old_plan": false,
+          "obj_opt_us": 1076743.4972408337,
+          "obj_old_us": 1112619.1082085702,
+          "T_mig_us": 93621.74849071116,
+          "changed_params_opt": 57,
+          "alltoall_edges_opt": 3,
+          "alltoall_edges_old": 2,
+          "old_feasible": true
+        },
+        "even_guard_s": 3.070000093430281e-05,
+        "even_solution_violations": 0,
+        "even_solution_violation_samples": [],
+        "edge_dedup_cache_size": 39935,
+        "edge_tmpl_cache_size": 1261,
+        "compute_dedup_cache_size": 12152,
+        "objective_us": 1076743.4972408337
+      },
+      "s3": {
+        "prep_s": 0.0357981999986805,
+        "block_lower_s": 1.7324016999918967,
+        "cse_s": 0.562880799989216,
+        "desc_rename_no_recompile_s": 0.5197493000014219,
+        "shard_params_s": 0.08345150001696311,
+        "post_update_s": 0.04087249998701736,
+        "T_apply_common_s": 2.977520499989623,
+        "T_apply_aot_s": 6.686066199996276,
+        "T_apply_total_s": 9.663586699985899,
+        "block_cache_size": 181,
+        "block_hits": 109,
+        "block_misses": 0,
+        "trunk_hits": 56,
+        "trunk_misses": 0
+      },
+      "obj_us": 1076743.4972408337,
+      "prof_plan": {
+        "timings": {
+          "plan.collective_comm_cost": {
+            "calls": 57,
+            "total_s": 0.000354000017978251
+          },
+          "plan.fast_estimate_runtime_cost": {
+            "calls": 2042,
+            "total_s": 0.023070200229994953
+          },
+          "plan.s1._build_factors": {
+            "calls": 1,
+            "total_s": 0.00011629998334683478
+          },
+          "plan.s1._build_problem": {
+            "calls": 1,
+            "total_s": 0.0012848000042140484
+          },
+          "plan.s2._build_factors": {
+            "calls": 1,
+            "total_s": 0.00029730002279393375
+          },
+          "plan.s2._build_problem": {
+            "calls": 1,
+            "total_s": 0.0014792000001762062
+          },
+          "plan.solver._belief_propagation": {
+            "calls": 1,
+            "total_s": 0.006643200002145022
+          },
+          "plan.solver._coordinate_descent": {
+            "calls": 2,
+            "total_s": 0.03480009996565059
+          },
+          "plan.solver._memory_repair": {
+            "calls": 2,
+            "total_s": 4.099973011761904e-06
+          },
+          "plan.solver._post_solve_plan_gate": {
+            "calls": 1,
+            "total_s": 0.035333900013938546
+          },
+          "plan.solver._star_block_search": {
+            "calls": 2,
+            "total_s": 0.835857500002021
+          },
+          "plan.solver._write_back": {
+            "calls": 1,
+            "total_s": 0.00937720001093112
+          },
+          "plan.upstream_estimate_runtime_cost": {
+            "calls": 86,
+            "total_s": 0.0016256000089924783
+          }
+        },
+        "counters": {
+          "plan.s1.topo_cache_hit": 1,
+          "plan.s2.topo_cache_hit": 1
+        },
+        "events": {}
+      },
+      "prof_apply": {
+        "timings": {
+          "aot._extract_graph_with_inputs_outputs": {
+            "calls": 4,
+            "total_s": 2.191773500002455
+          },
+          "aot.aot_stage2_compile": {
+            "calls": 1,
+            "total_s": 6.685631100001046
+          },
+          "aot.default_partition": {
+            "calls": 1,
+            "total_s": 3.9850100000039674
+          },
+          "aot.partition_fn_outer": {
+            "calls": 1,
+            "total_s": 3.98501900001429
+          },
+          "apply._compute_block_sig_fast": {
+            "calls": 165,
+            "total_s": 0.08917160017881542
+          },
+          "apply._fast_make_local_args": {
+            "calls": 1,
+            "total_s": 0.0030953999958001077
+          },
+          "apply._splice_block": {
+            "calls": 165,
+            "total_s": 1.5973081999400165
+          },
+          "apply.fx_graph_cse": {
+            "calls": 1,
+            "total_s": 0.46523879998130724
+          },
+          "diag.bw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.05684490001294762
+          },
+          "diag.fw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.028251799987629056
+          },
+          "fx.Graph.python_code": {
+            "calls": 14,
+            "total_s": 3.014933900005417
+          },
+          "fx.GraphModule.recompile": {
+            "calls": 9,
+            "total_s": 2.9133315999933984
+          },
+          "handoff.bw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.6302812999929301
+          },
+          "handoff.bw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.000294400000711903
+          },
+          "handoff.bw.gm_code": {
+            "calls": 1,
+            "total_s": 4.3000036384910345e-06
+          },
+          "handoff.bw.make_boxed": {
+            "calls": 1,
+            "total_s": 1.889999839477241e-05
+          },
+          "handoff.bw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.38912450001225807
+          },
+          "handoff.bw.python_code": {
+            "calls": 1,
+            "total_s": 0.18397579999873415
+          },
+          "handoff.fw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.3027987999957986
+          },
+          "handoff.fw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.00015040001017041504
+          },
+          "handoff.fw.gm_code": {
+            "calls": 1,
+            "total_s": 3.00002284348011e-06
+          },
+          "handoff.fw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.300000051036477e-05
+          },
+          "handoff.fw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.18320590001530945
+          },
+          "handoff.fw.python_code": {
+            "calls": 1,
+            "total_s": 0.09114609999232925
+          }
+        },
+        "counters": {},
+        "events": {
+          "aot_partition_fn_arg": "default_partition"
+        }
+      },
+      "name": "4K->2K (return)"
+    },
+    {
+      "seq_len": 1024,
+      "batch_size": 2,
+      "amortize_steps": 30,
+      "reset_bp": false,
+      "T_trace_s": 1.3845785000012256,
+      "s2": {
+        "T_plan_s": 9.993207699997583,
+        "T_plan_build_s": 7.909831500001019,
+        "T_plan_solve_s": 1.8378589000203647,
+        "stage1_build_s": 7.614075099991169,
+        "stage1_unary_build_s": 1.8123545999987982,
+        "stage1_edge_build_s": 1.3581362999975681,
+        "stage1_solve_s": 0.808035199996084,
+        "stage2_build_s": 0.29575640000985004,
+        "stage2_solve_s": 1.0298237000242807,
+        "tight_stage1": true,
+        "tight_stage2": true,
+        "bp_iters_stage1": 55,
+        "bp_iters_stage2": 0,
+        "bp_active_updates": 23890,
+        "bp_possible_updates": 29150,
+        "bp_changed_groups": 266,
+        "bp_cache_hit": "cold",
+        "stage1_lam": null,
+        "plan_gate": {
+          "migration_mode": "plan_gate",
+          "keep_old_plan": false,
+          "obj_opt_us": 493683.77955810813,
+          "obj_old_us": null,
+          "T_mig_us": 26179.767150878906,
+          "changed_params_opt": 28,
+          "alltoall_edges_opt": 3,
+          "alltoall_edges_old": null,
+          "old_feasible": false
+        },
+        "even_guard_s": 3.220001235604286e-05,
+        "even_solution_violations": 0,
+        "even_solution_violation_samples": [],
+        "edge_dedup_cache_size": 45750,
+        "edge_tmpl_cache_size": 1261,
+        "compute_dedup_cache_size": 14930,
+        "objective_us": 493683.77955810813
+      },
+      "s3": {
+        "prep_s": 0.08511689997976646,
+        "block_lower_s": 3.8462023000174668,
+        "cse_s": 0.5128283999802079,
+        "desc_rename_no_recompile_s": 0.5184341999993194,
+        "shard_params_s": 0.09178230000543408,
+        "post_update_s": 0.04473560000769794,
+        "T_apply_common_s": 5.101429200003622,
+        "T_apply_aot_s": 6.7655007999856025,
+        "T_apply_total_s": 11.866929999989225,
+        "block_cache_size": 242,
+        "block_hits": 104,
+        "block_misses": 5,
+        "trunk_hits": 0,
+        "trunk_misses": 56
+      },
+      "obj_us": 493683.77955810813,
+      "prof_plan": {
+        "timings": {
+          "plan._compute_flops": {
+            "calls": 490,
+            "total_s": 1.342389800323872
+          },
+          "plan._edge_matrix_lazy": {
+            "calls": 2522,
+            "total_s": 1.3271145008911844
+          },
+          "plan._self_cost_vec_lazy": {
+            "calls": 2654,
+            "total_s": 1.8185266995278653
+          },
+          "plan._spec_geom_sig": {
+            "calls": 28651,
+            "total_s": 0.2556317014968954
+          },
+          "plan.collective_comm_cost": {
+            "calls": 7501,
+            "total_s": 0.06198240030789748
+          },
+          "plan.estimate_strategy_comms_cost": {
+            "calls": 5815,
+            "total_s": 0.33320600105798803
+          },
+          "plan.fast_estimate_runtime_cost": {
+            "calls": 3540,
+            "total_s": 1.5614353000710253
+          },
+          "plan.miss._build_groups": {
+            "calls": 2,
+            "total_s": 3.704347199993208
+          },
+          "plan.miss._build_memory_info": {
+            "calls": 2,
+            "total_s": 0.03618709999136627
+          },
+          "plan.miss._topology_direct": {
+            "calls": 2,
+            "total_s": 0.08267159998649731
+          },
+          "plan.s1._build_factors": {
+            "calls": 1,
+            "total_s": 3.170637299976079
+          },
+          "plan.s1._build_problem": {
+            "calls": 1,
+            "total_s": 4.44342090000282
+          },
+          "plan.s2._build_factors": {
+            "calls": 1,
+            "total_s": 0.038485600001877174
+          },
+          "plan.s2._build_problem": {
+            "calls": 1,
+            "total_s": 0.2572523000126239
+          },
+          "plan.solver._belief_propagation": {
+            "calls": 1,
+            "total_s": 0.4901815000048373
+          },
+          "plan.solver._coordinate_descent": {
+            "calls": 2,
+            "total_s": 0.04284670000197366
+          },
+          "plan.solver._memory_repair": {
+            "calls": 2,
+            "total_s": 4.900037311017513e-06
+          },
+          "plan.solver._post_solve_plan_gate": {
+            "calls": 1,
+            "total_s": 0.009978200017940253
+          },
+          "plan.solver._star_block_search": {
+            "calls": 2,
+            "total_s": 1.2943972000211943
+          },
+          "plan.solver._write_back": {
+            "calls": 1,
+            "total_s": 0.006931700016139075
+          },
+          "plan.upstream_estimate_runtime_cost": {
+            "calls": 490,
+            "total_s": 1.5077614004549105
+          }
+        },
+        "counters": {
+          "plan.edge_R_local_hit": 1261,
+          "plan.edge_R_pstate_checked": 1261,
+          "plan.edge_tmpl_hit": 2522,
+          "plan.s1.topo_cache_hit": 0,
+          "plan.s2.topo_cache_hit": 0
+        },
+        "events": {}
+      },
+      "prof_apply": {
+        "timings": {
+          "aot._extract_graph_with_inputs_outputs": {
+            "calls": 4,
+            "total_s": 1.0406460000085644
+          },
+          "aot.aot_stage2_compile": {
+            "calls": 1,
+            "total_s": 6.765047099994263
+          },
+          "aot.default_partition": {
+            "calls": 1,
+            "total_s": 4.11285260002478
+          },
+          "aot.partition_fn_outer": {
+            "calls": 1,
+            "total_s": 4.112860599998385
+          },
+          "apply._compute_block_sig_fast": {
+            "calls": 165,
+            "total_s": 1.3452682001516223
+          },
+          "apply._fast_make_local_args": {
+            "calls": 1,
+            "total_s": 0.055332599993562326
+          },
+          "apply._lower_segment_miss": {
+            "calls": 61,
+            "total_s": 2.2367384000390302
+          },
+          "apply._splice_block": {
+            "calls": 165,
+            "total_s": 0.21769379984471016
+          },
+          "apply.fx_graph_cse": {
+            "calls": 1,
+            "total_s": 0.42086929999641143
+          },
+          "diag.bw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.05865270001231693
+          },
+          "diag.fw.canon_extract": {
+            "calls": 1,
+            "total_s": 0.029406600020593032
+          },
+          "fx.Graph.python_code": {
+            "calls": 105,
+            "total_s": 4.272110500052804
+          },
+          "fx.GraphModule.recompile": {
+            "calls": 100,
+            "total_s": 4.226750700036064
+          },
+          "handoff.bw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.6484278999851085
+          },
+          "handoff.bw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.0003935999993700534
+          },
+          "handoff.bw.gm_code": {
+            "calls": 1,
+            "total_s": 4.8000074457377195e-06
+          },
+          "handoff.bw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.340000355616212e-05
+          },
+          "handoff.bw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.3942646000068635
+          },
+          "handoff.bw.python_code": {
+            "calls": 1,
+            "total_s": 0.19506689999252558
+          },
+          "handoff.fw.compiler_total": {
+            "calls": 1,
+            "total_s": 0.29664909999701194
+          },
+          "handoff.fw.extract_consts": {
+            "calls": 1,
+            "total_s": 0.0001564999984111637
+          },
+          "handoff.fw.gm_code": {
+            "calls": 1,
+            "total_s": 3.3999967854470015e-06
+          },
+          "handoff.fw.make_boxed": {
+            "calls": 1,
+            "total_s": 2.2599997464567423e-05
+          },
+          "handoff.fw.normalize_c10d": {
+            "calls": 1,
+            "total_s": 0.17485509999096394
+          },
+          "handoff.fw.python_code": {
+            "calls": 1,
+            "total_s": 0.09218500001588836
+          }
+        },
+        "counters": {},
+        "events": {
+          "aot_partition_fn_arg": "default_partition"
+        }
+      },
+      "name": "B4_2K->B2_1K"
+    }
+  ],
+  "equivalence_comparisons": [
+    {
+      "pair": "2K->4K vs 4K->3072 (warm)",
+      "assign_all_nodes_identical": true,
+      "diff_assign_node_count": 0,
+      "diff_param_count": 0,
+      "param_layouts_identical": true,
+      "num_fwd_ret_a": 1,
+      "num_fwd_ret_b": 1,
+      "fw": {
+        "nodes_a": 7016,
+        "nodes_b": 7016,
+        "placeholders_a": 313,
+        "placeholders_b": 313,
+        "placeholders_identical": true,
+        "op_seq_identical": true,
+        "edge_topology_identical": true,
+        "collective_order_identical": true,
+        "collective_count_a": 1020,
+        "collective_count_b": 1020,
+        "literal_diff_counts_by_op": {
+          "aten.reshape.default": 713,
+          "aten.expand.default": 57,
+          "aten.slice.Tensor": 30,
+          "aten.mul.Tensor": 8,
+          "prims.iota.default": 1
+        },
+        "literal_diff_samples": {
+          "prims.iota.default": [
+            {
+              "node_idx": 327,
+              "path": "args[1][0]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.expand.default": [
+            {
+              "node_idx": 334,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 451,
+              "path": "args[1][1][1][3]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 455,
+              "path": "args[1][1][1][3]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 674,
+              "path": "args[1][1][1][3]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.reshape.default": [
+            {
+              "node_idx": 336,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 366,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 373,
+              "path": "args[1][1][1][0]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 375,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.slice.Tensor": [
+            {
+              "node_idx": 6606,
+              "path": "args[1][3]",
+              "a": 511,
+              "b": 383
+            },
+            {
+              "node_idx": 6627,
+              "path": "args[1][3]",
+              "a": 511,
+              "b": 383
+            },
+            {
+              "node_idx": 6664,
+              "path": "args[1][2]",
+              "a": 511,
+              "b": 383
+            },
+            {
+              "node_idx": 6664,
+              "path": "args[1][3]",
+              "a": 1022,
+              "b": 766
+            }
+          ],
+          "aten.mul.Tensor": [
+            {
+              "node_idx": 6663,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            },
+            {
+              "node_idx": 6712,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            },
+            {
+              "node_idx": 6762,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            },
+            {
+              "node_idx": 6812,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            }
+          ]
+        }
+      },
+      "bw": {
+        "nodes_a": 13881,
+        "nodes_b": 13881,
+        "placeholders_a": 967,
+        "placeholders_b": 967,
+        "placeholders_identical": true,
+        "op_seq_identical": true,
+        "edge_topology_identical": true,
+        "collective_order_identical": true,
+        "collective_count_a": 1585,
+        "collective_count_b": 1585,
+        "literal_diff_counts_by_op": {
+          "aten.reshape.default": 1225,
+          "aten.expand.default": 177,
+          "aten._scaled_dot_product_cudnn_attention_backward.default": 56,
+          "aten.slice_scatter.default": 15,
+          "aten.full.default": 4,
+          "aten.mul.Tensor": 2
+        },
+        "literal_diff_samples": {
+          "aten.mul.Tensor": [
+            {
+              "node_idx": 968,
+              "path": "args[1][1]",
+              "a": 0.1264957264957265,
+              "b": 0.12699446434386194
+            },
+            {
+              "node_idx": 1031,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            }
+          ],
+          "aten.expand.default": [
+            {
+              "node_idx": 975,
+              "path": "args[1][1][1][0]",
+              "a": 2072,
+              "b": 1560
+            },
+            {
+              "node_idx": 1036,
+              "path": "args[1][1][1][0]",
+              "a": 2044,
+              "b": 1532
+            },
+            {
+              "node_idx": 1089,
+              "path": "args[1][1][1][0]",
+              "a": 2044,
+              "b": 1532
+            },
+            {
+              "node_idx": 1142,
+              "path": "args[1][1][1][0]",
+              "a": 2044,
+              "b": 1532
+            }
+          ],
+          "aten.reshape.default": [
+            {
+              "node_idx": 990,
+              "path": "args[1][1][1][1]",
+              "a": 518,
+              "b": 390
+            },
+            {
+              "node_idx": 998,
+              "path": "args[1][1][1][2]",
+              "a": 2072,
+              "b": 1560
+            },
+            {
+              "node_idx": 1000,
+              "path": "args[1][1][1][1]",
+              "a": 2072,
+              "b": 1560
+            },
+            {
+              "node_idx": 1017,
+              "path": "args[1][1][1][1]",
+              "a": 518,
+              "b": 390
+            }
+          ],
+          "aten.full.default": [
+            {
+              "node_idx": 1029,
+              "path": "args[1][0][1][1]",
+              "a": 4095,
+              "b": 3071
+            },
+            {
+              "node_idx": 1403,
+              "path": "args[1][0][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 1653,
+              "path": "args[1][0][1][2]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 1663,
+              "path": "args[1][0][1][2]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.slice_scatter.default": [
+            {
+              "node_idx": 1030,
+              "path": "args[1][3]",
+              "a": 3577,
+              "b": 2681
+            },
+            {
+              "node_idx": 1030,
+              "path": "args[1][4]",
+              "a": 4095,
+              "b": 3071
+            },
+            {
+              "node_idx": 1083,
+              "path": "args[1][3]",
+              "a": 3066,
+              "b": 2298
+            },
+            {
+              "node_idx": 1083,
+              "path": "args[1][4]",
+              "a": 3577,
+              "b": 2681
+            }
+          ],
+          "aten._scaled_dot_product_cudnn_attention_backward.default": [
+            {
+              "node_idx": 1639,
+              "path": "args[1][11]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 1639,
+              "path": "args[1][12]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 2085,
+              "path": "args[1][11]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 2085,
+              "path": "args[1][12]",
+              "a": 4096,
+              "b": 3072
+            }
+          ]
+        }
+      },
+      "saved_boundary_identical": true
+    },
+    {
+      "pair": "2K->4K vs 3072 (cold)",
+      "assign_all_nodes_identical": true,
+      "diff_assign_node_count": 0,
+      "diff_param_count": 0,
+      "param_layouts_identical": true,
+      "num_fwd_ret_a": 1,
+      "num_fwd_ret_b": 1,
+      "fw": {
+        "nodes_a": 7016,
+        "nodes_b": 7016,
+        "placeholders_a": 313,
+        "placeholders_b": 313,
+        "placeholders_identical": true,
+        "op_seq_identical": true,
+        "edge_topology_identical": true,
+        "collective_order_identical": true,
+        "collective_count_a": 1020,
+        "collective_count_b": 1020,
+        "literal_diff_counts_by_op": {
+          "aten.reshape.default": 713,
+          "aten.expand.default": 57,
+          "aten.slice.Tensor": 30,
+          "aten.mul.Tensor": 8,
+          "prims.iota.default": 1
+        },
+        "literal_diff_samples": {
+          "prims.iota.default": [
+            {
+              "node_idx": 327,
+              "path": "args[1][0]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.expand.default": [
+            {
+              "node_idx": 334,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 451,
+              "path": "args[1][1][1][3]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 455,
+              "path": "args[1][1][1][3]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 674,
+              "path": "args[1][1][1][3]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.reshape.default": [
+            {
+              "node_idx": 336,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 366,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 373,
+              "path": "args[1][1][1][0]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 375,
+              "path": "args[1][1][1][1]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.slice.Tensor": [
+            {
+              "node_idx": 6606,
+              "path": "args[1][3]",
+              "a": 511,
+              "b": 383
+            },
+            {
+              "node_idx": 6627,
+              "path": "args[1][3]",
+              "a": 511,
+              "b": 383
+            },
+            {
+              "node_idx": 6664,
+              "path": "args[1][2]",
+              "a": 511,
+              "b": 383
+            },
+            {
+              "node_idx": 6664,
+              "path": "args[1][3]",
+              "a": 1022,
+              "b": 766
+            }
+          ],
+          "aten.mul.Tensor": [
+            {
+              "node_idx": 6663,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            },
+            {
+              "node_idx": 6712,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            },
+            {
+              "node_idx": 6762,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            },
+            {
+              "node_idx": 6812,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            }
+          ]
+        }
+      },
+      "bw": {
+        "nodes_a": 13881,
+        "nodes_b": 13881,
+        "placeholders_a": 967,
+        "placeholders_b": 967,
+        "placeholders_identical": true,
+        "op_seq_identical": true,
+        "edge_topology_identical": true,
+        "collective_order_identical": true,
+        "collective_count_a": 1585,
+        "collective_count_b": 1585,
+        "literal_diff_counts_by_op": {
+          "aten.reshape.default": 1225,
+          "aten.expand.default": 177,
+          "aten._scaled_dot_product_cudnn_attention_backward.default": 56,
+          "aten.slice_scatter.default": 15,
+          "aten.full.default": 4,
+          "aten.mul.Tensor": 2
+        },
+        "literal_diff_samples": {
+          "aten.mul.Tensor": [
+            {
+              "node_idx": 968,
+              "path": "args[1][1]",
+              "a": 0.1264957264957265,
+              "b": 0.12699446434386194
+            },
+            {
+              "node_idx": 1031,
+              "path": "args[1][1]",
+              "a": 0.12478632478632479,
+              "b": 0.12471507652230544
+            }
+          ],
+          "aten.expand.default": [
+            {
+              "node_idx": 975,
+              "path": "args[1][1][1][0]",
+              "a": 2072,
+              "b": 1560
+            },
+            {
+              "node_idx": 1036,
+              "path": "args[1][1][1][0]",
+              "a": 2044,
+              "b": 1532
+            },
+            {
+              "node_idx": 1089,
+              "path": "args[1][1][1][0]",
+              "a": 2044,
+              "b": 1532
+            },
+            {
+              "node_idx": 1142,
+              "path": "args[1][1][1][0]",
+              "a": 2044,
+              "b": 1532
+            }
+          ],
+          "aten.reshape.default": [
+            {
+              "node_idx": 990,
+              "path": "args[1][1][1][1]",
+              "a": 518,
+              "b": 390
+            },
+            {
+              "node_idx": 998,
+              "path": "args[1][1][1][2]",
+              "a": 2072,
+              "b": 1560
+            },
+            {
+              "node_idx": 1000,
+              "path": "args[1][1][1][1]",
+              "a": 2072,
+              "b": 1560
+            },
+            {
+              "node_idx": 1017,
+              "path": "args[1][1][1][1]",
+              "a": 518,
+              "b": 390
+            }
+          ],
+          "aten.full.default": [
+            {
+              "node_idx": 1029,
+              "path": "args[1][0][1][1]",
+              "a": 4095,
+              "b": 3071
+            },
+            {
+              "node_idx": 1403,
+              "path": "args[1][0][1][1]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 1653,
+              "path": "args[1][0][1][2]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 1663,
+              "path": "args[1][0][1][2]",
+              "a": 4096,
+              "b": 3072
+            }
+          ],
+          "aten.slice_scatter.default": [
+            {
+              "node_idx": 1030,
+              "path": "args[1][3]",
+              "a": 3577,
+              "b": 2681
+            },
+            {
+              "node_idx": 1030,
+              "path": "args[1][4]",
+              "a": 4095,
+              "b": 3071
+            },
+            {
+              "node_idx": 1083,
+              "path": "args[1][3]",
+              "a": 3066,
+              "b": 2298
+            },
+            {
+              "node_idx": 1083,
+              "path": "args[1][4]",
+              "a": 3577,
+              "b": 2681
+            }
+          ],
+          "aten._scaled_dot_product_cudnn_attention_backward.default": [
+            {
+              "node_idx": 1639,
+              "path": "args[1][11]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 1639,
+              "path": "args[1][12]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 2085,
+              "path": "args[1][11]",
+              "a": 4096,
+              "b": 3072
+            },
+            {
+              "node_idx": 2085,
+              "path": "args[1][12]",
+              "a": 4096,
+              "b": 3072
+            }
+          ]
+        }
+      },
+      "saved_boundary_identical": true
+    },
+    {
+      "pair": "1K->2K vs 4K->2K (return)",
+      "assign_all_nodes_identical": true,
+      "diff_assign_node_count": 0,
+      "diff_param_count": 0,
+      "param_layouts_identical": true,
+      "num_fwd_ret_a": 1,
+      "num_fwd_ret_b": 1,
+      "fw": {
+        "nodes_a": 6858,
+        "nodes_b": 6858,
+        "placeholders_a": 313,
+        "placeholders_b": 313,
+        "placeholders_identical": true,
+        "op_seq_identical": true,
+        "edge_topology_identical": true,
+        "collective_order_identical": true,
+        "collective_count_a": 860,
+        "collective_count_b": 860,
+        "literal_diff_counts_by_op": {},
+        "literal_diff_samples": {}
+      },
+      "bw": {
+        "nodes_a": 15208,
+        "nodes_b": 15208,
+        "placeholders_a": 967,
+        "placeholders_b": 967,
+        "placeholders_identical": true,
+        "op_seq_identical": true,
+        "edge_topology_identical": true,
+        "collective_order_identical": true,
+        "collective_count_a": 2028,
+        "collective_count_b": 2028,
+        "literal_diff_counts_by_op": {},
+        "literal_diff_samples": {}
+      },
+      "saved_boundary_identical": true
+    },
+    {
+      "pair": "1K->2K vs 2K->4K",
+      "assign_all_nodes_identical": false,
+      "diff_assign_node_count": 9171,
+      "diff_param_count": 195,
+      "param_layouts_identical": false,
+      "num_fwd_ret_a": 1,
+      "num_fwd_ret_b": 1,
+      "fw": {
+        "nodes_a": 6858,
+        "nodes_b": 7016,
+        "placeholders_a": 313,
+        "placeholders_b": 313,
+        "placeholders_identical": true,
+        "op_seq_identical": false,
+        "edge_topology_identical": false,
+        "collective_order_identical": false,
+        "collective_count_a": 860,
+        "collective_count_b": 1020,
+        "literal_diff_counts_by_op": {},
+        "literal_diff_samples": {}
+      },
+      "bw": {
+        "nodes_a": 15208,
+        "nodes_b": 13881,
+        "placeholders_a": 967,
+        "placeholders_b": 967,
+        "placeholders_identical": false,
+        "op_seq_identical": false,
+        "edge_topology_identical": false,
+        "collective_order_identical": false,
+        "collective_count_a": 2028,
+        "collective_count_b": 1585,
+        "literal_diff_counts_by_op": {},
+        "literal_diff_samples": {}
+      },
+      "saved_boundary_identical": false
+    }
+  ]
+}

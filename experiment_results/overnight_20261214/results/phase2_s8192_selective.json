@@ -1,0 +1,265 @@
+{
+  "mode": "unified",
+  "model_variant": "memory_safe",
+  "ac_mode": "selective",
+  "num_loss_chunks": 8,
+  "batch": 4,
+  "seq_trajectory": [
+    1024,
+    4096,
+    8192
+  ],
+  "mem_high": 0.25,
+  "pin_mem_high": true,
+  "even_shard_guard": true,
+  "init_bcast_s": 0.007322266697883606,
+  "cold_info": {
+    "cold_build_s": 99.77091190963984,
+    "init_solve_s": 58.99389635026455,
+    "init_apply_s": 16.079493530094624,
+    "init_obj_us": 673340.097098985
+  },
+  "init_summary": {
+    "total_steps": 8,
+    "warmup_steps": 2,
+    "measured_steps": 6,
+    "step0_s": 6.126719482243061,
+    "mean_step_s": 1.05528100207448,
+    "median_step_s": 1.0551610104739666,
+    "mean_tokens_per_s": 3881.4306255377,
+    "median_tokens_per_s": 3881.8720170110555,
+    "first_loss": 12.125,
+    "last_loss": 12.125,
+    "all_finite": true,
+    "losses": [
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125
+    ],
+    "step_times_s": [
+      6.126719482243061,
+      1.0673306286334991,
+      1.055302768945694,
+      1.0543260797858238,
+      1.0568223744630814,
+      1.0561712682247162,
+      1.0540442690253258,
+      1.0550192520022392
+    ]
+  },
+  "phases": [
+    {
+      "phase_idx": 1,
+      "source_len": 1024,
+      "target_len": 4096,
+      "batch": 4,
+      "T_event_to_commit_s": 41.2529528811574,
+      "T_commit_pause_s": 1.0316250249743462,
+      "T_first_correct_step_s": 47.68737228959799,
+      "bcast_s": 0.002681843936443329,
+      "bind_s": 0.5369534343481064,
+      "migrate_s": 0.4869164526462555,
+      "serialized_bytes": 2253701,
+      "bg_total_s": 40.36850570142269,
+      "bg_parts_s": {
+        "T_trace_s": 2.0784979462623596,
+        "T_plan_s": 22.52567146718502,
+        "T_apply_s": 15.664040550589561
+      },
+      "obj_us": 1472246.5703310957,
+      "extra": {
+        "s1": {
+          "ph_prep_s": 0.0011957064270973206,
+          "shape_prop_s": 0.5951994881033897,
+          "total_shape_update_s": 0.5964492857456207,
+          "rebind_roots_s": 1.4818483144044876,
+          "rebound_roots": 1330,
+          "skipped_static_roots": 0,
+          "copied_nodes": 9435,
+          "T_trace_s": 2.0784979462623596
+        },
+        "s2": {
+          "T_plan_s": 22.52567146718502,
+          "T_plan_build_s": 12.69042207300663,
+          "T_plan_solve_s": 9.758359134197235,
+          "edge_dedup_cache_size": 143173,
+          "edge_tmpl_cache_size": 1266,
+          "compute_dedup_cache_size": 10888,
+          "objective_us": 1472246.5703310957
+        },
+        "s3": {
+          "prep_s": 0.2656180039048195,
+          "block_lower_s": 4.420343182981014,
+          "cse_s": 0.8738395869731903,
+          "desc_rename_no_recompile_s": 0.6335497200489044,
+          "shard_params_s": 0.1015518382191658,
+          "post_update_s": 0.05547723174095154,
+          "T_apply_common_s": 6.353428229689598,
+          "T_apply_aot_s": 9.310612320899963,
+          "T_apply_total_s": 15.664040550589561,
+          "block_cache_size": 10,
+          "block_hits": 50,
+          "block_misses": 2,
+          "trunk_hits": 0,
+          "trunk_misses": 3
+        },
+        "mem_high": 0.25
+      },
+      "migrate_stats": {
+        "changed_parameter_tensors": 138,
+        "unchanged_parameter_tensors": 172,
+        "logical_cross_rank_payload_bytes": 0,
+        "unknown_payload_tensors": 138
+      },
+      "steps_during_count": 39,
+      "during_mean_step_s": 1.0567666089687593,
+      "prev_steady_step_s": 1.05528100207448,
+      "foreground_slowdown_pct": 0.14077832267982426,
+      "sidecar_peak_rss_kib": 4407356,
+      "peak_gpu_gib": 12.206569194793701,
+      "rank_peak_rss_kib": 2724032,
+      "post_summary": {
+        "total_steps": 8,
+        "warmup_steps": 2,
+        "measured_steps": 6,
+        "step0_s": 5.286752909421921,
+        "mean_step_s": 1.4020779021084309,
+        "median_step_s": 1.4021666385233402,
+        "mean_tokens_per_s": 11685.513319453865,
+        "median_tokens_per_s": 11684.77379925002,
+        "first_loss": 12.125,
+        "last_loss": 12.0625,
+        "all_finite": true,
+        "losses": [
+          12.125,
+          12.125,
+          12.125,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625
+        ],
+        "step_times_s": [
+          5.286752909421921,
+          1.420118048787117,
+          1.4011954069137573,
+          1.4025900959968567,
+          1.402137205004692,
+          1.4021960720419884,
+          1.4028940424323082,
+          1.4014545902609825
+        ]
+      }
+    },
+    {
+      "phase_idx": 2,
+      "source_len": 4096,
+      "target_len": 8192,
+      "batch": 4,
+      "T_event_to_commit_s": 37.97961450368166,
+      "T_commit_pause_s": 0.5948370024561882,
+      "T_first_correct_step_s": 40.97290453314781,
+      "bcast_s": 0.003718174993991852,
+      "bind_s": 0.5081006437540054,
+      "migrate_s": 0.07753278315067291,
+      "serialized_bytes": 2252639,
+      "bg_total_s": 36.83168590068817,
+      "bg_parts_s": {
+        "T_trace_s": 1.8152252286672592,
+        "T_plan_s": 20.920224644243717,
+        "T_apply_s": 13.971397630870342
+      },
+      "obj_us": 2526870.199832051,
+      "extra": {
+        "s1": {
+          "ph_prep_s": 0.001274995505809784,
+          "shape_prop_s": 0.593334510922432,
+          "total_shape_update_s": 0.5946610942482948,
+          "rebind_roots_s": 1.2203644812107086,
+          "rebound_roots": 792,
+          "skipped_static_roots": 538,
+          "copied_nodes": 9435,
+          "T_trace_s": 1.8152252286672592
+        },
+        "s2": {
+          "T_plan_s": 20.920224644243717,
+          "T_plan_build_s": 11.544097147881985,
+          "T_plan_solve_s": 9.311351843178272,
+          "edge_dedup_cache_size": 181905,
+          "edge_tmpl_cache_size": 1266,
+          "compute_dedup_cache_size": 16147,
+          "objective_us": 2526870.199832051
+        },
+        "s3": {
+          "prep_s": 0.03305812180042267,
+          "block_lower_s": 2.1255263462662697,
+          "cse_s": 0.8653056845068932,
+          "desc_rename_no_recompile_s": 0.6613685563206673,
+          "shard_params_s": 0.09028106927871704,
+          "post_update_s": 0.054281219840049744,
+          "T_apply_common_s": 3.832398906350136,
+          "T_apply_aot_s": 10.138998724520206,
+          "T_apply_total_s": 13.971397630870342,
+          "block_cache_size": 15,
+          "block_hits": 50,
+          "block_misses": 2,
+          "trunk_hits": 0,
+          "trunk_misses": 3
+        },
+        "mem_high": 0.25
+      },
+      "migrate_stats": {
+        "changed_parameter_tensors": 0,
+        "unchanged_parameter_tensors": 310,
+        "logical_cross_rank_payload_bytes": 0,
+        "unknown_payload_tensors": 0
+      },
+      "steps_during_count": 27,
+      "during_mean_step_s": 1.4056260883808136,
+      "prev_steady_step_s": 1.4020779021084309,
+      "foreground_slowdown_pct": 0.2530662716420329,
+      "sidecar_peak_rss_kib": 4440412,
+      "peak_gpu_gib": 21.059528827667236,
+      "rank_peak_rss_kib": 2730060,
+      "post_summary": {
+        "total_steps": 8,
+        "warmup_steps": 2,
+        "measured_steps": 6,
+        "step0_s": 2.1831604316830635,
+        "mean_step_s": 2.1810488030314445,
+        "median_step_s": 2.1826157979667187,
+        "mean_tokens_per_s": 15023.964596507738,
+        "median_tokens_per_s": 15013.17823802339,
+        "first_loss": 12.0625,
+        "last_loss": 12.0625,
+        "all_finite": true,
+        "losses": [
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625
+        ],
+        "step_times_s": [
+          2.1831604316830635,
+          2.1729488894343376,
+          2.1738982871174812,
+          2.1838179528713226,
+          2.1742198392748833,
+          2.1814136430621147,
+          2.1844911128282547,
+          2.1884519830346107
+        ]
+      }
+    }
+  ]
+}

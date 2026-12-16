@@ -1,0 +1,141 @@
+{
+  "case": "nccl_contention",
+  "fg_isolated_mean_s": 3.319341953843832,
+  "fg_isolated_median_s": 3.321697849780321,
+  "fg_isolated_steps": [
+    3.344392068684101,
+    3.3125292137265205,
+    3.336590714752674,
+    3.3499962389469147,
+    3.356343314051628,
+    3.3135170713067055,
+    3.2986361756920815,
+    3.2932421267032623,
+    3.2582939863204956,
+    3.3298786282539368
+  ],
+  "benchmarks": [
+    {
+      "name": "1.0GiB_64MB_continuous",
+      "total_gb": 1.0,
+      "bucket_mb": 64,
+      "mode": "continuous",
+      "total_buckets": 16,
+      "actual_cluster_bytes": 1073741824,
+      "isolated_tx_s": 0.4345742091536522,
+      "isolated_bw_gb_s": 2.301102962247883,
+      "bg_concurrent_tx_s": 0.4279346618652344,
+      "concurrent_steps": 1,
+      "fg_step_times_s": [
+        3.5209243297576904
+      ],
+      "fg_concurrent_mean_s": 3.5209243297576904,
+      "fg_concurrent_median_s": 3.5209243297576904,
+      "contention_overhead_pct": 6.072962012257399,
+      "extra_fg_delay_s": 0.2015823759138584,
+      "concurrent_wall_s": 10.174389764666557,
+      "hidden_pct": 53.61381976476542
+    },
+    {
+      "name": "1.0GiB_128MB_continuous",
+      "total_gb": 1.0,
+      "bucket_mb": 128,
+      "mode": "continuous",
+      "total_buckets": 8,
+      "actual_cluster_bytes": 1073741824,
+      "isolated_tx_s": 0.2030399963259697,
+      "isolated_bw_gb_s": 4.925137992982202,
+      "bg_concurrent_tx_s": 0.37370880126953127,
+      "concurrent_steps": 1,
+      "fg_step_times_s": [
+        3.5894205942749977
+      ],
+      "fg_concurrent_mean_s": 3.5894205942749977,
+      "fg_concurrent_median_s": 3.5894205942749977,
+      "contention_overhead_pct": 8.136511519050082,
+      "extra_fg_delay_s": 0.2700786404311657,
+      "concurrent_wall_s": 10.437844716012478,
+      "hidden_pct": 0.0
+    },
+    {
+      "name": "2.1GiB_64MB_continuous",
+      "total_gb": 2.1,
+      "bucket_mb": 64,
+      "mode": "continuous",
+      "total_buckets": 34,
+      "actual_cluster_bytes": 2281701376,
+      "isolated_tx_s": 0.38398461788892746,
+      "isolated_bw_gb_s": 5.5340758483577694,
+      "bg_concurrent_tx_s": 0.7195574340820312,
+      "concurrent_steps": 1,
+      "fg_step_times_s": [
+        3.840228021144867
+      ],
+      "fg_concurrent_mean_s": 3.840228021144867,
+      "fg_concurrent_median_s": 3.840228021144867,
+      "contention_overhead_pct": 15.692449724796909,
+      "extra_fg_delay_s": 0.5208860673010349,
+      "concurrent_wall_s": 10.652826525270939,
+      "hidden_pct": 0.0
+    },
+    {
+      "name": "2.1GiB_128MB_continuous",
+      "total_gb": 2.1,
+      "bucket_mb": 128,
+      "mode": "continuous",
+      "total_buckets": 17,
+      "actual_cluster_bytes": 2281701376,
+      "isolated_tx_s": 0.44035063683986664,
+      "isolated_bw_gb_s": 4.825699845127636,
+      "bg_concurrent_tx_s": 0.7166197509765625,
+      "concurrent_steps": 1,
+      "fg_step_times_s": [
+        3.889678843319416
+      ],
+      "fg_concurrent_mean_s": 3.889678843319416,
+      "fg_concurrent_median_s": 3.889678843319416,
+      "contention_overhead_pct": 17.182227604333676,
+      "extra_fg_delay_s": 0.570336889475584,
+      "concurrent_wall_s": 10.69209422916174,
+      "hidden_pct": 0.0
+    },
+    {
+      "name": "2.1GiB_128MB_paced1perstep",
+      "total_gb": 2.1,
+      "bucket_mb": 128,
+      "mode": "paced",
+      "total_buckets": 17,
+      "actual_cluster_bytes": 2281701376,
+      "isolated_tx_s": 0.43477607518434525,
+      "isolated_bw_gb_s": 4.887573445937656,
+      "bg_concurrent_tx_s": 54.24919921875,
+      "concurrent_steps": 17,
+      "fg_step_times_s": [
+        3.359489321708679,
+        3.3872691616415977,
+        3.484413132071495,
+        3.3860973492264748,
+        3.424240693449974,
+        3.366071991622448,
+        3.4695818424224854,
+        3.4060783833265305,
+        3.305917128920555,
+        3.412395179271698,
+        3.400190591812134,
+        3.3455916419625282,
+        3.3701217621564865,
+        3.3450767919421196,
+        3.3371705561876297,
+        3.375720165669918,
+        3.451688326895237
+      ],
+      "fg_concurrent_mean_s": 3.389830236487529,
+      "fg_concurrent_median_s": 3.3860973492264748,
+      "contention_overhead_pct": 2.123561947634567,
+      "extra_fg_delay_s": 1.1983008049428463,
+      "concurrent_wall_s": 57.66396386176348,
+      "hidden_pct": 0.0
+    }
+  ],
+  "rank": 0
+}

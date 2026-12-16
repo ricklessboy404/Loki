@@ -1,0 +1,62 @@
+=== DIAG SUITE START 2026-12-10T12:05:46+08:00 ===
+0, 00000000:01:00.0, 1 MiB, 0 %
+1, 00000000:25:00.0, 1 MiB, 0 %
+2, 00000000:41:00.0, 1 MiB, 0 %
+3, 00000000:E1:00.0, 1 MiB, 0 %
+--- START batch_lt_ws 2026-12-10T12:05:46+08:00 ---
+W1210 12:05:47.966000 10868 torch/distributed/run.py:982] 
+W1210 12:05:47.966000 10868 torch/distributed/run.py:982] *****************************************
+W1210 12:05:47.966000 10868 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1210 12:05:47.966000 10868 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+[batch_lt_ws] 2d_b2_1024_h025: status=PASS med=2.1866026744246483
+[batch_lt_ws] 2d_b2_2048_S3_C3_unconstrained: status=NON_FINITE med=2.480634592473507
+[batch_lt_ws] 2d_b2_2048_S3_C4_h050: status=NON_FINITE med=8.302936032414436
+[batch_lt_ws] 2d_b2_2048_S3_C5_h030: status=PASS med=3.466700553894043
+[batch_lt_ws] 2d_b2_2048_S3_C6_h025: status=NON_FINITE med=2.141568101942539
+[batch_lt_ws] 2d_b1_1024_shard0_invalid: status=FAIL med=None
+[batch_lt_ws] 2d_b1_1024_replicate_in: status=PASS med=2.585051864385605
+SAVED_DIAG_JSON:experiment_results/stage15_raw/diag_batch_lt_ws.json
+--- END batch_lt_ws rc=0 2026-12-10T12:28:43+08:00 ---
+--- START warmup_and_crossover 2026-12-10T12:28:43+08:00 ---
+W1210 12:28:45.045000 11111 torch/distributed/run.py:982] 
+W1210 12:28:45.045000 11111 torch/distributed/run.py:982] *****************************************
+W1210 12:28:45.045000 11111 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1210 12:28:45.045000 11111 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+SAVED_DIAG_JSON:experiment_results/stage15_raw/diag_warmup_and_crossover.json
+--- END warmup_and_crossover rc=0 2026-12-10T12:38:18+08:00 ---
+--- START nccl_contention 2026-12-10T12:38:18+08:00 ---
+W1210 12:38:20.337000 11279 torch/distributed/run.py:982] 
+W1210 12:38:20.337000 11279 torch/distributed/run.py:982] *****************************************
+W1210 12:38:20.337000 11279 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1210 12:38:20.337000 11279 torch/distributed/run.py:982] *****************************************
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+/root/sj-tmp/sepia-20261129/upstream/autoparallel/apply_sharding.py:490: FutureWarning: torch.distributed.config.compile_on_one_rank is deprecated and use torch.compiler.config.compile_on_one_rank instead. It will be removed in a future version of PyTorch.
+  if not dist_config.compile_on_one_rank:
+SAVED_DIAG_JSON:experiment_results/stage15_raw/diag_nccl_contention.json
+--- END nccl_contention rc=0 2026-12-10T12:43:28+08:00 ---
+0, 00000000:01:00.0, 1 MiB, 0 %
+1, 00000000:25:00.0, 1 MiB, 0 %
+2, 00000000:41:00.0, 1 MiB, 0 %
+3, 00000000:E1:00.0, 1 MiB, 0 %
+=== DIAG SUITE DONE 2026-12-10T12:43:28+08:00 ===

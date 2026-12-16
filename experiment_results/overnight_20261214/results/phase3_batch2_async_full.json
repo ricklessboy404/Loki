@@ -1,0 +1,207 @@
+{
+  "mode": "async_full_recompile",
+  "model_variant": "memory_safe",
+  "ac_mode": "selective",
+  "num_loss_chunks": 8,
+  "batch": 2,
+  "seq_trajectory": [
+    1024,
+    2048,
+    1024
+  ],
+  "mem_high": 0.25,
+  "pin_mem_high": true,
+  "even_shard_guard": true,
+  "init_bcast_s": 0.007743425667285919,
+  "cold_info": {
+    "cold_build_s": 134.4879001379013,
+    "init_solve_s": 45.146612495183945,
+    "init_apply_s": 50.81576420366764,
+    "init_obj_us": 489520.0804364799
+  },
+  "init_summary": {
+    "total_steps": 10,
+    "warmup_steps": 3,
+    "measured_steps": 7,
+    "step0_s": 6.122191719710827,
+    "mean_step_s": 0.9488760669316564,
+    "median_step_s": 0.9499576538801193,
+    "mean_tokens_per_s": 2158.342982158395,
+    "median_tokens_per_s": 2155.8855719882954,
+    "first_loss": 12.125,
+    "last_loss": 12.125,
+    "all_finite": true,
+    "losses": [
+      12.125,
+      12.125,
+      12.1875,
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125,
+      12.125
+    ],
+    "step_times_s": [
+      6.122191719710827,
+      0.9535821229219437,
+      0.9507829919457436,
+      0.9521284475922585,
+      0.951261430978775,
+      0.948813371360302,
+      0.9455592632293701,
+      0.9428052082657814,
+      0.9499576538801193,
+      0.9516070932149887
+    ]
+  },
+  "phases": [
+    {
+      "phase_idx": 1,
+      "source_len": 1024,
+      "target_len": 2048,
+      "batch": 2,
+      "T_event_to_commit_s": 126.3604231402278,
+      "T_commit_pause_s": 1.0344299376010895,
+      "T_first_correct_step_s": 132.65390379726887,
+      "bcast_s": 0.003608018159866333,
+      "bind_s": 0.6353805810213089,
+      "migrate_s": 0.3891318514943123,
+      "serialized_bytes": 2441706,
+      "bg_total_s": 126.0351080968976,
+      "bg_parts_s": {
+        "T_trace_s": 37.103751353919506,
+        "T_plan_s": 40.14179691672325,
+        "T_apply_s": 48.78065142035484
+      },
+      "obj_us": 677606.4848542192,
+      "extra": {
+        "mem_high": 0.25
+      },
+      "migrate_stats": {
+        "changed_parameter_tensors": 82,
+        "unchanged_parameter_tensors": 228,
+        "logical_cross_rank_payload_bytes": 396361728,
+        "unknown_payload_tensors": 54
+      },
+      "steps_during_count": 133,
+      "during_mean_step_s": 0.9490361675844157,
+      "prev_steady_step_s": 0.9488760669316564,
+      "foreground_slowdown_pct": 0.0168726621250892,
+      "sidecar_peak_rss_kib": 4524356,
+      "peak_gpu_gib": 6.0899338722229,
+      "rank_peak_rss_kib": 2766504,
+      "post_summary": {
+        "total_steps": 10,
+        "warmup_steps": 3,
+        "measured_steps": 7,
+        "step0_s": 5.178062155842781,
+        "mean_step_s": 1.0350486189126968,
+        "median_step_s": 1.033020704984665,
+        "mean_tokens_per_s": 3957.302029254227,
+        "median_tokens_per_s": 3965.070574321939,
+        "first_loss": 12.0625,
+        "last_loss": 12.0625,
+        "all_finite": true,
+        "losses": [
+          12.0625,
+          12.0625,
+          12.0,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625,
+          12.0625
+        ],
+        "step_times_s": [
+          5.178062155842781,
+          1.041301041841507,
+          1.0387427881360054,
+          1.0300311893224716,
+          1.0321873724460602,
+          1.0384047478437424,
+          1.0419490486383438,
+          1.0306825414299965,
+          1.033020704984665,
+          1.0390647277235985
+        ]
+      }
+    },
+    {
+      "phase_idx": 2,
+      "source_len": 2048,
+      "target_len": 1024,
+      "batch": 2,
+      "T_event_to_commit_s": 128.56652305275202,
+      "T_commit_pause_s": 0.9806444197893143,
+      "T_first_correct_step_s": 130.6062914058566,
+      "bcast_s": 0.004003562033176422,
+      "bind_s": 0.5776633396744728,
+      "migrate_s": 0.3923233821988106,
+      "serialized_bytes": 2418153,
+      "bg_total_s": 127.58941638469696,
+      "bg_parts_s": {
+        "T_trace_s": 35.062267646193504,
+        "T_plan_s": 45.211868576705456,
+        "T_apply_s": 47.304925963282585
+      },
+      "obj_us": 489520.0804364799,
+      "extra": {
+        "mem_high": 0.25
+      },
+      "migrate_stats": {
+        "changed_parameter_tensors": 82,
+        "unchanged_parameter_tensors": 228,
+        "logical_cross_rank_payload_bytes": 396361728,
+        "unknown_payload_tensors": 54
+      },
+      "steps_during_count": 124,
+      "during_mean_step_s": 1.0359898871111293,
+      "prev_steady_step_s": 1.0350486189126968,
+      "foreground_slowdown_pct": 0.09093951542307188,
+      "sidecar_peak_rss_kib": 4902480,
+      "peak_gpu_gib": 4.666611194610596,
+      "rank_peak_rss_kib": 2769912,
+      "post_summary": {
+        "total_steps": 10,
+        "warmup_steps": 3,
+        "measured_steps": 7,
+        "step0_s": 0.9521903544664383,
+        "mean_step_s": 0.950364928160395,
+        "median_step_s": 0.9522721990942955,
+        "mean_tokens_per_s": 2154.961677683412,
+        "median_tokens_per_s": 2150.645584264509,
+        "first_loss": 12.0625,
+        "last_loss": 12.0625,
+        "all_finite": true,
+        "losses": [
+          12.0625,
+          12.0625,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0625,
+          12.0625,
+          12.0625
+        ],
+        "step_times_s": [
+          0.9521903544664383,
+          0.9522503092885017,
+          0.9518723860383034,
+          0.9527471363544464,
+          0.9522721990942955,
+          0.9450761452317238,
+          0.945980079472065,
+          0.9526894241571426,
+          0.9531437903642654,
+          0.9506457224488258
+        ]
+      }
+    }
+  ]
+}
